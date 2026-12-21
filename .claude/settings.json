@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "rflow": {
+      "source": {
+        "source": "github",
+        "repo": "rileysu/rflow"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "rflow@rflow": true
+  }
+}
