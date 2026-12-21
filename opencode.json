@@ -1,0 +1,5 @@
+{
+  "plugins": ["rflow@git+https://github.com/rileysu/rflow.git"],
+  "instructions": ["docs/development.md"],
+  "experimental": { "subagent_depth": 2 }
+}

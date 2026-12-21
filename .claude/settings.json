@@ -1,0 +1,14 @@
+{
+  "disableBundledSkills": true,
+  "permissions": {
+    "allow": ["WebSearch", "WebFetch", "Bash(gh issue view *)"]
+  },
+  "extraKnownMarketplaces": {
+    "rflow": {
+      "source": { "source": "github", "repo": "rileysu/rflow" }
+    }
+  },
+  "enabledPlugins": {
+    "rflow@rflow": true
+  }
+}
