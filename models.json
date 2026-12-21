@@ -1,0 +1,16 @@
+{
+  "tiers": {
+    "fast": {
+      "claude": "haiku",
+      "opencode": "openrouter/anthropic/claude-haiku-5.5"
+    },
+    "standard": {
+      "claude": "sonnet",
+      "opencode": "openrouter/anthropic/claude-sonnet-5.5"
+    },
+    "deep": {
+      "claude": "opus",
+      "opencode": "openrouter/anthropic/claude-opus-5.5"
+    }
+  }
+}
