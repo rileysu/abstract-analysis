@@ -1,0 +1,1 @@
+(program (export_statement (ERROR) source: (string (string_fragment))) (export_statement (ERROR) (namespace_export (identifier)) source: (string (string_fragment))) (import_statement (import_clause (named_imports (import_specifier name: (identifier)) (import_specifier name: (identifier) alias: (identifier)))) source: (string (string_fragment))))

@@ -1,0 +1,13 @@
+{
+  "lang": "javascript",
+  "tree_sitter_abi": 15,
+  "files": 438,
+  "files_with_issue": 0,
+  "bytes": 6142335,
+  "error_bytes": 0,
+  "error_nodes": 0,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.229090417,
+  "ms_per_mb": 39.10869613855187,
+  "failed_files": []
+}

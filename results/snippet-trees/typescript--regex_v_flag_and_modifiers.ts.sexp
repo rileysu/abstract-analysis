@@ -1,0 +1,1 @@
+(program (lexical_declaration (variable_declarator name: (identifier) value: (regex pattern: (regex_pattern) flags: (regex_flags)))) (lexical_declaration (variable_declarator name: (identifier) value: (regex pattern: (regex_pattern)))) (lexical_declaration (variable_declarator name: (identifier) value: (regex pattern: (regex_pattern) flags: (regex_flags)))))

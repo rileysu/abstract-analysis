@@ -1,0 +1,1 @@
+(program (comment) (command name: (command_name (word)) argument: (word) argument: (word)) (case_statement value: (simple_expansion (variable_name)) (case_item value: (extglob_pattern)) (case_item value: (extglob_pattern)) (case_item value: (extglob_pattern))) (command name: (command_name (word)) (ERROR (word)) (subshell (command name: (command_name (word))))))

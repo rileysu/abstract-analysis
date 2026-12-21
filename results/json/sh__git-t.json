@@ -1,0 +1,71 @@
+{
+  "lang": "bash",
+  "tree_sitter_abi": 15,
+  "files": 1232,
+  "files_with_issue": 3,
+  "bytes": 9095717,
+  "error_bytes": 106,
+  "error_nodes": 5,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.100313833,
+  "ms_per_mb": 11.564418478698052,
+  "failed_files": [
+    {
+      "path": "corpus/git/t/t9300-fast-import.sh",
+      "bytes": 91392,
+      "error_bytes": 95,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3635,
+          "bytes": 92,
+          "text": ">V.input\n\trm V.input\n\n\tmkfifo V.output\n\texec 9<>V.output\n\trm V.output\n\n\t(\n\t\tgit fast-import "
+        },
+        {
+          "kind": "ERROR",
+          "line": 3649,
+          "bytes": 3,
+          "text": ") &"
+        }
+      ]
+    },
+    {
+      "path": "corpus/git/t/lib-pack.sh",
+      "bytes": 4063,
+      "error_bytes": 9,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 116,
+          "bytes": 9,
+          "text": " (from $2"
+        }
+      ]
+    },
+    {
+      "path": "corpus/git/t/t9500-gitweb-standalone-no-errors.sh",
+      "bytes": 22975,
+      "error_bytes": 2,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 740,
+          "bytes": 1,
+          "text": ";"
+        },
+        {
+          "kind": "ERROR",
+          "line": 767,
+          "bytes": 1,
+          "text": ";"
+        }
+      ]
+    }
+  ]
+}

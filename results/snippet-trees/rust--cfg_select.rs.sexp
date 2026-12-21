@@ -1,0 +1,1 @@
+(source_file (macro_invocation macro: (identifier) (token_tree (identifier) (token_tree (identifier) (token_tree) (primitive_type) (token_tree (string_literal (string_content)))) (token_tree (identifier) (token_tree) (primitive_type) (token_tree (string_literal (string_content)))))))

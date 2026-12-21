@@ -1,0 +1,83 @@
+{
+  "lang": "python",
+  "tree_sitter_abi": 15,
+  "files": 19,
+  "files_with_issue": 3,
+  "bytes": 1737,
+  "error_bytes": 31,
+  "error_nodes": 7,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.000252541,
+  "ms_per_mb": 152.45160139090387,
+  "failed_files": [
+    {
+      "path": "snippets/python/pep696_type_param_defaults.py",
+      "bytes": 107,
+      "error_bytes": 18,
+      "error_nodes": 4,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 3,
+          "text": "T ="
+        },
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 7,
+          "text": "*Ts = *"
+        },
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 5,
+          "text": "**P ="
+        },
+        {
+          "kind": "ERROR",
+          "line": 4,
+          "bytes": 3,
+          "text": "T ="
+        }
+      ]
+    },
+    {
+      "path": "snippets/python/pep810_lazy_import.py",
+      "bytes": 51,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "snippets/python/pep798_unpacking_comprehension.py",
+      "bytes": 135,
+      "error_bytes": 5,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 5,
+          "text": "d for"
+        }
+      ]
+    }
+  ]
+}

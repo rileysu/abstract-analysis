@@ -1,0 +1,74 @@
+{
+  "lang": "typescript",
+  "tree_sitter_abi": 14,
+  "files": 709,
+  "files_with_issue": 4,
+  "bytes": 21274222,
+  "error_bytes": 43,
+  "error_nodes": 4,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.623682833,
+  "ms_per_mb": 30.7404355513357,
+  "failed_files": [
+    {
+      "path": "corpus/typescript/src/lib/es2015.symbol.wellknown.d.ts",
+      "bytes": 10465,
+      "error_bytes": 23,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 90,
+          "bytes": 23,
+          "text": "in keyof readonly any[]"
+        }
+      ]
+    },
+    {
+      "path": "corpus/typescript/src/compiler/types.ts",
+      "bytes": 487846,
+      "error_bytes": 7,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 6314,
+          "bytes": 7,
+          "text": "symbol:"
+        }
+      ]
+    },
+    {
+      "path": "corpus/typescript/src/services/exportInfoMap.ts",
+      "bytes": 31742,
+      "error_bytes": 7,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 142,
+          "bytes": 7,
+          "text": "symbol:"
+        }
+      ]
+    },
+    {
+      "path": "corpus/typescript/src/compiler/transformers/utilities.ts",
+      "bytes": 35618,
+      "error_bytes": 6,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 806,
+          "bytes": 6,
+          "text": "in out"
+        }
+      ]
+    }
+  ]
+}

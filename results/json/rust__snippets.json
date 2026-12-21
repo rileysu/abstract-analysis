@@ -1,0 +1,98 @@
+{
+  "lang": "rust",
+  "tree_sitter_abi": 15,
+  "files": 21,
+  "files_with_issue": 4,
+  "bytes": 2600,
+  "error_bytes": 23,
+  "error_nodes": 7,
+  "missing_nodes": 1,
+  "best_parse_secs": 0.000238917,
+  "ms_per_mb": 96.35485853538461,
+  "failed_files": [
+    {
+      "path": "snippets/rust/default_field_values.rs",
+      "bytes": 110,
+      "error_bytes": 11,
+      "error_nodes": 3,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 3,
+          "text": "= 1"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 6,
+          "text": "= true"
+        },
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 2,
+          "text": ".."
+        }
+      ]
+    },
+    {
+      "path": "snippets/rust/unsafe_extern.rs",
+      "bytes": 140,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "safe"
+        },
+        {
+          "kind": "ERROR",
+          "line": 4,
+          "bytes": 4,
+          "text": "safe"
+        }
+      ]
+    },
+    {
+      "path": "snippets/rust/gen_fn.rs",
+      "bytes": 110,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "MISSING",
+          "line": 2,
+          "bytes": 0,
+          "text": ";"
+        },
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 3,
+          "text": "gen"
+        }
+      ]
+    },
+    {
+      "path": "snippets/rust/become_tail_call.rs",
+      "bytes": 98,
+      "error_bytes": 1,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 1,
+          "text": "f"
+        }
+      ]
+    }
+  ]
+}

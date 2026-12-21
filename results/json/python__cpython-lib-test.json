@@ -1,0 +1,722 @@
+{
+  "lang": "python",
+  "tree_sitter_abi": 15,
+  "files": 1304,
+  "files_with_issue": 36,
+  "bytes": 27160192,
+  "error_bytes": 23056,
+  "error_nodes": 64,
+  "missing_nodes": 0,
+  "best_parse_secs": 1.426012875,
+  "ms_per_mb": 55.054208615903754,
+  "failed_files": [
+    {
+      "path": "corpus/cpython/Lib/test/test_compile.py",
+      "bytes": 109380,
+      "error_bytes": 22843,
+      "error_nodes": 6,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1933,
+          "bytes": 22460,
+          "text": "\n    # Ensure that compiled code snippets have correct line and column numbers\n    # in `co_positions()`.\n\n    def check"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2454,
+          "bytes": 228,
+          "text": "self.assertIsNotNone(line)\n            self.assertIsNotNone(end_line)\n            self.assertIsNotNone(column)\n         "
+        },
+        {
+          "kind": "ERROR",
+          "line": 2547,
+          "bytes": 49,
+          "text": "\n\n\nclass TestStaticAttributes(unittest.TestCase):"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2608,
+          "bytes": 52,
+          "text": "\n\n\nclass TestExpressionStackSize(unittest.TestCase):"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2685,
+          "bytes": 51,
+          "text": "\n\n\nclass TestStackSizeStability(unittest.TestCase):"
+        },
+        {
+          "kind": "ERROR",
+          "line": 3011,
+          "bytes": 3,
+          "text": "\n\n@"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_type_params.py",
+      "bytes": 49053,
+      "error_bytes": 30,
+      "error_nodes": 6,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1426,
+          "bytes": 5,
+          "text": "= int"
+        },
+        {
+          "kind": "ERROR",
+          "line": 1426,
+          "bytes": 5,
+          "text": "= int"
+        },
+        {
+          "kind": "ERROR",
+          "line": 1426,
+          "bytes": 5,
+          "text": "= int"
+        },
+        {
+          "kind": "ERROR",
+          "line": 1454,
+          "bytes": 5,
+          "text": "= int"
+        },
+        {
+          "kind": "ERROR",
+          "line": 1454,
+          "bytes": 5,
+          "text": "= int"
+        },
+        {
+          "kind": "ERROR",
+          "line": 1454,
+          "bytes": 5,
+          "text": "= int"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_annotationlib.py",
+      "bytes": 88076,
+      "error_bytes": 24,
+      "error_nodes": 3,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 186,
+          "bytes": 18,
+          "text": "*(kwargs.values())"
+        },
+        {
+          "kind": "ERROR",
+          "line": 500,
+          "bytes": 5,
+          "text": "[:, :"
+        },
+        {
+          "kind": "ERROR",
+          "line": 500,
+          "bytes": 1,
+          "text": "]"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_patma.py",
+      "bytes": 100522,
+      "error_bytes": 18,
+      "error_nodes": 14,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2768,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2776,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2784,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2792,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2800,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2808,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2816,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2824,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2832,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2840,
+          "bytes": 1,
+          "text": "+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2993,
+          "bytes": 2,
+          "text": "=x"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2997,
+          "bytes": 2,
+          "text": "=x"
+        },
+        {
+          "kind": "ERROR",
+          "line": 3001,
+          "bytes": 2,
+          "text": "=3"
+        },
+        {
+          "kind": "ERROR",
+          "line": 3003,
+          "bytes": 2,
+          "text": "=2"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_dataclasses/dataclass_lazy_str.py",
+      "bytes": 321,
+      "error_bytes": 12,
+      "error_nodes": 3,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 4,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 5,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 6,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/module_with_lazy_import_and_getattr.py",
+      "bytes": 167,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/tokenizedata/badsyntax_3131.py",
+      "bytes": 32,
+      "error_bytes": 5,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 5,
+          "text": "€ ="
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/badsyntax/lazy_class_body.py",
+      "bytes": 92,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/badsyntax/lazy_future_import.py",
+      "bytes": 40,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/badsyntax/lazy_import_func.py",
+      "bytes": 29,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/badsyntax/lazy_try_except.py",
+      "bytes": 42,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/badsyntax/lazy_try_except_from.py",
+      "bytes": 51,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/badsyntax/lazy_try_except_from_star.py",
+      "bytes": 23,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/basic_compatibility_mode_relative.py",
+      "bytes": 84,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/basic_dir.py",
+      "bytes": 56,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/basic_from_unused.py",
+      "bytes": 51,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/basic_unused.py",
+      "bytes": 46,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/basic_used.py",
+      "bytes": 68,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/global_filter.py",
+      "bytes": 273,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 10,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/global_filter_from.py",
+      "bytes": 301,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 11,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/global_filter_from_true.py",
+      "bytes": 331,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 12,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/global_filter_true.py",
+      "bytes": 303,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 11,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/globals_access.py",
+      "bytes": 225,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/lazy_get_value.py",
+      "bytes": 122,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/lazy_import_pkg.py",
+      "bytes": 88,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/lazy_on_init_fails.py",
+      "bytes": 50,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/lazy_with.py",
+      "bytes": 99,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/lazy_with_from.py",
+      "bytes": 109,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/lazypkg/__init__.py",
+      "bytes": 23,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/modules_dict.py",
+      "bytes": 113,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/modules_getattr.py",
+      "bytes": 111,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/modules_getattr_other.py",
+      "bytes": 113,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/multi_from_import.py",
+      "bytes": 174,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/pkg/c.py",
+      "bytes": 65,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/relative_lazy.py",
+      "bytes": 105,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/test/test_lazy_import/data/relative_lazy_from.py",
+      "bytes": 131,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    }
+  ]
+}

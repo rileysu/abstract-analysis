@@ -1,0 +1,1 @@
+(program (export_statement (export_clause (export_specifier name: (identifier) alias: (string (string_fragment))))) (import_statement (import_clause (named_imports (import_specifier name: (string (string_fragment)) alias: (identifier)))) source: (string (string_fragment))))

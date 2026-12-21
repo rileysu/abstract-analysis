@@ -1,0 +1,50 @@
+{
+  "lang": "javascript",
+  "tree_sitter_abi": 15,
+  "files": 11,
+  "files_with_issue": 2,
+  "bytes": 1033,
+  "error_bytes": 10,
+  "error_nodes": 3,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.0000775,
+  "ms_per_mb": 78.66857696030978,
+  "failed_files": [
+    {
+      "path": "snippets/javascript/import_defer_source.js",
+      "bytes": 78,
+      "error_bytes": 9,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 5,
+          "text": "defer"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "wasm"
+        }
+      ]
+    },
+    {
+      "path": "snippets/javascript/decorators.js",
+      "bytes": 87,
+      "error_bytes": 1,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 1,
+          "text": "x"
+        }
+      ]
+    }
+  ]
+}

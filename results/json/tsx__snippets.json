@@ -1,0 +1,13 @@
+{
+  "lang": "tsx",
+  "tree_sitter_abi": 14,
+  "files": 4,
+  "files_with_issue": 0,
+  "bytes": 603,
+  "error_bytes": 0,
+  "error_nodes": 0,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.000044667,
+  "ms_per_mb": 77.67287594029851,
+  "failed_files": []
+}

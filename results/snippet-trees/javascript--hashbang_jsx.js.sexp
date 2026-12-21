@@ -1,0 +1,1 @@
+(program (hash_bang_line) (lexical_declaration (variable_declarator name: (identifier) value: (jsx_element open_tag: (jsx_opening_element name: (identifier) attribute: (jsx_attribute (property_identifier) (string (string_fragment)))) (jsx_expression (binary_expression left: (number) right: (number))) close_tag: (jsx_closing_element name: (identifier))))))

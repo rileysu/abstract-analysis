@@ -1,0 +1,848 @@
+{
+  "lang": "bash",
+  "tree_sitter_abi": 15,
+  "files": 541,
+  "files_with_issue": 48,
+  "bytes": 1030289,
+  "error_bytes": 198675,
+  "error_nodes": 62,
+  "missing_nodes": 5,
+  "best_parse_secs": 0.039053666,
+  "ms_per_mb": 39.74684470048307,
+  "failed_files": [
+    {
+      "path": "corpus/bash-completion/bash_completion",
+      "bytes": 140510,
+      "error_bytes": 140510,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 140510,
+          "text": "#                                                          -*- shell-script -*-\n#\n#   bash_completion - programmable com"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/cvs.bash",
+      "bytes": 12813,
+      "error_bytes": 12813,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 12813,
+          "text": "# cvs(1) completion\n\n_comp_deprecate_var 2.12 \\\n    COMP_CVS_REMOTE BASH_COMPLETION_CMD_CVS_REMOTE\n\n# Usage: _comp_cmd_c"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/rpm.bash",
+      "bytes": 11330,
+      "error_bytes": 11330,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 11330,
+          "text": "# bash completion for rpm\n\n# helper functions\n\n# @since 2.12\n_comp_xfunc_rpm_compgen_installed_packages()\n{\n    _comp_cm"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-fallback/mount.linux.bash",
+      "bytes": 10976,
+      "error_bytes": 10817,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 6,
+          "bytes": 10817,
+          "text": "()\n{\n    local cur prev words cword comp_args\n    _comp_initialize -n =: -- \"$@\" || return\n\n    case \"$prev\" in\n        "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/ssh-keygen.bash",
+      "bytes": 6268,
+      "error_bytes": 6219,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 6219,
+          "text": "()\n{\n    local cur prev words cword comp_args\n    _comp_initialize -n := -- \"$@\" || return\n\n    local IFS=$' \\t\\n' # for"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/perl.bash",
+      "bytes": 4255,
+      "error_bytes": 4255,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4255,
+          "text": "# bash completion for perl\n\n_comp_cmd_perl__helper()\n{\n    _comp_compgen_split -P \"$prefix\" -- \"$(\"${1:-perl}\" \\\n       "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/ssh.bash",
+      "bytes": 23074,
+      "error_bytes": 2928,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 627,
+          "bytes": 2928,
+          "text": "()\n{\n    local cur prev words cword comp_args\n    _comp_initialize -n : -- \"$@\" || return\n\n    local configfile\n    _com"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/sudo.bash",
+      "bytes": 2041,
+      "error_bytes": 1996,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 1996,
+          "text": "()\n{\n    local cur prev words cword was_split comp_args\n    _comp_initialize -s -- \"$@\" || return\n\n    local i mode=norm"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-fallback/modinfo.bash",
+      "bytes": 1614,
+      "error_bytes": 1447,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 6,
+          "bytes": 1447,
+          "text": "()\n{\n    local cur prev words cword was_split comp_args\n    _comp_initialize -s -- \"$@\" || return\n\n    local noargopts='"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/opera.bash",
+      "bytes": 1332,
+      "error_bytes": 1293,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 1293,
+          "text": "()\n{\n    local cur prev words cword comp_args\n    _comp_initialize -- \"$@\" || return\n\n    case \"$prev\" in\n        ?(-)-w"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/7z.bash",
+      "bytes": 3566,
+      "error_bytes": 618,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 75,
+          "bytes": 618,
+          "text": "-@(an|bd|sfx|si|slt|so|ssc|[rwy]) ]] ||\n            compopt -o nospace\n        return\n    fi\n\n    local REPLY\n    _comp_"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/sshfs.bash",
+      "bytes": 568,
+      "error_bytes": 529,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 529,
+          "text": "()\n{\n    local cur prev words cword comp_args\n    _comp_initialize -n : -- \"$@\" || return\n\n    _comp_expand || return\n\n "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/growisofs.bash",
+      "bytes": 850,
+      "error_bytes": 395,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 9,
+          "bytes": 224,
+          "text": "-version | -speed)\n            return\n            ;;\n        -Z | -M)\n            compopt -o nospace\n            _comp_c"
+        },
+        {
+          "kind": "ERROR",
+          "line": 18,
+          "bytes": 171,
+          "text": "then\n                # e.g. /dev/dvd=foo.iso, /dev/dvdrw=/dev/zero\n                _comp_compgen -c \"${cur#=}\" filedir\n "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/lsusb.bash",
+      "bytes": 417,
+      "error_bytes": 378,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 378,
+          "text": "()\n{\n    local cur prev words cword comp_args\n    _comp_initialize -- \"$@\" || return\n\n    local noargopts='!(-*|*[sD]*)'"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/info.bash",
+      "bytes": 2044,
+      "error_bytes": 345,
+      "error_nodes": 4,
+      "missing_nodes": 2,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 9,
+          "bytes": 162,
+          "text": "@(*/|[.~])* ]]; then\n        _comp_compgen_filedir\n        return\n    fi\n\n    local noargopts='!(-*|*[kndfor]*)'\n    # s"
+        },
+        {
+          "kind": "ERROR",
+          "line": 17,
+          "bytes": 95,
+          "text": "${noargopts}[knhv])\n            return\n            ;;\n        -${noargopts}d)\n            if [["
+        },
+        {
+          "kind": "MISSING",
+          "line": 25,
+          "bytes": 0,
+          "text": "word"
+        },
+        {
+          "kind": "ERROR",
+          "line": 26,
+          "bytes": 1,
+          "text": ")"
+        },
+        {
+          "kind": "MISSING",
+          "line": 29,
+          "bytes": 0,
+          "text": "word"
+        },
+        {
+          "kind": "ERROR",
+          "line": 30,
+          "bytes": 87,
+          "text": ")\n            _comp_compgen_filedir\n            return\n            ;;\n    esac\n\n    [[ "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/chflags.bash",
+      "bytes": 1620,
+      "error_bytes": 299,
+      "error_nodes": 4,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 2,
+          "text": "*@"
+        },
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 215,
+          "text": "return 1\n\n# References\n#\n# [1] FreeBSD - https://man.freebsd.org/cgi/man.cgi?chflags(1)\n# [2] NetBSD - https://man.netbs"
+        },
+        {
+          "kind": "ERROR",
+          "line": 11,
+          "bytes": 65,
+          "text": ")\n{\n    local cur prev words cword comp_args\n    _comp_initialize"
+        },
+        {
+          "kind": "ERROR",
+          "line": 14,
+          "bytes": 17,
+          "text": "return\n\n    if [["
+        },
+        {
+          "kind": "MISSING",
+          "line": 16,
+          "bytes": 0,
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/valgrind.bash",
+      "bytes": 3219,
+      "error_bytes": 274,
+      "error_nodes": 3,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 72,
+          "bytes": 258,
+          "text": "--+([-A-Za-z0-9_]))\n            # shellcheck disable=SC2086\n            local value=$(\"$1\" --help-debug $tool 2>/dev/nul"
+        },
+        {
+          "kind": "ERROR",
+          "line": 86,
+          "bytes": 3,
+          "text": "\\<+"
+        },
+        {
+          "kind": "ERROR",
+          "line": 86,
+          "bytes": 13,
+          "text": "..+([0-9])\\>)"
+        },
+        {
+          "kind": "MISSING",
+          "line": 97,
+          "bytes": 0,
+          "text": "word"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/make.bash",
+      "bytes": 6763,
+      "error_bytes": 228,
+      "error_nodes": 3,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 136,
+          "bytes": 1,
+          "text": "C"
+        },
+        {
+          "kind": "ERROR",
+          "line": 136,
+          "bytes": 118,
+          "text": "directory) ]]; then\n                # Expand tilde expansion\n                local REPLY\n                _comp_dequote"
+        },
+        {
+          "kind": "ERROR",
+          "line": 148,
+          "bytes": 109,
+          "text": "for ((i = 1; i < ${#words[@]}; i++)); do\n            if [[ ${words[i]} == @(-${noargopts}f|--?(make)file) ]];"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/alternatives.bash",
+      "bytes": 2741,
+      "error_bytes": 174,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 38,
+          "bytes": 174,
+          "text": "if [[ ${words[i]} == --@(install|remove|auto|display|config|remove-all|set) ]]; then\n            mode=${words[i]}\n      "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-fallback/update-alternatives.bash",
+      "bytes": 3279,
+      "error_bytes": 174,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 46,
+          "bytes": 174,
+          "text": "if [[ ${words[i]} == --@(install|remove|auto|display|config|remove-all|set) ]]; then\n            mode=${words[i]}\n      "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-fallback/svn.bash",
+      "bytes": 8764,
+      "error_bytes": 157,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 198,
+          "bytes": 157,
+          "text": "if [[ $command == @(help|[h?]) ]]; then\n                _comp_compgen -- -W \"$commands\"\n            else\n               "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-fallback/svnadmin.bash",
+      "bytes": 2213,
+      "error_bytes": 157,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 67,
+          "bytes": 157,
+          "text": "if [[ $command == @(help|[h?]) ]]; then\n                _comp_compgen -- -W \"$commands\"\n            else\n               "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-fallback/svnlook.bash",
+      "bytes": 1895,
+      "error_bytes": 157,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 52,
+          "bytes": 157,
+          "text": "if [[ $command == @(help|[h?]) ]]; then\n                _comp_compgen -- -W \"$commands\"\n            else\n               "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/killall.bash",
+      "bytes": 866,
+      "error_bytes": 155,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 75,
+          "text": "[[ $OSTYPE == *@(linux|freebsd|darwin)* ]] || return 1\n\n_comp_cmd_killall()"
+        },
+        {
+          "kind": "ERROR",
+          "line": 13,
+          "bytes": 80,
+          "text": "-${noargopts}@([Zoy]|V*))\n            return\n            ;;\n        --signal | -"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-fallback/modprobe.bash",
+      "bytes": 4382,
+      "error_bytes": 103,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 88,
+          "bytes": 103,
+          "text": "@(*/|[.~])* ]]; then\n                _comp_compgen_filedir '@(?(k)o?(.[gx]z|.zst))'\n            elif [["
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/mypy.bash",
+      "bytes": 1558,
+      "error_bytes": 101,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 15,
+          "bytes": 101,
+          "text": "--@(dis|en)able-error-code | --find-occurrences | \\\n            --exclude | --package | --command | -"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/luseradd.bash",
+      "bytes": 1132,
+      "error_bytes": 100,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 13,
+          "bytes": 100,
+          "text": "-${noargopts}@([culPp]|[?]*))\n            return\n            ;;\n        --directory | --skeleton | -"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/mfiutil.bash",
+      "bytes": 3901,
+      "error_bytes": 96,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 96,
+          "text": "[[ $OSTYPE == *@(freebsd|dragonflybsd|darwin|linux|solaris)* ]] || return 1\n\n_comp_cmd_mfiutil()"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/lzip.bash",
+      "bytes": 1231,
+      "error_bytes": 89,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 14,
+          "bytes": 89,
+          "text": "-${noargopts}@([bmsSB]|[hV]*))\n            return\n            ;;\n        --decompress | -"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/lrzip.bash",
+      "bytes": 1308,
+      "error_bytes": 88,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 14,
+          "bytes": 88,
+          "text": "-${noargopts}@([Smw]|[h?V]*))\n            return\n            ;;\n        --decompress | -"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/lastlog.bash",
+      "bytes": 586,
+      "error_bytes": 77,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 11,
+          "bytes": 77,
+          "text": "-${noargopts}@([bt]|h*))\n            return\n            ;;\n        --user | -"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/watch.bash",
+      "bytes": 1239,
+      "error_bytes": 65,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 65,
+          "text": "[[ $OSTYPE == *@(linux|darwin)* ]] || return 1\n\n_comp_cmd_watch()"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/tmux.bash",
+      "bytes": 12342,
+      "error_bytes": 53,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 244,
+          "bytes": 27,
+          "text": "arg_type=${arg_type%%+(\\])}"
+        },
+        {
+          "kind": "ERROR",
+          "line": 270,
+          "bytes": 26,
+          "text": "${args[-1]-} == *(\"[\")...*"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/perlcritic.bash",
+      "bytes": 1164,
+      "error_bytes": 48,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 10,
+          "bytes": 48,
+          "text": "(u)r-severity-* | --program-extensions | -[?HVs]"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/update-rc.d.bash",
+      "bytes": 1606,
+      "error_bytes": 46,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 32,
+          "bytes": 46,
+          "text": "?([0-9][0-9]|[0-6S]) ]]; then\n        if [[ ! "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/jarsigner.bash",
+      "bytes": 1641,
+      "error_bytes": 28,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 36,
+          "bytes": 28,
+          "text": "*.@(jar|apk) &&\n            "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-fallback/yum.bash",
+      "bytes": 4588,
+      "error_bytes": 27,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 58,
+          "bytes": 27,
+          "text": "@(*/|[.~])* &&\n            "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/pytest.bash",
+      "bytes": 4447,
+      "error_bytes": 25,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 89,
+          "bytes": 4,
+          "text": "--@("
+        },
+        {
+          "kind": "ERROR",
+          "line": 89,
+          "bytes": 21,
+          "text": "--vcr-record?(-mode))"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/java.bash",
+      "bytes": 9944,
+      "error_bytes": 19,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 70,
+          "bytes": 19,
+          "text": "*.@(jar|zip) && -r "
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/set.bash",
+      "bytes": 1117,
+      "error_bytes": 16,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 12,
+          "bytes": 16,
+          "text": "[+-]${noargopts}"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/doas.bash",
+      "bytes": 1113,
+      "error_bytes": 13,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 25,
+          "bytes": 13,
+          "text": "-${noargopts}"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/hash.bash",
+      "bytes": 463,
+      "error_bytes": 13,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 11,
+          "bytes": 13,
+          "text": "-${noargopts}"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/lftp.bash",
+      "bytes": 622,
+      "error_bytes": 13,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 11,
+          "bytes": 13,
+          "text": "-${noargopts}"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/gpgv.bash",
+      "bytes": 1112,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 32,
+          "bytes": 3,
+          "text": "*.@"
+        },
+        {
+          "kind": "MISSING",
+          "line": 32,
+          "bytes": 0,
+          "text": "]]"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/bzip2.bash",
+      "bytes": 1093,
+      "error_bytes": 1,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 32,
+          "bytes": 1,
+          "text": "@"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/gzip.bash",
+      "bytes": 1268,
+      "error_bytes": 1,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 34,
+          "bytes": 1,
+          "text": "@"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/lzma.bash",
+      "bytes": 849,
+      "error_bytes": 1,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 21,
+          "bytes": 1,
+          "text": "@"
+        }
+      ]
+    },
+    {
+      "path": "corpus/bash-completion/completions-core/slapt-get.bash",
+      "bytes": 2468,
+      "error_bytes": 1,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 40,
+          "bytes": 1,
+          "text": "@"
+        }
+      ]
+    }
+  ]
+}

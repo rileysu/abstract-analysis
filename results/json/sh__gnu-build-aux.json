@@ -1,0 +1,13 @@
+{
+  "lang": "bash",
+  "tree_sitter_abi": 15,
+  "files": 78,
+  "files_with_issue": 0,
+  "bytes": 1259838,
+  "error_bytes": 0,
+  "error_nodes": 0,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.04443025,
+  "ms_per_mb": 36.97974963765183,
+  "failed_files": []
+}

@@ -1,0 +1,13 @@
+{
+  "lang": "rust",
+  "tree_sitter_abi": 15,
+  "files": 105,
+  "files_with_issue": 0,
+  "bytes": 1988094,
+  "error_bytes": 0,
+  "error_nodes": 0,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.079078667,
+  "ms_per_mb": 41.70828558820258,
+  "failed_files": []
+}

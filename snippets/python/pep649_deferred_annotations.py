@@ -1,0 +1,3 @@
+class Node:
+    next: Node | None
+    def link(self, other: Undefined) -> Node: ...

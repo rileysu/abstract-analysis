@@ -1,0 +1,227 @@
+{
+  "lang": "bash",
+  "tree_sitter_abi": 15,
+  "files": 235,
+  "files_with_issue": 13,
+  "bytes": 920199,
+  "error_bytes": 79082,
+  "error_nodes": 12,
+  "missing_nodes": 4,
+  "best_parse_secs": 0.034202416,
+  "ms_per_mb": 38.97399645035041,
+  "failed_files": [
+    {
+      "path": "corpus/oh-my-bash/completions/svn.completion.sh",
+      "bytes": 49944,
+      "error_bytes": 40742,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 246,
+          "bytes": 40742,
+          "text": "()\n{\n\tlocal cur cmds cmdOpts pOpts mOpts rOpts qOpts nOpts optsParam opt\n\n\tCOMPREPLY=()\n\tcur=${COMP_WORDS[COMP_CWORD]}\n\n"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/lib/mo.sh",
+      "bytes": 26616,
+      "error_bytes": 24646,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 50,
+          "bytes": 24646,
+          "text": "function mo {\n    # This function executes in a subshell so IFS is reset.\n    # Namespace this variable so we don't conf"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/lib/omb-prompt-colors.sh",
+      "bytes": 13527,
+      "error_bytes": 13527,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 13527,
+          "text": "#! bash oh-my-bash.module\n#\n# 2022-01-20 Koichi Murase: renamed from \"themes/colours.theme.sh\" to \"lib/omb-prompt-colors"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/tools/git-completion.bash",
+      "bytes": 78781,
+      "error_bytes": 46,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 403,
+          "bytes": 46,
+          "text": "${(M)${(k)parameters[@]}:#__gitcomp_builtin_*}"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/themes/kitsune/kitsune.theme.sh",
+      "bytes": 2086,
+      "error_bytes": 40,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 31,
+          "bytes": 40,
+          "text": "${_omb_prompt_teal}-${_omb_prompt_green}"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/lib/omb-util.sh",
+      "bytes": 501,
+      "error_bytes": 26,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 21,
+          "bytes": 26,
+          "text": "$REPLY == [\"$specialchars\""
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/lib/omb-completion.sh",
+      "bytes": 1795,
+      "error_bytes": 20,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 30,
+          "bytes": 1,
+          "text": "]"
+        },
+        {
+          "kind": "ERROR",
+          "line": 30,
+          "bytes": 19,
+          "text": "$word == [\"$breaks\""
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/lib/omb-prompt-base.sh",
+      "bytes": 21522,
+      "error_bytes": 20,
+      "error_nodes": 2,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "MISSING",
+          "line": 259,
+          "bytes": 0,
+          "text": "))"
+        },
+        {
+          "kind": "ERROR",
+          "line": 260,
+          "bytes": 1,
+          "text": ")"
+        },
+        {
+          "kind": "ERROR",
+          "line": 260,
+          "bytes": 19,
+          "text": "git_status_summary)"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/themes/developer/developer.theme.sh",
+      "bytes": 6926,
+      "error_bytes": 12,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 201,
+          "bytes": 12,
+          "text": " ($defaultip"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/themes/minimal-gh/minimal-gh.theme.sh",
+      "bytes": 2293,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 36,
+          "bytes": 3,
+          "text": "10#"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/themes/axin/axin.theme.sh",
+      "bytes": 1259,
+      "error_bytes": 0,
+      "error_nodes": 0,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "MISSING",
+          "line": 6,
+          "bytes": 0,
+          "text": "]]"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/themes/binaryanomaly/binaryanomaly.theme.sh",
+      "bytes": 2826,
+      "error_bytes": 0,
+      "error_nodes": 0,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "MISSING",
+          "line": 4,
+          "bytes": 0,
+          "text": "]]"
+        }
+      ]
+    },
+    {
+      "path": "corpus/oh-my-bash/themes/hawaii50/hawaii50.theme.sh",
+      "bytes": 6821,
+      "error_bytes": 0,
+      "error_nodes": 0,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "MISSING",
+          "line": 176,
+          "bytes": 0,
+          "text": "}"
+        }
+      ]
+    }
+  ]
+}

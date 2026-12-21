@@ -1,0 +1,74 @@
+{
+  "lang": "tsx",
+  "tree_sitter_abi": 14,
+  "files": 313,
+  "files_with_issue": 4,
+  "bytes": 3663652,
+  "error_bytes": 12,
+  "error_nodes": 4,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.167894709,
+  "ms_per_mb": 48.053243699015084,
+  "failed_files": [
+    {
+      "path": "corpus/excalidraw/packages/excalidraw/tests/clipboard.test.tsx",
+      "bytes": 37559,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 48,
+          "bytes": 3,
+          "text": ">()"
+        }
+      ]
+    },
+    {
+      "path": "corpus/excalidraw/packages/excalidraw/tests/commandPalette.test.tsx",
+      "bytes": 19572,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 26,
+          "bytes": 3,
+          "text": ">()"
+        }
+      ]
+    },
+    {
+      "path": "corpus/excalidraw/packages/excalidraw/tests/onDuplicate.test.tsx",
+      "bytes": 22961,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 46,
+          "bytes": 3,
+          "text": ">()"
+        }
+      ]
+    },
+    {
+      "path": "corpus/excalidraw/packages/excalidraw/tests/wheel.test.tsx",
+      "bytes": 14354,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 38,
+          "bytes": 3,
+          "text": ">()"
+        }
+      ]
+    }
+  ]
+}

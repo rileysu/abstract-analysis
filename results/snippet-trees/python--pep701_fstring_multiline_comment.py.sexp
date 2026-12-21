@@ -1,0 +1,1 @@
+(module (expression_statement (assignment left: (identifier) right: (integer))) (expression_statement (assignment left: (identifier) right: (string (string_start) (string_content) (interpolation expression: (binary_operator left: (identifier) (comment) right: (integer))) (string_end)))))

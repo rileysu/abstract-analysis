@@ -1,0 +1,500 @@
+{
+  "lang": "python",
+  "tree_sitter_abi": 15,
+  "files": 758,
+  "files_with_issue": 28,
+  "bytes": 13013090,
+  "error_bytes": 156,
+  "error_nodes": 39,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.518784875,
+  "ms_per_mb": 41.80293605039234,
+  "failed_files": [
+    {
+      "path": "corpus/cpython/Lib/site.py",
+      "bytes": 42915,
+      "error_bytes": 16,
+      "error_nodes": 4,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 51,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 52,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 53,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 54,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/concurrent/futures/__init__.py",
+      "bytes": 1450,
+      "error_bytes": 12,
+      "error_nodes": 3,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 20,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 21,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 46,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/collections/__init__.py",
+      "bytes": 54918,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 35,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 36,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/ctypes/util.py",
+      "bytes": 18467,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 4,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 5,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/dataclasses.py",
+      "bytes": 71617,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 8,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 9,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/doctest.py",
+      "bytes": 112918,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 109,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 110,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/inspect.py",
+      "bytes": 131854,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 156,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 158,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/pathlib/__init__.py",
+      "bytes": 54405,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 20,
+          "bytes": 4,
+          "text": "lazy"
+        },
+        {
+          "kind": "ERROR",
+          "line": 21,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/_colorize.py",
+      "bytes": 21205,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 7,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/argparse.py",
+      "bytes": 114307,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 95,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/contextlib.py",
+      "bytes": 29298,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 9,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/ctypes/__init__.py",
+      "bytes": 22126,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 7,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/ctypes/_layout.py",
+      "bytes": 11448,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 12,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/difflib.py",
+      "bytes": 85247,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 36,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/hashlib.py",
+      "bytes": 11967,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 56,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/http/cookies.py",
+      "bytes": 22590,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 135,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/http/server.py",
+      "bytes": 44124,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 88,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/pickletools.py",
+      "bytes": 95082,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 19,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/pkgutil.py",
+      "bytes": 16578,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 12,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/profiling/sampling/live_collector/collector.py",
+      "bytes": 43424,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 12,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/profiling/sampling/pstats_collector.py",
+      "bytes": 17314,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 4,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/profiling/sampling/sample.py",
+      "bytes": 26647,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 9,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/tokenize.py",
+      "bytes": 23365,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 38,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/traceback.py",
+      "bytes": 84371,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 21,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/typing.py",
+      "bytes": 139193,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 31,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/unittest/runner.py",
+      "bytes": 11387,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 10,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/webbrowser.py",
+      "bytes": 30148,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 5,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    },
+    {
+      "path": "corpus/cpython/Lib/xml/utils.py",
+      "bytes": 1245,
+      "error_bytes": 4,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "lazy"
+        }
+      ]
+    }
+  ]
+}

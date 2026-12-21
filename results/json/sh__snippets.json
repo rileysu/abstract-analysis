@@ -1,0 +1,59 @@
+{
+  "lang": "bash",
+  "tree_sitter_abi": 15,
+  "files": 12,
+  "files_with_issue": 3,
+  "bytes": 1602,
+  "error_bytes": 4,
+  "error_nodes": 3,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.000187584,
+  "ms_per_mb": 122.78157327340824,
+  "failed_files": [
+    {
+      "path": "snippets/sh/posix_heredocs.sh",
+      "bytes": 135,
+      "error_bytes": 2,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 10,
+          "bytes": 2,
+          "text": "<<"
+        }
+      ]
+    },
+    {
+      "path": "snippets/sh/bash_extglob.sh",
+      "bytes": 93,
+      "error_bytes": 1,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 4,
+          "bytes": 1,
+          "text": "!"
+        }
+      ]
+    },
+    {
+      "path": "snippets/sh/posix_functions_redirs.sh",
+      "bytes": 136,
+      "error_bytes": 1,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 1,
+          "text": "<"
+        }
+      ]
+    }
+  ]
+}

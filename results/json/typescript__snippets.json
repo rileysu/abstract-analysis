@@ -1,0 +1,149 @@
+{
+  "lang": "typescript",
+  "tree_sitter_abi": 14,
+  "files": 22,
+  "files_with_issue": 7,
+  "bytes": 3044,
+  "error_bytes": 273,
+  "error_nodes": 11,
+  "missing_nodes": 1,
+  "best_parse_secs": 0.000306375,
+  "ms_per_mb": 105.53793429697767,
+  "failed_files": [
+    {
+      "path": "snippets/typescript/using_declarations.ts",
+      "bytes": 196,
+      "error_bytes": 196,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 196,
+          "text": "function g() {\n  using res = open();\n  using a = open(), b = open();\n  for (using x of items) {}\n}\nasync function h() {\n"
+        }
+      ]
+    },
+    {
+      "path": "snippets/typescript/import_attributes.ts",
+      "bytes": 185,
+      "error_bytes": 49,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 48,
+          "text": "{ default as cfg } from \"./cfg.json\" with { type"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 1,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "path": "snippets/typescript/export_type_star.ts",
+      "bytes": 108,
+      "error_bytes": 8,
+      "error_nodes": 2,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 4,
+          "text": "type"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 4,
+          "text": "type"
+        }
+      ]
+    },
+    {
+      "path": "snippets/typescript/variance_annotations.ts",
+      "bytes": 127,
+      "error_bytes": 7,
+      "error_nodes": 3,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 1,
+          "text": "T"
+        },
+        {
+          "kind": "ERROR",
+          "line": 2,
+          "bytes": 1,
+          "text": "T"
+        },
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 5,
+          "text": "out T"
+        }
+      ]
+    },
+    {
+      "path": "snippets/typescript/accessor_keyword.ts",
+      "bytes": 140,
+      "error_bytes": 5,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 3,
+          "bytes": 5,
+          "text": "count"
+        }
+      ]
+    },
+    {
+      "path": "snippets/typescript/import_defer.ts",
+      "bytes": 56,
+      "error_bytes": 5,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 1,
+          "bytes": 5,
+          "text": "defer"
+        }
+      ]
+    },
+    {
+      "path": "snippets/typescript/decorators_standard.ts",
+      "bytes": 252,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 1,
+      "issues": [
+        {
+          "kind": "MISSING",
+          "line": 7,
+          "bytes": 0,
+          "text": ")"
+        },
+        {
+          "kind": "ERROR",
+          "line": 7,
+          "bytes": 3,
+          "text": ") x"
+        }
+      ]
+    }
+  ]
+}

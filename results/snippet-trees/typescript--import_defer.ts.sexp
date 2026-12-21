@@ -1,0 +1,1 @@
+(program (import_statement (ERROR (identifier)) (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (expression_statement (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments))))

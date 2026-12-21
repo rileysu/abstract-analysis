@@ -1,0 +1,7 @@
+rust	abi=15	loads=true
+python	abi=15	loads=true
+javascript	abi=15	loads=true
+typescript	abi=14	loads=true
+tsx	abi=14	loads=true
+bash	abi=15	loads=true
+tree-sitter LANGUAGE_VERSION=15 MIN_COMPATIBLE=13

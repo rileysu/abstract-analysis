@@ -1,0 +1,7 @@
+tree-sitter 0.27.3: rust=loads python=loads javascript=loads typescript=loads tsx=loads bash=loads 
+tree-sitter 0.26.13: rust=loads python=loads javascript=loads typescript=loads tsx=loads bash=loads 
+tree-sitter 0.25.10: rust=loads python=loads javascript=loads typescript=loads tsx=loads bash=loads 
+tree-sitter 0.25.0: rust=loads python=loads javascript=loads typescript=loads tsx=loads bash=loads 
+tree-sitter 0.24.7: rust=FAILS python=FAILS javascript=FAILS typescript=loads tsx=loads bash=FAILS 
+tree-sitter 0.22.6: BUILD FAILS: error[E0277]: the trait bound `tree_sitter::Language: From<tree_sitter_language::LanguageFn>` is not satisfied error[E0277]: the trait bound `tree_sitter::Language: From<tree_sitter_language::LanguageFn>` is not satisfied 
+tree-sitter 0.20.10: BUILD FAILS: error[E0277]: the trait bound `tree_sitter::Language: From<tree_sitter_language::LanguageFn>` is not satisfied error[E0277]: the trait bound `tree_sitter::Language: From<tree_sitter_language::LanguageFn>` is not satisfied 

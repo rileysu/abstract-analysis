@@ -1,0 +1,29 @@
+{
+  "lang": "typescript",
+  "tree_sitter_abi": 14,
+  "files": 433,
+  "files_with_issue": 1,
+  "bytes": 6017015,
+  "error_bytes": 3,
+  "error_nodes": 1,
+  "missing_nodes": 0,
+  "best_parse_secs": 0.183717917,
+  "ms_per_mb": 32.01624036772253,
+  "failed_files": [
+    {
+      "path": "corpus/excalidraw/packages/excalidraw/tests/element/dragElements.test.ts",
+      "bytes": 6960,
+      "error_bytes": 3,
+      "error_nodes": 1,
+      "missing_nodes": 0,
+      "issues": [
+        {
+          "kind": "ERROR",
+          "line": 22,
+          "bytes": 3,
+          "text": ">()"
+        }
+      ]
+    }
+  ]
+}
