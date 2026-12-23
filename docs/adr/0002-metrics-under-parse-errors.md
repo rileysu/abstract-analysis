@@ -1,6 +1,6 @@
 # Withhold a metric that a parse error could change
 
-The parser returns a tree even for code it cannot fully parse, so a metric read from that tree can be wrong with no sign of it. We show a metric only when the parse error cannot change its value, and otherwise withhold it and give the user the reason. Each metric decides this from where the error is, so one error can withhold the clone ratio of a file and leave its SLOC.
+The parser returns a tree even for code it cannot fully parse, so a metric read from that tree can be wrong with no sign of it. We show a metric only when the parse error cannot change its value, and otherwise withhold it and give the user the reason. Each measure decides this from where the error is, and a withheld measure withholds every metric that needs it, so one error can withhold a repo's clone ratio and leave its SLOC.
 
 ## Considered Options
 
@@ -10,6 +10,6 @@ The parser returns a tree even for code it cannot fully parse, so a metric read 
 
 ## Consequences
 
-- One file can withhold a repo's erosion or clone ratio until the user excludes that file.
-- Every metric must state which errors affect it.
+- One file can withhold the erosion or clone ratio of its language and of the whole repo until the user excludes that file. The values of other languages stay.
+- Every measure must state which errors affect it.
 - A wrong tree with no error node gives no signal, so its values are still shown.
