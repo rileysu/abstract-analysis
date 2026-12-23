@@ -1,0 +1,684 @@
+# Hand-written pairs. Labels were written and committed before any variant ran.
+#
+# Label rule. "clone" when one shell function could replace both snippets, taking the renamed
+# variables and changed data as parameters. "different" when that function would need a parameter
+# that picks a command, a subcommand, an option, an operator or a piece of code, or when the
+# snippets use their variables in different places.
+#
+# Format: "=== id | class | label | what changes", snippet A, "---", snippet B.
+# A pair is matched when the outermost statements of A and B get the same normalised form.
+=== e1 | exact | clone | nothing
+backup() {
+  local src=$1
+  cp "$src" "$src.bak"
+  chmod 600 "$src.bak"
+}
+---
+backup() {
+  local src=$1
+  cp "$src" "$src.bak"
+  chmod 600 "$src.bak"
+}
+=== e2 | exact | clone | comments and indentation
+backup() {
+  # keep a copy first
+  local src=$1
+  cp "$src" "$src.bak"
+  chmod 600 "$src.bak"
+}
+---
+backup() {
+      local src=$1
+
+      cp "$src" "$src.bak"   # the copy
+      # owner only
+      chmod 600 "$src.bak"
+}
+=== e3 | exact | clone | then on its own line
+if [ -f "$conf" ]; then
+  . "$conf"
+  loaded=yes
+fi
+---
+if [ -f "$conf" ]
+then
+  . "$conf"
+  loaded=yes
+fi
+=== e4 | exact | clone | comments between case items
+case "$mode" in
+  fast) run_fast "$input" ;;
+  slow) run_slow "$input" ;;
+  *) usage; exit 2 ;;
+esac
+---
+case "$mode" in
+  # skips the checks
+  fast) run_fast "$input" ;;
+
+  slow) run_slow "$input" ;;
+  *) usage; exit 2 ;;
+esac
+=== e5 | exact | clone | line continuation
+for f in *.o; do
+  cc -o "${f%.o}" "$f" -lm
+  strip "${f%.o}"
+done
+---
+for f in *.o; do
+  cc -o "${f%.o}" \
+    "$f" \
+    -lm
+  strip "${f%.o}"
+done
+=== e6 | exact | clone | nothing, function with a heredoc
+usage() {
+  cat <<EOF
+Usage: $0 [options] file
+  -h  show this help
+EOF
+  exit 0
+}
+---
+usage() {
+  cat <<EOF
+Usage: $0 [options] file
+  -h  show this help
+EOF
+  exit 0
+}
+=== e7 | exact | clone | nothing, pipeline outside any block
+grep -v '^#' "$list" |
+  cut -d: -f1 |
+  sort -u >names.txt
+---
+grep -v '^#' "$list" |
+  cut -d: -f1 |
+  sort -u >names.txt
+=== e8 | exact | clone | nothing, subshell
+(
+  cd "$dir" || exit 1
+  make clean
+  make all
+)
+---
+(
+  cd "$dir" || exit 1
+  make clean
+  make all
+)
+=== e9 | exact | clone | nothing, brace group
+{
+  echo "start"
+  date
+  uname -a
+} >"$log"
+---
+{
+  echo "start"
+  date
+  uname -a
+} >"$log"
+=== r1 | renamed | clone | local variables
+checksum() {
+  local file=$1 out=$2
+  sha256sum "$file" >"$out"
+  echo "$out"
+}
+---
+checksum() {
+  local input=$1 target=$2
+  sha256sum "$input" >"$target"
+  echo "$target"
+}
+=== r2 | renamed | clone | function name and locals
+get_owner() {
+  local path=$1
+  stat -c %U "$path"
+  return $?
+}
+---
+file_user() {
+  local f=$1
+  stat -c %U "$f"
+  return $?
+}
+=== r3 | renamed | clone | loop variable
+for file in "$src"/*; do
+  gzip "$file"
+  mv "$file.gz" "$dest"
+done
+---
+for entry in "$from"/*; do
+  gzip "$entry"
+  mv "$entry.gz" "$to"
+done
+=== r4 | renamed | clone | variable named by a word after read
+while read -r line; do
+  count=$((count + 1))
+  echo "$count $line"
+done
+---
+while read -r row; do
+  n=$((n + 1))
+  echo "$n $row"
+done
+=== r5 | renamed | clone | variables inside expansion operators
+if [ -z "${name%%.*}" ]; then
+  base=${name##*/}
+  ext=${base:-none}
+fi
+---
+if [ -z "${target%%.*}" ]; then
+  leaf=${target##*/}
+  suffix=${leaf:-none}
+fi
+=== r6 | renamed | clone | array names
+add_all() {
+  local -a items=()
+  for i in "$@"; do items+=("$i"); done
+  printf '%s\n' "${items[@]}"
+}
+---
+add_all() {
+  local -a words=()
+  for w in "$@"; do words+=("$w"); done
+  printf '%s\n' "${words[@]}"
+}
+=== r7 | renamed | clone | variables inside a heredoc
+write_unit() {
+  cat >"$out" <<EOF
+name=$name
+port=$port
+EOF
+  chmod 644 "$out"
+}
+---
+write_unit() {
+  cat >"$dest" <<EOF
+name=$service
+port=$number
+EOF
+  chmod 644 "$dest"
+}
+=== r8 | renamed | clone | recursive function name
+walk() {
+  local d
+  for d in "$1"/*/; do walk "$d"; done
+  echo "$1"
+}
+---
+visit() {
+  local sub
+  for sub in "$1"/*/; do visit "$sub"; done
+  echo "$1"
+}
+=== r9 | renamed | clone | helper function defined inside
+setup() {
+  say() { printf '%s\n' "$1" >&2; }
+  say "$start"
+  say "$stop"
+}
+---
+prepare() {
+  note() { printf '%s\n' "$1" >&2; }
+  note "$begin"
+  note "$end"
+}
+=== r10 | renamed | clone | variables in a subshell
+(
+  cd "$repo" || exit 1
+  tar cf "$archive" .
+  gzip "$archive"
+)
+---
+(
+  cd "$tree" || exit 1
+  tar cf "$bundle" .
+  gzip "$bundle"
+)
+=== r11 | renamed | different | second use picks the other variable
+swap_in() {
+  cp "$old" "$new"
+  sync
+  rm "$old"
+}
+---
+swap_in() {
+  cp "$from" "$to"
+  sync
+  rm "$to"
+}
+=== l1 | literal | clone | quoted strings
+greet() {
+  echo "Building the docs"
+  printf '%s\n' "docs done"
+}
+---
+greet() {
+  echo "Running the tests"
+  printf '%s\n' "tests done"
+}
+=== l2 | literal | clone | numbers
+wait_up() {
+  tries=30
+  sleep 5
+  exit 1
+}
+---
+wait_up() {
+  tries=100
+  sleep 2
+  exit 3
+}
+=== l3 | literal | clone | unquoted words as first arguments
+if [ -d "$root" ]; then
+  cd src
+  mkdir build
+  touch ready
+fi
+---
+if [ -d "$root" ]; then
+  cd lib
+  mkdir dist
+  touch finished
+fi
+=== l4 | literal | clone | unquoted paths
+install_conf() {
+  cp conf/app.conf /etc/app/app.conf
+  chown root /etc/app/app.conf
+}
+---
+install_conf() {
+  cp conf/db.conf /etc/db/db.conf
+  chown admin /etc/db/db.conf
+}
+=== l5 | literal | clone | heredoc body, same number of lines
+help_text() {
+  cat <<'EOF'
+Usage: build [target]
+Builds the target.
+EOF
+  exit 0
+}
+---
+help_text() {
+  cat <<'EOF'
+Usage: clean [path]
+Removes the path.
+EOF
+  exit 0
+}
+=== l6 | literal | clone | heredoc body, other number of lines
+help_text() {
+  cat <<'EOF'
+Usage: build [target]
+EOF
+  exit 0
+}
+---
+help_text() {
+  cat <<'TEXT'
+Usage: clean [path]
+Removes the path.
+
+Exits 1 when the path is missing.
+TEXT
+  exit 0
+}
+=== l7 | literal | clone | word becomes a quoted string
+label() {
+  title=Report
+  echo "$title"
+  color=red
+}
+---
+label() {
+  title="Weekly report"
+  echo "$title"
+  color="dark red"
+}
+=== l8 | literal | clone | number becomes a word
+defaults() {
+  jobs=4
+  verbose=0
+  echo "$jobs $verbose"
+}
+---
+defaults() {
+  jobs=auto
+  verbose=no
+  echo "$jobs $verbose"
+}
+=== l9 | literal | clone | case patterns
+case "$1" in
+  start) state=on; echo "$state" ;;
+  stop) state=off; echo "$state" ;;
+esac
+---
+case "$1" in
+  open) state=up; echo "$state" ;;
+  close) state=down; echo "$state" ;;
+esac
+=== l10 | literal | clone | items of a for list, same count
+for pkg in curl git jq; do
+  echo "checking $pkg"
+  command -v "$pkg"
+done
+---
+for pkg in make gcc vim; do
+  echo "looking for $pkg"
+  command -v "$pkg"
+done
+=== l11 | literal | clone | items of a for list, other count
+for pkg in curl git jq; do
+  echo "checking $pkg"
+  command -v "$pkg"
+done
+---
+for pkg in make gcc vim tmux zsh; do
+  echo "checking $pkg"
+  command -v "$pkg"
+done
+=== l12 | literal | clone | value of an option
+fetch() {
+  curl --retry=3 --max-time 10 "$url"
+  tail -n 20 "$log"
+}
+---
+fetch() {
+  curl --retry=5 --max-time 60 "$url"
+  tail -n 50 "$log"
+}
+=== l13 | literal | clone | text beside an expansion in a path
+publish() {
+  cp "$out/report.txt" $dest/reports/
+  rm -f "$out/report.txt"
+}
+---
+publish() {
+  cp "$out/summary.csv" $dest/tables/
+  rm -f "$out/summary.csv"
+}
+=== l14 | literal | clone | words in a pipeline outside any block
+grep -v '^#' "$list" |
+  cut -d: -f1 |
+  sort -u >names.txt
+---
+grep -v '^;' "$list" |
+  cut -d: -f1 |
+  sort -u >users.txt
+=== c1 | command | different | command name
+place() {
+  cp "$1" "$2"
+  echo "$2"
+}
+---
+place() {
+  mv "$1" "$2"
+  echo "$2"
+}
+=== c2 | command | different | every command name
+if [ -n "$path" ]; then
+  mkdir "$path"
+  chmod 700 "$path"
+fi
+---
+if [ -n "$path" ]; then
+  rm "$path"
+  kill 700 "$path"
+fi
+=== c3 | command | different | option
+keep() {
+  grep -v "$pattern" "$file"
+  echo "$file"
+}
+---
+keep() {
+  grep -c "$pattern" "$file"
+  echo "$file"
+}
+=== c4 | command | different | git subcommand
+save() {
+  git add "$file"
+  git status
+}
+---
+save() {
+  git rm "$file"
+  git status
+}
+=== c5 | command | different | systemctl subcommand
+for unit in "$@"; do
+  systemctl start "$unit"
+  echo "$unit"
+done
+---
+for unit in "$@"; do
+  systemctl stop "$unit"
+  echo "$unit"
+done
+=== c6 | command | different | subcommand after an option
+packages() {
+  apt-get -y install "$pkg"
+  echo "$pkg"
+}
+---
+packages() {
+  apt-get -y remove "$pkg"
+  echo "$pkg"
+}
+=== c7 | command | different | subcommand of a tool no list knows
+release() {
+  mytool deploy "$env"
+  echo "$env"
+}
+---
+release() {
+  mytool destroy "$env"
+  echo "$env"
+}
+=== c8 | command | different | command run through sudo
+for f in "$@"; do
+  sudo cat "$f"
+  echo "$f"
+done
+---
+for f in "$@"; do
+  sudo rm "$f"
+  echo "$f"
+done
+=== c9 | command | different | operator of the test command
+if test -f "$path"; then
+  echo "$path"
+  found=1
+fi
+---
+if test -d "$path"; then
+  echo "$path"
+  found=1
+fi
+=== c10 | command | different | operator of brackets
+if [ -f "$path" ]; then
+  echo "$path"
+  found=1
+fi
+---
+if [ -d "$path" ]; then
+  echo "$path"
+  found=1
+fi
+=== c11 | command | different | comparison of the test command
+if test "$a" = "$b"; then
+  echo "$a"
+  found=1
+fi
+---
+if test "$a" != "$b"; then
+  echo "$a"
+  found=1
+fi
+=== c12 | command | different | and against or
+check() {
+  ping "$host" && echo "$host"
+  sleep 1
+}
+---
+check() {
+  ping "$host" || echo "$host"
+  sleep 1
+}
+=== c13 | command | different | overwrite against append
+record() {
+  date >"$log"
+  uptime >"$log"
+}
+---
+record() {
+  date >>"$log"
+  uptime >>"$log"
+}
+=== c14 | command | different | command in a substitution
+split_path() {
+  part=$(basename "$1")
+  echo "$part"
+}
+---
+split_path() {
+  part=$(dirname "$1")
+  echo "$part"
+}
+=== c15 | command | different | command in a substitution inside a string
+whose() {
+  echo "from $(whoami)"
+  sleep 1
+}
+---
+whose() {
+  echo "from $(hostname)"
+  sleep 1
+}
+=== c16 | command | different | command in a pipeline outside any block
+cat "$list" |
+  sort |
+  uniq >"$out"
+---
+cat "$list" |
+  shuf |
+  head >"$out"
+=== c17 | command | different | functions called by case items
+case "$1" in
+  a) do_start "$2" ;;
+  b) do_stop "$2" ;;
+esac
+---
+case "$1" in
+  a) print_help "$2" ;;
+  b) print_version "$2" ;;
+esac
+=== c18 | command | different | awk program in a string
+total() {
+  awk '{ print $1 }' "$file"
+  echo "$file"
+}
+---
+total() {
+  awk '{ s += $2 } END { print s / NR }' "$file"
+  echo "$file"
+}
+=== c19 | command | different | shell code in a string, as in git tests
+check_all() {
+  test_expect_success "$1" '
+    git init repo &&
+    test_path_is_dir repo
+  '
+  echo "$1"
+}
+---
+check_all() {
+  test_expect_success "$1" '
+    rm -rf out &&
+    grep foo log
+  '
+  echo "$1"
+}
+=== c20 | command | different | shell option turned off
+strict() {
+  set -e
+  echo "$1"
+}
+---
+strict() {
+  set +e
+  echo "$1"
+}
+=== s1 | restyled | clone | quotes added round expansions
+tidy() {
+  rm $tmp/$name
+  echo $name
+}
+---
+tidy() {
+  rm "$tmp/$name"
+  echo "$name"
+}
+=== s2 | restyled | clone | braces added round variable names
+tidy() {
+  rm "$tmp/$name"
+  echo "$name"
+}
+---
+tidy() {
+  rm "${tmp}/${name}"
+  echo "${name}"
+}
+=== s3 | restyled | clone | backticks become a dollar paren
+stamp() {
+  now=`date +%s`
+  echo "$now"
+}
+---
+stamp() {
+  now=$(date +%s)
+  echo "$now"
+}
+=== s4 | restyled | clone | function keyword
+stamp() {
+  now=$(date +%s)
+  echo "$now"
+}
+---
+function stamp {
+  now=$(date +%s)
+  echo "$now"
+}
+=== s5 | restyled | clone | single brackets become double
+if [ -f "$path" ]; then
+  echo "$path"
+  found=1
+fi
+---
+if [[ -f "$path" ]]; then
+  echo "$path"
+  found=1
+fi
+=== s6 | restyled | clone | test becomes brackets
+if test -f "$path"; then
+  echo "$path"
+  found=1
+fi
+---
+if [ -f "$path" ]; then
+  echo "$path"
+  found=1
+fi
+=== s7 | restyled | clone | single quotes become double
+notice() {
+  echo 'all done'
+  printf '%s\n' "$1"
+}
+---
+notice() {
+  echo "all done"
+  printf "%s\n" "$1"
+}

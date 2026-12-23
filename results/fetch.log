@@ -1,0 +1,14 @@
+https://codeload.github.com/git/git/tar.gz/03b41523c576f26ad34085378717a0c1b287470f 234c011d07f7a7c8420ad3a1b692e71ec5b5a62a4626b07bc8d20a332eb3b1a8
+git-t 1232
+https://codeload.github.com/scop/bash-completion/tar.gz/9fc2ebb1b93a4b4547cf33c2db06738ec0976651 90421e7543ad4a4af876623aae0780adf2eee6108caa0ab178fc27b5dddf5663
+bash-completion 541
+https://codeload.github.com/ohmybash/oh-my-bash/tar.gz/94c2977eda06f230aafa9628fcd869123f01896b 2d50a7eb5573d3611e9fe46e4c56b27e230cb6941c8fe88f695d71bfefaffff9
+oh-my-bash 235
+https://ftp.gnu.org/gnu/hello/hello-2.12.2.tar.gz 5a9a996dc292cc24dcf411cee87e92f6aae5b8d13bd9c6819b4c7a9dce0818ab
+https://ftp.gnu.org/gnu/sed/sed-4.9.tar.xz 6e226b732e1cd739464ad6862bd1a1aba42d7982922da7a53519631d24975181
+https://ftp.gnu.org/gnu/grep/grep-3.12.tar.xz 2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9
+https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3
+https://ftp.gnu.org/gnu/coreutils/coreutils-9.7.tar.xz e8bb26ad0293f9b5a1fc43fb42ba970e312c66ce92c1b0b16713d7500db251bf
+https://ftp.gnu.org/gnu/tar/tar-1.35.tar.xz 4d62ff37342ec7aed748535323930c7cf94acf71c3591882b26a7ea50f3edc16
+gnu-configure 6
+gnu-build-aux 78
