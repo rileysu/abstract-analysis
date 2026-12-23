@@ -13,6 +13,17 @@ A number reported to the user for a repo or one language in it, computed from me
 **Abstract metric**:
 A metric computed from source code alone, whose definition does not depend on any particular language.
 
+**Gate**:
+The check that decides whether a repo passes, by applying gate rules to its metrics.
+
+**Gate rule**:
+A condition on one metric, for one language or for all the code combined.
+_Avoid_: rule, which can also mean a counting rule for CC
+
+**Base**:
+The commit whose code the current code is compared with to see whether a metric rose.
+_Avoid_: baseline, base branch
+
 **Section**:
 A function or file that a measure analyses to produce one value.
 _Avoid_: module, scope, unit
