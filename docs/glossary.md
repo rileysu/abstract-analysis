@@ -8,7 +8,7 @@ abstract-analysis computes metrics for a repo of Rust, Python, JS/TS or shell co
 A number computed for one section, from which metrics are built.
 
 **Metric**:
-A number reported to the user for a repo, computed from measures and shown with what explains it.
+A number reported to the user for a repo or one language in it, computed from measures and shown with what explains it.
 
 **Abstract metric**:
 A metric computed from source code alone, whose definition does not depend on any particular language.

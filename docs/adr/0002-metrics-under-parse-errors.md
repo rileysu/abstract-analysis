@@ -10,6 +10,6 @@ The parser returns a tree even for code it cannot fully parse, so a metric read 
 
 ## Consequences
 
-- One file can withhold a repo's erosion or clone ratio until the user excludes that file.
+- One file can withhold the erosion or clone ratio of its language and of the whole repo until the user excludes that file. The values of other languages stay.
 - Every measure must state which errors affect it.
 - A wrong tree with no error node gives no signal, so its values are still shown.
