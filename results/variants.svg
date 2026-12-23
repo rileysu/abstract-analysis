@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="342" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="170" y="28" font-weight="bold">Pairs classified wrongly, of 61</text>
+<text x="500" y="28" font-weight="bold">False matches in 100 sampled groups</text>
+<text x="10" y="63">V1-port</text>
+<rect x="170" y="48" width="261" height="20" fill="#4477aa"/><text x="437" y="63">29</text>
+<rect x="500" y="48" width="231" height="20" fill="#cc6677"/><text x="737" y="63">33</text>
+<text x="10" y="97">V2-commands</text>
+<rect x="170" y="82" width="225" height="20" fill="#4477aa"/><text x="401" y="97">25</text>
+<rect x="500" y="82" width="161" height="20" fill="#cc6677"/><text x="667" y="97">23</text>
+<text x="10" y="131">V3-options</text>
+<rect x="170" y="116" width="171" height="20" fill="#4477aa"/><text x="347" y="131">19</text>
+<rect x="500" y="116" width="70" height="20" fill="#cc6677"/><text x="576" y="131">10</text>
+<text x="10" y="165">V4-first-word</text>
+<rect x="170" y="150" width="108" height="20" fill="#4477aa"/><text x="284" y="165">12</text>
+<rect x="500" y="150" width="28" height="20" fill="#cc6677"/><text x="534" y="165">4</text>
+<text x="10" y="199">V5-subcommand-list</text>
+<rect x="170" y="184" width="90" height="20" fill="#4477aa"/><text x="266" y="199">10</text>
+<rect x="500" y="184" width="49" height="20" fill="#cc6677"/><text x="555" y="199">7</text>
+<text x="10" y="233">V6-words</text>
+<rect x="170" y="218" width="198" height="20" fill="#4477aa"/><text x="374" y="233">22</text>
+<rect x="500" y="218" width="14" height="20" fill="#cc6677"/><text x="520" y="233">2</text>
+<text x="10" y="267">V7-variables-only</text>
+<rect x="170" y="252" width="225" height="20" fill="#4477aa"/><text x="401" y="267">25</text>
+<rect x="500" y="252" width="0" height="20" fill="#cc6677"/><text x="506" y="267">0</text>
+<text x="10" y="301">V8-list-wide</text>
+<rect x="170" y="286" width="45" height="20" fill="#4477aa"/><text x="221" y="301">5</text>
+<rect x="500" y="286" width="49" height="20" fill="#cc6677"/><text x="555" y="301">7</text>
+</svg>
