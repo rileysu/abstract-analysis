@@ -1,0 +1,3517 @@
+{
+ "seed": "issue-19",
+ "n": 100,
+ "variants": {
+  "V1-port": {
+   "pool": 1203,
+   "pool_identical_text": 536,
+   "groups": [
+    "750a57a19f",
+    "272a0bf464",
+    "4f464a4527",
+    "1d307ef3b6",
+    "6cf530ec74",
+    "92bcddf554",
+    "e5da652d2a",
+    "e53eea095e",
+    "2a2e0986d9",
+    "3ebfb904bf",
+    "b76e6a3129",
+    "06ab29bb20",
+    "e166cd38dd",
+    "58c58b5e79",
+    "cb7257cd88",
+    "baa4c77aca",
+    "f7d8fe63f5",
+    "030b475492",
+    "64ad731878",
+    "6633720fce",
+    "1196a755f5",
+    "6e4f4c6153",
+    "0f542dfa7a",
+    "bd460b3f7a",
+    "41ed47957f",
+    "a22c33a2da",
+    "dbc748b12d",
+    "78523b0b96",
+    "2d30e327f1",
+    "0cfb864b52",
+    "d036bddad4",
+    "2f7be81aa0",
+    "7a5f4fc244",
+    "5332844581",
+    "75eeddb7d2",
+    "538fb8cb56",
+    "e6bdcbb903",
+    "64bb6abd59",
+    "f31537bbcd",
+    "f957dca6ba",
+    "18916d8c4a",
+    "2f7fd9c63f",
+    "e072c291f8",
+    "85d4c00206",
+    "c82656e644",
+    "fe944030e2",
+    "600535fd76",
+    "807f9f3211",
+    "c288849aec",
+    "56282c6c47",
+    "590042857f",
+    "586cbc09e9",
+    "5e438ff98a",
+    "8a2362d005",
+    "50ef6f550b",
+    "0bedb73a90",
+    "4a3795f141",
+    "ce5c8bcb52",
+    "c9772e03ff",
+    "6fbb8059e4",
+    "c2f780da42",
+    "90cd29ded4",
+    "b9d5e4d8ab",
+    "8abcd3ac1e",
+    "aaf520e2ab",
+    "172b94d100",
+    "cfac8df511",
+    "fcabb35638",
+    "48e03257ad",
+    "3b88065c82",
+    "1552169c9a",
+    "e5dba079b6",
+    "4063299a27",
+    "5c8b7cf64b",
+    "0e502060dd",
+    "2ecc87f4db",
+    "a077185eab",
+    "317f221ecb",
+    "211ca49b90",
+    "29f0e5cca2",
+    "2edcee0106",
+    "15bc8856f8",
+    "8f4c9dc4a6",
+    "f082a00d35",
+    "4f761cea67",
+    "0ea7ade870",
+    "c318740bd6",
+    "d0483b4dad",
+    "89d6fd5adc",
+    "57d6e0bb0b",
+    "b61c6807e6",
+    "7f16f15a8c",
+    "26c6b64b80",
+    "11adaa312f",
+    "016d605765",
+    "a42f874978",
+    "85de71d3d8",
+    "fa0242b3ec",
+    "73d21c14a7",
+    "3c63e91b7b"
+   ]
+  },
+  "V2-commands": {
+   "pool": 1206,
+   "pool_identical_text": 584,
+   "groups": [
+    "750a57a19f",
+    "272a0bf464",
+    "4f464a4527",
+    "1d307ef3b6",
+    "2fbe175092",
+    "e5da652d2a",
+    "e53eea095e",
+    "2a2e0986d9",
+    "3ebfb904bf",
+    "217423fac2",
+    "06ab29bb20",
+    "e166cd38dd",
+    "58c58b5e79",
+    "e52c2eed42",
+    "cb7257cd88",
+    "f7d8fe63f5",
+    "030b475492",
+    "64ad731878",
+    "6633720fce",
+    "1196a755f5",
+    "6e4f4c6153",
+    "0f542dfa7a",
+    "bd460b3f7a",
+    "41ed47957f",
+    "a22c33a2da",
+    "c89eb964cc",
+    "78523b0b96",
+    "75c8c4895c",
+    "2d30e327f1",
+    "0cfb864b52",
+    "d036bddad4",
+    "2f7be81aa0",
+    "7a5f4fc244",
+    "5332844581",
+    "75eeddb7d2",
+    "71742b86ed",
+    "538fb8cb56",
+    "05ade9f375",
+    "64bb6abd59",
+    "f31537bbcd",
+    "f957dca6ba",
+    "18916d8c4a",
+    "e072c291f8",
+    "b02243418d",
+    "85d4c00206",
+    "c82656e644",
+    "600535fd76",
+    "807f9f3211",
+    "c288849aec",
+    "56282c6c47",
+    "590042857f",
+    "586cbc09e9",
+    "5e438ff98a",
+    "29e41b4589",
+    "50ef6f550b",
+    "0bedb73a90",
+    "9d98c0cfea",
+    "4a3795f141",
+    "ce5c8bcb52",
+    "c9772e03ff",
+    "6fbb8059e4",
+    "c2f780da42",
+    "b6efa6290d",
+    "b9d5e4d8ab",
+    "8abcd3ac1e",
+    "aaf520e2ab",
+    "172b94d100",
+    "f7bf0a8953",
+    "fcabb35638",
+    "48e03257ad",
+    "7fa2baf9ee",
+    "3b88065c82",
+    "1552169c9a",
+    "e5dba079b6",
+    "4063299a27",
+    "5c8b7cf64b",
+    "0e502060dd",
+    "2ecc87f4db",
+    "a077185eab",
+    "317f221ecb",
+    "211ca49b90",
+    "29f0e5cca2",
+    "2edcee0106",
+    "15bc8856f8",
+    "b7fcdfce1a",
+    "8f4c9dc4a6",
+    "f082a00d35",
+    "4f761cea67",
+    "0ea7ade870",
+    "c318740bd6",
+    "d0483b4dad",
+    "89d6fd5adc",
+    "57d6e0bb0b",
+    "e6cfd9acb1",
+    "b61c6807e6",
+    "7f16f15a8c",
+    "26c6b64b80",
+    "016d605765",
+    "4303a0f6b5",
+    "a42f874978"
+   ]
+  },
+  "V3-options": {
+   "pool": 1101,
+   "pool_identical_text": 638,
+   "groups": [
+    "750a57a19f",
+    "272a0bf464",
+    "4f464a4527",
+    "1d307ef3b6",
+    "2fbe175092",
+    "e5da652d2a",
+    "e53eea095e",
+    "2a2e0986d9",
+    "3ebfb904bf",
+    "217423fac2",
+    "2c5db7c5ad",
+    "e166cd38dd",
+    "58c58b5e79",
+    "e52c2eed42",
+    "cb7257cd88",
+    "f7d8fe63f5",
+    "030b475492",
+    "f9768165bf",
+    "0f542dfa7a",
+    "bd460b3f7a",
+    "41ed47957f",
+    "c89eb964cc",
+    "78523b0b96",
+    "7445912a92",
+    "75c8c4895c",
+    "0cfb864b52",
+    "5be71ee4e5",
+    "2f7be81aa0",
+    "7a5f4fc244",
+    "2d945ff731",
+    "5332844581",
+    "89521b591a",
+    "983dbedb5d",
+    "5fb7e033b2",
+    "71742b86ed",
+    "538fb8cb56",
+    "d4ceab5d5c",
+    "64bb6abd59",
+    "f31537bbcd",
+    "18916d8c4a",
+    "e072c291f8",
+    "b02243418d",
+    "85d4c00206",
+    "c82656e644",
+    "807f9f3211",
+    "ab12de4aaa",
+    "c288849aec",
+    "56282c6c47",
+    "590042857f",
+    "586cbc09e9",
+    "5e438ff98a",
+    "29e41b4589",
+    "50ef6f550b",
+    "0bedb73a90",
+    "9d98c0cfea",
+    "4a3795f141",
+    "97744d9769",
+    "f2568dea85",
+    "b6efa6290d",
+    "b9d5e4d8ab",
+    "8abcd3ac1e",
+    "aaf520e2ab",
+    "172b94d100",
+    "f7bf0a8953",
+    "fcabb35638",
+    "48e03257ad",
+    "7fa2baf9ee",
+    "3b88065c82",
+    "500009823f",
+    "e5dba079b6",
+    "05d9d87819",
+    "4063299a27",
+    "5c8b7cf64b",
+    "0e502060dd",
+    "2ecc87f4db",
+    "a077185eab",
+    "317f221ecb",
+    "211ca49b90",
+    "29f0e5cca2",
+    "2edcee0106",
+    "15bc8856f8",
+    "b7fcdfce1a",
+    "8f4c9dc4a6",
+    "f082a00d35",
+    "4f761cea67",
+    "971135c373",
+    "e8fdaefda2",
+    "1536f94efe",
+    "8615891956",
+    "89d6fd5adc",
+    "57d6e0bb0b",
+    "7b6039e4c3",
+    "b61c6807e6",
+    "04649a580a",
+    "7f16f15a8c",
+    "016d605765",
+    "4303a0f6b5",
+    "b4c750fa26",
+    "a42f874978",
+    "85de71d3d8"
+   ]
+  },
+  "V4-first-word": {
+   "pool": 1096,
+   "pool_identical_text": 630,
+   "groups": [
+    "750a57a19f",
+    "272a0bf464",
+    "4f464a4527",
+    "1d307ef3b6",
+    "2fbe175092",
+    "ce12e58e69",
+    "e53eea095e",
+    "2a2e0986d9",
+    "3ebfb904bf",
+    "217423fac2",
+    "2c5db7c5ad",
+    "e166cd38dd",
+    "58c58b5e79",
+    "cb7257cd88",
+    "f9768165bf",
+    "0f542dfa7a",
+    "bd460b3f7a",
+    "d120e1e03d",
+    "41ed47957f",
+    "c89eb964cc",
+    "78523b0b96",
+    "7445912a92",
+    "75c8c4895c",
+    "0cfb864b52",
+    "606a2c7d69",
+    "2f7be81aa0",
+    "7a5f4fc244",
+    "2d945ff731",
+    "5332844581",
+    "89521b591a",
+    "983dbedb5d",
+    "5fb7e033b2",
+    "71742b86ed",
+    "538fb8cb56",
+    "d4ceab5d5c",
+    "64bb6abd59",
+    "f31537bbcd",
+    "18916d8c4a",
+    "4193b5470f",
+    "e072c291f8",
+    "b02243418d",
+    "85d4c00206",
+    "c82656e644",
+    "ab12de4aaa",
+    "c288849aec",
+    "f7f41dbeeb",
+    "56282c6c47",
+    "590042857f",
+    "586cbc09e9",
+    "5e438ff98a",
+    "29e41b4589",
+    "50ef6f550b",
+    "0bedb73a90",
+    "9d98c0cfea",
+    "4a3795f141",
+    "409c1830f6",
+    "f2568dea85",
+    "b6efa6290d",
+    "b9d5e4d8ab",
+    "8abcd3ac1e",
+    "aaf520e2ab",
+    "172b94d100",
+    "f7bf0a8953",
+    "fcabb35638",
+    "48e03257ad",
+    "7fa2baf9ee",
+    "3b88065c82",
+    "500009823f",
+    "e5dba079b6",
+    "05d9d87819",
+    "4063299a27",
+    "5c8b7cf64b",
+    "0e502060dd",
+    "2ecc87f4db",
+    "a077185eab",
+    "317f221ecb",
+    "211ca49b90",
+    "2edcee0106",
+    "15bc8856f8",
+    "b7fcdfce1a",
+    "8f4c9dc4a6",
+    "f082a00d35",
+    "4f761cea67",
+    "971135c373",
+    "e8fdaefda2",
+    "1536f94efe",
+    "8615891956",
+    "89d6fd5adc",
+    "57d6e0bb0b",
+    "7b6039e4c3",
+    "b61c6807e6",
+    "04649a580a",
+    "7f16f15a8c",
+    "016d605765",
+    "4303a0f6b5",
+    "b4c750fa26",
+    "a42f874978",
+    "85de71d3d8",
+    "73d21c14a7",
+    "2db8a3525d"
+   ]
+  },
+  "V5-subcommand-list": {
+   "pool": 1110,
+   "pool_identical_text": 628,
+   "groups": [
+    "750a57a19f",
+    "272a0bf464",
+    "4f464a4527",
+    "1d307ef3b6",
+    "2fbe175092",
+    "ce12e58e69",
+    "e53eea095e",
+    "2a2e0986d9",
+    "3ebfb904bf",
+    "217423fac2",
+    "2c5db7c5ad",
+    "e166cd38dd",
+    "58c58b5e79",
+    "e52c2eed42",
+    "cb7257cd88",
+    "f9768165bf",
+    "0f542dfa7a",
+    "bd460b3f7a",
+    "41ed47957f",
+    "c89eb964cc",
+    "78523b0b96",
+    "7445912a92",
+    "75c8c4895c",
+    "0cfb864b52",
+    "606a2c7d69",
+    "2f7be81aa0",
+    "7a5f4fc244",
+    "2d945ff731",
+    "5332844581",
+    "89521b591a",
+    "983dbedb5d",
+    "5fb7e033b2",
+    "71742b86ed",
+    "538fb8cb56",
+    "d4ceab5d5c",
+    "64bb6abd59",
+    "f31537bbcd",
+    "18916d8c4a",
+    "4193b5470f",
+    "e072c291f8",
+    "b02243418d",
+    "85d4c00206",
+    "c82656e644",
+    "ab12de4aaa",
+    "c288849aec",
+    "56282c6c47",
+    "590042857f",
+    "586cbc09e9",
+    "5e438ff98a",
+    "29e41b4589",
+    "50ef6f550b",
+    "0bedb73a90",
+    "9d98c0cfea",
+    "4a3795f141",
+    "97744d9769",
+    "409c1830f6",
+    "f2568dea85",
+    "b6efa6290d",
+    "b9d5e4d8ab",
+    "8abcd3ac1e",
+    "aaf520e2ab",
+    "172b94d100",
+    "f7bf0a8953",
+    "fcabb35638",
+    "48e03257ad",
+    "7fa2baf9ee",
+    "3b88065c82",
+    "500009823f",
+    "e5dba079b6",
+    "05d9d87819",
+    "4063299a27",
+    "5c8b7cf64b",
+    "0e502060dd",
+    "2ecc87f4db",
+    "a077185eab",
+    "317f221ecb",
+    "211ca49b90",
+    "29f0e5cca2",
+    "2edcee0106",
+    "15bc8856f8",
+    "b7fcdfce1a",
+    "8f4c9dc4a6",
+    "f082a00d35",
+    "4f761cea67",
+    "971135c373",
+    "e8fdaefda2",
+    "1536f94efe",
+    "8615891956",
+    "89d6fd5adc",
+    "57d6e0bb0b",
+    "7b6039e4c3",
+    "b61c6807e6",
+    "04649a580a",
+    "7f16f15a8c",
+    "016d605765",
+    "4303a0f6b5",
+    "b4c750fa26",
+    "a42f874978",
+    "85de71d3d8",
+    "73d21c14a7"
+   ]
+  },
+  "V6-words": {
+   "pool": 1003,
+   "pool_identical_text": 682,
+   "groups": [
+    "750a57a19f",
+    "272a0bf464",
+    "4f464a4527",
+    "1d307ef3b6",
+    "2fbe175092",
+    "e5da652d2a",
+    "e53eea095e",
+    "2a2e0986d9",
+    "217423fac2",
+    "e166cd38dd",
+    "58c58b5e79",
+    "cb7257cd88",
+    "f9768165bf",
+    "0f542dfa7a",
+    "bd460b3f7a",
+    "d120e1e03d",
+    "41ed47957f",
+    "c89eb964cc",
+    "78523b0b96",
+    "7445912a92",
+    "75c8c4895c",
+    "2d30e327f1",
+    "0cfb864b52",
+    "5be71ee4e5",
+    "2f7be81aa0",
+    "7a5f4fc244",
+    "2d945ff731",
+    "5332844581",
+    "89521b591a",
+    "983dbedb5d",
+    "5fb7e033b2",
+    "538fb8cb56",
+    "d4ceab5d5c",
+    "64bb6abd59",
+    "f31537bbcd",
+    "8639c1a645",
+    "e072c291f8",
+    "b02243418d",
+    "85d4c00206",
+    "c82656e644",
+    "ab12de4aaa",
+    "c288849aec",
+    "f7f41dbeeb",
+    "56282c6c47",
+    "590042857f",
+    "586cbc09e9",
+    "5e438ff98a",
+    "6075584c5f",
+    "50ef6f550b",
+    "0bedb73a90",
+    "9d98c0cfea",
+    "4a3795f141",
+    "f2568dea85",
+    "b9d5e4d8ab",
+    "8abcd3ac1e",
+    "aaf520e2ab",
+    "172b94d100",
+    "f7bf0a8953",
+    "fcabb35638",
+    "48e03257ad",
+    "7fa2baf9ee",
+    "3b88065c82",
+    "500009823f",
+    "e5dba079b6",
+    "05d9d87819",
+    "4063299a27",
+    "0e502060dd",
+    "2ecc87f4db",
+    "a077185eab",
+    "317f221ecb",
+    "211ca49b90",
+    "2edcee0106",
+    "15bc8856f8",
+    "b7fcdfce1a",
+    "8f4c9dc4a6",
+    "f082a00d35",
+    "4f761cea67",
+    "971135c373",
+    "1536f94efe",
+    "8615891956",
+    "89d6fd5adc",
+    "57d6e0bb0b",
+    "7b6039e4c3",
+    "b61c6807e6",
+    "04649a580a",
+    "7f16f15a8c",
+    "016d605765",
+    "4303a0f6b5",
+    "b4c750fa26",
+    "a42f874978",
+    "18993cf517",
+    "85de71d3d8",
+    "73d21c14a7",
+    "2db8a3525d",
+    "ea9e8d4ea6",
+    "0c3d90bd65",
+    "e2059c95cc",
+    "1be5e5fa1d",
+    "4fce7577c3",
+    "c178871545"
+   ]
+  },
+  "V7-variables-only": {
+   "pool": 832,
+   "pool_identical_text": 744,
+   "groups": [
+    "c3beb5b8fe",
+    "750a57a19f",
+    "272a0bf464",
+    "4f464a4527",
+    "1d307ef3b6",
+    "e5da652d2a",
+    "e53eea095e",
+    "2a2e0986d9",
+    "e166cd38dd",
+    "58c58b5e79",
+    "cb7257cd88",
+    "f9768165bf",
+    "0f542dfa7a",
+    "bd460b3f7a",
+    "41ed47957f",
+    "c89eb964cc",
+    "78523b0b96",
+    "7445912a92",
+    "2d30e327f1",
+    "0cfb864b52",
+    "5be71ee4e5",
+    "2f7be81aa0",
+    "7a5f4fc244",
+    "ea316ea999",
+    "5332844581",
+    "983dbedb5d",
+    "d4ceab5d5c",
+    "64bb6abd59",
+    "239063e161",
+    "8639c1a645",
+    "e072c291f8",
+    "85d4c00206",
+    "c82656e644",
+    "ab12de4aaa",
+    "c288849aec",
+    "56282c6c47",
+    "590042857f",
+    "586cbc09e9",
+    "e93da3e0b3",
+    "9d98c0cfea",
+    "4a3795f141",
+    "b9d5e4d8ab",
+    "8abcd3ac1e",
+    "aaf520e2ab",
+    "172b94d100",
+    "f7bf0a8953",
+    "48e03257ad",
+    "7fa2baf9ee",
+    "d2bf2673c9",
+    "3b88065c82",
+    "e5dba079b6",
+    "4063299a27",
+    "0e502060dd",
+    "a077185eab",
+    "317f221ecb",
+    "211ca49b90",
+    "2edcee0106",
+    "15bc8856f8",
+    "b7fcdfce1a",
+    "8f4c9dc4a6",
+    "d16d2a3a28",
+    "1536f94efe",
+    "8615891956",
+    "02c6dbc4f0",
+    "89d6fd5adc",
+    "57d6e0bb0b",
+    "7b6039e4c3",
+    "b61c6807e6",
+    "04649a580a",
+    "7f16f15a8c",
+    "c2b92b1c26",
+    "016d605765",
+    "4303a0f6b5",
+    "b4c750fa26",
+    "a42f874978",
+    "18993cf517",
+    "85de71d3d8",
+    "43f1270bb4",
+    "73d21c14a7",
+    "2db8a3525d",
+    "ea9e8d4ea6",
+    "0c3d90bd65",
+    "e2059c95cc",
+    "1be5e5fa1d",
+    "4fce7577c3",
+    "c178871545",
+    "01a8e0a1ae",
+    "988ecb5f3e",
+    "b9de71fe9e",
+    "f279e476f2",
+    "9033f1c037",
+    "4885cf35ef",
+    "edc7c4a429",
+    "be06f43107",
+    "53bf5a5d81",
+    "372fad6a7e",
+    "92a0ae90f2",
+    "0dbb6680cd",
+    "eadbe7b41b",
+    "ed4ed5e49f"
+   ]
+  },
+  "V8-list-wide": {
+   "pool": 1188,
+   "pool_identical_text": 676,
+   "groups": [
+    "750a57a19f",
+    "272a0bf464",
+    "4f464a4527",
+    "1d307ef3b6",
+    "2fbe175092",
+    "ce12e58e69",
+    "e53eea095e",
+    "2a2e0986d9",
+    "3ebfb904bf",
+    "7c0fa647a0",
+    "217423fac2",
+    "2c5db7c5ad",
+    "e166cd38dd",
+    "58c58b5e79",
+    "e52c2eed42",
+    "cb7257cd88",
+    "f9768165bf",
+    "0f542dfa7a",
+    "bd460b3f7a",
+    "41ed47957f",
+    "c89eb964cc",
+    "78523b0b96",
+    "7445912a92",
+    "75c8c4895c",
+    "dee767a055",
+    "0cfb864b52",
+    "606a2c7d69",
+    "2f7be81aa0",
+    "7a5f4fc244",
+    "6cf574559f",
+    "2d945ff731",
+    "5332844581",
+    "89521b591a",
+    "983dbedb5d",
+    "5fb7e033b2",
+    "71742b86ed",
+    "538fb8cb56",
+    "d4ceab5d5c",
+    "64bb6abd59",
+    "f31537bbcd",
+    "18916d8c4a",
+    "4193b5470f",
+    "e072c291f8",
+    "b02243418d",
+    "85d4c00206",
+    "65dbb7f26f",
+    "c82656e644",
+    "ab12de4aaa",
+    "c288849aec",
+    "56282c6c47",
+    "590042857f",
+    "586cbc09e9",
+    "5e438ff98a",
+    "29e41b4589",
+    "50ef6f550b",
+    "0bedb73a90",
+    "9d98c0cfea",
+    "4a3795f141",
+    "97744d9769",
+    "409c1830f6",
+    "f2568dea85",
+    "b6efa6290d",
+    "b9d5e4d8ab",
+    "8abcd3ac1e",
+    "aaf520e2ab",
+    "172b94d100",
+    "f7bf0a8953",
+    "fcabb35638",
+    "0866f2a7b5",
+    "48e03257ad",
+    "7fa2baf9ee",
+    "3b88065c82",
+    "500009823f",
+    "e5dba079b6",
+    "05d9d87819",
+    "4063299a27",
+    "5c8b7cf64b",
+    "0e502060dd",
+    "2ecc87f4db",
+    "cc1f683c34",
+    "a077185eab",
+    "317f221ecb",
+    "211ca49b90",
+    "29f0e5cca2",
+    "2edcee0106",
+    "15bc8856f8",
+    "b7fcdfce1a",
+    "8f4c9dc4a6",
+    "f082a00d35",
+    "4f761cea67",
+    "971135c373",
+    "e8fdaefda2",
+    "1536f94efe",
+    "8615891956",
+    "89d6fd5adc",
+    "57d6e0bb0b",
+    "7b6039e4c3",
+    "b61c6807e6",
+    "04649a580a",
+    "7f16f15a8c"
+   ]
+  }
+ },
+ "groups": {
+  "016d605765": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/test-driver:34-39",
+    "gnu/grep-3.12/build-aux/test-driver:34-39",
+    "gnu/hello-2.12.2/build-aux/test-driver:34-39",
+    "gnu/sed-4.9/build-aux/test-driver:34-39"
+   ]
+  },
+  "01a8e0a1ae": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/git-version-gen:120-127",
+    "gnu/grep-3.12/build-aux/git-version-gen:120-127",
+    "gnu/sed-4.9/build-aux/git-version-gen:113-120"
+   ]
+  },
+  "02c6dbc4f0": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:272-276",
+    "gnu/grep-3.12/build-aux/config.rpath:272-276",
+    "gnu/hello-2.12.2/build-aux/config.rpath:272-276",
+    "gnu/make-4.4.1/build-aux/config.rpath:205-209",
+    "gnu/sed-4.9/build-aux/config.rpath:205-209",
+    "gnu/tar-1.35/build-aux/config.rpath:205-209"
+   ]
+  },
+  "030b475492": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/aliases/general.aliases.sh:36-42",
+    "oh-my-bash/aliases/general.aliases.sh:26-32"
+   ]
+  },
+  "04649a580a": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:245-248",
+    "gnu/grep-3.12/build-aux/gnupload:245-248",
+    "gnu/hello-2.12.2/build-aux/gnupload:245-248",
+    "gnu/sed-4.9/build-aux/gnupload:242-245"
+   ]
+  },
+  "05ade9f375": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/lib-cat-file.sh:4-6",
+    "git-t/t/t1007-hash-object.sh:7-9",
+    "git-t/t/test-lib-functions.sh:1580-1582"
+   ]
+  },
+  "05d9d87819": {
+   "sample": "git-t",
+   "members": 5,
+   "distinct_texts": 5,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t4216-log-bloom.sh:253-255",
+    "git-t/t/t4216-log-bloom.sh:249-251",
+    "git-t/t/t4216-log-bloom.sh:245-247",
+    "git-t/t/t4216-log-bloom.sh:241-243",
+    "git-t/t/t4216-log-bloom.sh:237-239"
+   ]
+  },
+  "06ab29bb20": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/lib-bundle.sh:23-27",
+    "git-t/t/t6020-bundle-misc.sh:60-64"
+   ]
+  },
+  "0866f2a7b5": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t7600-merge.sh:57-61",
+    "git-t/t/t7600-merge.sh:52-56"
+   ]
+  },
+  "0bedb73a90": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:696-753",
+    "gnu/grep-3.12/build-aux/config.guess:696-753",
+    "gnu/hello-2.12.2/build-aux/config.guess:696-753",
+    "gnu/make-4.4.1/build-aux/config.guess:689-745",
+    "gnu/sed-4.9/build-aux/config.guess:689-745",
+    "gnu/tar-1.35/build-aux/config.guess:689-745"
+   ]
+  },
+  "0c3d90bd65": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/filesnarf.bash:3-19",
+    "bash-completion/completions-core/macof.bash:3-19"
+   ]
+  },
+  "0cfb864b52": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t7011-skip-worktree-reading.sh:40-45",
+    "git-t/t/t7012-skip-worktree-writing.sh:63-68"
+   ]
+  },
+  "0dbb6680cd": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:646-651",
+    "gnu/grep-3.12/build-aux/config.guess:646-651",
+    "gnu/hello-2.12.2/build-aux/config.guess:646-651",
+    "gnu/make-4.4.1/build-aux/config.guess:639-644",
+    "gnu/sed-4.9/build-aux/config.guess:639-644",
+    "gnu/tar-1.35/build-aux/config.guess:639-644"
+   ]
+  },
+  "0e502060dd": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/compile:267-299",
+    "gnu/grep-3.12/build-aux/compile:283-315",
+    "gnu/hello-2.12.2/build-aux/compile:270-302",
+    "gnu/make-4.4.1/build-aux/compile:267-299",
+    "gnu/sed-4.9/build-aux/compile:268-300",
+    "gnu/tar-1.35/build-aux/compile:267-299"
+   ]
+  },
+  "0ea7ade870": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/lib-httpd.sh:82-85",
+    "git-t/t/lib-httpd.sh:63-66"
+   ]
+  },
+  "0f542dfa7a": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/themes/pzq/pzq.theme.sh:65-67",
+    "oh-my-bash/themes/rana/rana.theme.sh:109-111"
+   ]
+  },
+  "1196a755f5": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/ebtables.bash:28-43",
+    "bash-completion/completions-core/iptables.bash:26-43"
+   ]
+  },
+  "11adaa312f": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/tools/bash-preexec.sh:368-370",
+    "oh-my-bash/tools/bash-preexec.sh:259-261"
+   ]
+  },
+  "1536f94efe": {
+   "sample": "git-t",
+   "members": 4,
+   "distinct_texts": 4,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t1016-compatObjectFormat.sh:82-89",
+    "git-t/t/t1016-compatObjectFormat.sh:71-78",
+    "git-t/t/t1016-compatObjectFormat.sh:60-67",
+    "git-t/t/t1016-compatObjectFormat.sh:49-56"
+   ]
+  },
+  "1552169c9a": {
+   "sample": "oh-my-bash",
+   "members": 12,
+   "distinct_texts": 10,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:5364-5373",
+    "oh-my-bash/completions/fallback/docker.bash:5008-5017",
+    "oh-my-bash/completions/fallback/docker.bash:4953-4962",
+    "oh-my-bash/completions/fallback/docker.bash:4779-4788",
+    "oh-my-bash/completions/fallback/docker.bash:4576-4585",
+    "oh-my-bash/completions/fallback/docker.bash:4395-4404"
+   ]
+  },
+  "15bc8856f8": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:465-470",
+    "gnu/grep-3.12/build-aux/gnupload:465-470",
+    "gnu/hello-2.12.2/build-aux/gnupload:465-470",
+    "gnu/sed-4.9/build-aux/gnupload:462-467"
+   ]
+  },
+  "172b94d100": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t1510-repo-setup.sh:58-62",
+    "git-t/t/t1510-repo-setup.sh:53-57"
+   ]
+  },
+  "18916d8c4a": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/lib/functions.sh:10-12",
+    "oh-my-bash/lib/functions.sh:6-8"
+   ]
+  },
+  "18993cf517": {
+   "sample": "bash-completion",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/printenv.bash:8-12",
+    "bash-completion/completions-core/pwd.bash:8-12",
+    "bash-completion/completions-core/wine.bash:8-12"
+   ]
+  },
+  "1be5e5fa1d": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:277-289",
+    "gnu/grep-3.12/build-aux/gnupload:277-289",
+    "gnu/hello-2.12.2/build-aux/gnupload:277-289",
+    "gnu/sed-4.9/build-aux/gnupload:274-286"
+   ]
+  },
+  "1d307ef3b6": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gendocs.sh:226-230",
+    "gnu/grep-3.12/build-aux/gendocs.sh:226-230",
+    "gnu/hello-2.12.2/build-aux/gendocs.sh:226-230",
+    "gnu/sed-4.9/build-aux/gendocs.sh:226-230"
+   ]
+  },
+  "211ca49b90": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t6013-rev-list-reverse-parents.sh:11-16",
+    "git-t/t/t6014-rev-list-all.sh:8-13",
+    "git-t/t/t6018-rev-list-glob.sh:10-15"
+   ]
+  },
+  "217423fac2": {
+   "sample": "bash-completion",
+   "members": 5,
+   "distinct_texts": 5,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/hcitool.bash:249-253",
+    "bash-completion/completions-core/hcitool.bash:215-219",
+    "bash-completion/completions-core/hcitool.bash:148-153",
+    "bash-completion/completions-core/hcitool.bash:93-98",
+    "bash-completion/completions-fallback/dselect.bash:22-26"
+   ]
+  },
+  "239063e161": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:632-656",
+    "gnu/grep-3.12/build-aux/config.guess:632-656",
+    "gnu/hello-2.12.2/build-aux/config.guess:632-656"
+   ]
+  },
+  "26c6b64b80": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t6018-rev-list-glob.sh:213-224",
+    "git-t/t/t6021-rev-list-exclude-hidden.sh:149-160"
+   ]
+  },
+  "272a0bf464": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:331-571",
+    "gnu/grep-3.12/build-aux/config.rpath:331-571",
+    "gnu/hello-2.12.2/build-aux/config.rpath:331-571"
+   ]
+  },
+  "29e41b4589": {
+   "sample": "bash-completion",
+   "members": 9,
+   "distinct_texts": 9,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/btdownloadheadless.py.bash:15-26",
+    "bash-completion/completions-core/clisp.bash:10-16",
+    "bash-completion/completions-core/dumpdb.bash:8-12",
+    "bash-completion/completions-core/gcl.bash:10-15",
+    "bash-completion/completions-core/inject.bash:20-24",
+    "bash-completion/completions-core/lisp.bash:10-15"
+   ]
+  },
+  "29f0e5cca2": {
+   "sample": "oh-my-bash",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:455-470",
+    "oh-my-bash/completions/fallback/docker.bash:304-318",
+    "oh-my-bash/completions/fallback/docker.bash:93-108"
+   ]
+  },
+  "2a2e0986d9": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:498-509",
+    "gnu/grep-3.12/build-aux/config.rpath:498-509",
+    "gnu/hello-2.12.2/build-aux/config.rpath:498-509",
+    "gnu/make-4.4.1/build-aux/config.rpath:431-442",
+    "gnu/sed-4.9/build-aux/config.rpath:431-442",
+    "gnu/tar-1.35/build-aux/config.rpath:431-442"
+   ]
+  },
+  "2c5db7c5ad": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-fallback/xm.bash:156-164",
+    "bash-completion/completions-fallback/xm.bash:116-123"
+   ]
+  },
+  "2d30e327f1": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:707-711",
+    "gnu/grep-3.12/build-aux/config.guess:707-711",
+    "gnu/hello-2.12.2/build-aux/config.guess:707-711",
+    "gnu/make-4.4.1/build-aux/config.guess:700-704",
+    "gnu/sed-4.9/build-aux/config.guess:700-704",
+    "gnu/tar-1.35/build-aux/config.guess:700-704"
+   ]
+  },
+  "2d945ff731": {
+   "sample": "gnu-build-aux",
+   "members": 16,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:254-257",
+    "gnu/coreutils-9.7/build-aux/install-sh:292-295",
+    "gnu/coreutils-9.7/build-aux/install-sh:217-220",
+    "gnu/grep-3.12/build-aux/gnupload:254-257",
+    "gnu/grep-3.12/build-aux/install-sh:292-295",
+    "gnu/grep-3.12/build-aux/install-sh:217-220"
+   ]
+  },
+  "2db8a3525d": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/missing:32-78",
+    "gnu/make-4.4.1/build-aux/missing:32-78",
+    "gnu/sed-4.9/build-aux/missing:32-78",
+    "gnu/tar-1.35/build-aux/missing:32-78"
+   ]
+  },
+  "2ecc87f4db": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/themes/powerline/powerline.base.sh:32-42",
+    "oh-my-bash/themes/powerline/powerline.base.sh:20-30"
+   ]
+  },
+  "2edcee0106": {
+   "sample": "bash-completion",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/change_pw.bash:8-16",
+    "bash-completion/completions-core/clone_member.bash:8-16",
+    "bash-completion/completions-core/inject.bash:8-16"
+   ]
+  },
+  "2f7be81aa0": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:338-369",
+    "gnu/grep-3.12/build-aux/config.guess:338-369",
+    "gnu/hello-2.12.2/build-aux/config.guess:338-369",
+    "gnu/make-4.4.1/build-aux/config.guess:332-363",
+    "gnu/sed-4.9/build-aux/config.guess:332-363",
+    "gnu/tar-1.35/build-aux/config.guess:332-363"
+   ]
+  },
+  "2f7fd9c63f": {
+   "sample": "bash-completion",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/koji.bash:172-179",
+    "bash-completion/completions-core/koji.bash:152-159",
+    "bash-completion/completions-core/koji.bash:125-132"
+   ]
+  },
+  "2fbe175092": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/tipc.bash:247-251",
+    "bash-completion/completions-core/tipc.bash:238-242"
+   ]
+  },
+  "317f221ecb": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/arch.bash:12-21",
+    "bash-completion/completions-core/sync_members.bash:8-17"
+   ]
+  },
+  "372fad6a7e": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:1462-1464",
+    "gnu/grep-3.12/build-aux/config.guess:1462-1464",
+    "gnu/hello-2.12.2/build-aux/config.guess:1462-1464",
+    "gnu/make-4.4.1/build-aux/config.guess:1425-1427",
+    "gnu/sed-4.9/build-aux/config.guess:1425-1427",
+    "gnu/tar-1.35/build-aux/config.guess:1425-1427"
+   ]
+  },
+  "3b88065c82": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:132-134",
+    "gnu/grep-3.12/build-aux/config.guess:132-134",
+    "gnu/hello-2.12.2/build-aux/config.guess:132-134",
+    "gnu/make-4.4.1/build-aux/config.guess:132-134",
+    "gnu/sed-4.9/build-aux/config.guess:132-134",
+    "gnu/tar-1.35/build-aux/config.guess:132-134"
+   ]
+  },
+  "3c63e91b7b": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/missing:32-78",
+    "gnu/grep-3.12/build-aux/missing:34-82",
+    "gnu/hello-2.12.2/build-aux/missing:34-82",
+    "gnu/make-4.4.1/build-aux/missing:32-78",
+    "gnu/sed-4.9/build-aux/missing:32-78",
+    "gnu/tar-1.35/build-aux/missing:32-78"
+   ]
+  },
+  "3ebfb904bf": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t5545-push-options.sh:37-41",
+    "git-t/t/t5545-push-options.sh:23-27"
+   ]
+  },
+  "4063299a27": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:250-252",
+    "gnu/grep-3.12/build-aux/gnupload:250-252",
+    "gnu/hello-2.12.2/build-aux/gnupload:250-252",
+    "gnu/sed-4.9/build-aux/gnupload:247-249"
+   ]
+  },
+  "409c1830f6": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/dmypy.bash:20-24",
+    "bash-completion/completions-fallback/adb.bash:29-33"
+   ]
+  },
+  "4193b5470f": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t5310-pack-bitmaps.sh:61-66",
+    "git-t/t/t5311-pack-bitmaps-shallow.sh:24-29",
+    "git-t/t/t5327-multi-pack-bitmaps-rev.sh:23-28"
+   ]
+  },
+  "41ed47957f": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/make-4.4.1/build-aux/config.guess:126-131",
+    "gnu/sed-4.9/build-aux/config.guess:126-131",
+    "gnu/tar-1.35/build-aux/config.guess:126-131"
+   ]
+  },
+  "4303a0f6b5": {
+   "sample": "oh-my-bash",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:4685-4687",
+    "oh-my-bash/completions/fallback/docker.bash:3121-3123",
+    "oh-my-bash/completions/fallback/docker.bash:3106-3108"
+   ]
+  },
+  "43f1270bb4": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t9401-git-cvsserver-crlf.sh:69-73",
+    "git-t/t/t9402-git-cvsserver-refs.sh:77-81"
+   ]
+  },
+  "4885cf35ef": {
+   "sample": "bash-completion",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/useradd.bash:12-18",
+    "bash-completion/completions-core/usermod.bash:12-18",
+    "bash-completion/completions-fallback/chsh.bash:12-18"
+   ]
+  },
+  "48e03257ad": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/test-driver:82-84",
+    "gnu/grep-3.12/build-aux/test-driver:89-91",
+    "gnu/hello-2.12.2/build-aux/test-driver:89-91",
+    "gnu/sed-4.9/build-aux/test-driver:82-84"
+   ]
+  },
+  "4a3795f141": {
+   "sample": "gnu-build-aux",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/ylwrap:226-228",
+    "gnu/tar-1.35/build-aux/ylwrap:226-228"
+   ]
+  },
+  "4f464a4527": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/grep-3.12/build-aux/ar-lib:245-254",
+    "gnu/hello-2.12.2/build-aux/ar-lib:245-254",
+    "gnu/sed-4.9/build-aux/ar-lib:245-254"
+   ]
+  },
+  "4f761cea67": {
+   "sample": "bash-completion",
+   "members": 5,
+   "distinct_texts": 5,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/tipc.bash:265-268",
+    "bash-completion/completions-core/tipc.bash:229-232",
+    "bash-completion/completions-core/tipc.bash:213-216",
+    "bash-completion/completions-core/tipc.bash:186-189",
+    "bash-completion/completions-core/tipc.bash:105-108"
+   ]
+  },
+  "4fce7577c3": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.sub:1749-1946",
+    "gnu/grep-3.12/build-aux/config.sub:1749-1946",
+    "gnu/hello-2.12.2/build-aux/config.sub:1749-1946"
+   ]
+  },
+  "500009823f": {
+   "sample": "oh-my-bash",
+   "members": 8,
+   "distinct_texts": 6,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:5364-5373",
+    "oh-my-bash/completions/fallback/docker.bash:5008-5017",
+    "oh-my-bash/completions/fallback/docker.bash:4953-4962",
+    "oh-my-bash/completions/fallback/docker.bash:4779-4788",
+    "oh-my-bash/completions/fallback/docker.bash:4576-4585",
+    "oh-my-bash/completions/fallback/docker.bash:3424-3433"
+   ]
+  },
+  "50ef6f550b": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/lib-t6000.sh:111-118",
+    "git-t/t/t0210-trace2-normal.sh:56-86"
+   ]
+  },
+  "5332844581": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t5516-fetch-push.sh:190-194",
+    "git-t/t/t5549-fetch-push-http.sh:15-19"
+   ]
+  },
+  "538fb8cb56": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/pack200.bash:57-67",
+    "bash-completion/completions-core/unpack200.bash:37-43"
+   ]
+  },
+  "53bf5a5d81": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/depcomp:185-188",
+    "gnu/grep-3.12/build-aux/depcomp:185-188",
+    "gnu/hello-2.12.2/build-aux/depcomp:185-188",
+    "gnu/make-4.4.1/build-aux/depcomp:183-186",
+    "gnu/sed-4.9/build-aux/depcomp:183-186",
+    "gnu/tar-1.35/build-aux/depcomp:183-186"
+   ]
+  },
+  "56282c6c47": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:419-421",
+    "gnu/grep-3.12/build-aux/config.guess:419-421",
+    "gnu/hello-2.12.2/build-aux/config.guess:419-421",
+    "gnu/make-4.4.1/build-aux/config.guess:413-415",
+    "gnu/sed-4.9/build-aux/config.guess:413-415",
+    "gnu/tar-1.35/build-aux/config.guess:413-415"
+   ]
+  },
+  "57d6e0bb0b": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t2026-checkout-pathspec-file.sh:33-36",
+    "git-t/t/t3601-rm-pathspec-file.sh:24-27",
+    "git-t/t/t3704-add-pathspec-file.sh:21-24"
+   ]
+  },
+  "586cbc09e9": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/gh.completion.sh:338-349",
+    "oh-my-bash/completions/hub.completion.sh:360-371"
+   ]
+  },
+  "58c58b5e79": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/git-version-gen:132-135",
+    "gnu/grep-3.12/build-aux/git-version-gen:132-135",
+    "gnu/sed-4.9/build-aux/git-version-gen:125-128"
+   ]
+  },
+  "590042857f": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:353-358",
+    "gnu/grep-3.12/build-aux/config.rpath:353-358",
+    "gnu/hello-2.12.2/build-aux/config.rpath:353-358",
+    "gnu/make-4.4.1/build-aux/config.rpath:286-291",
+    "gnu/sed-4.9/build-aux/config.rpath:286-291",
+    "gnu/tar-1.35/build-aux/config.rpath:286-291"
+   ]
+  },
+  "5be71ee4e5": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:336-340",
+    "gnu/grep-3.12/build-aux/config.rpath:336-340",
+    "gnu/hello-2.12.2/build-aux/config.rpath:336-340",
+    "gnu/make-4.4.1/build-aux/config.rpath:269-273",
+    "gnu/sed-4.9/build-aux/config.rpath:269-273",
+    "gnu/tar-1.35/build-aux/config.rpath:269-273"
+   ]
+  },
+  "5c8b7cf64b": {
+   "sample": "bash-completion",
+   "members": 6,
+   "distinct_texts": 6,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/ant.bash:73-76",
+    "bash-completion/completions-core/cfrun.bash:29-32",
+    "bash-completion/completions-core/mdadm.bash:38-41",
+    "bash-completion/completions-core/openssl.bash:9-12",
+    "bash-completion/completions-core/rsync.bash:103-106",
+    "bash-completion/completions-core/wvdial.bash:29-32"
+   ]
+  },
+  "5e438ff98a": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t5526-fetch-submodules.sh:30-38",
+    "git-t/t/t5526-fetch-submodules.sh:20-28",
+    "git-t/t/t5526-fetch-submodules.sh:10-18"
+   ]
+  },
+  "5fb7e033b2": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/test-lib-junit.sh:34-37",
+    "git-t/t/test-lib.sh:818-821"
+   ]
+  },
+  "600535fd76": {
+   "sample": "git-t",
+   "members": 4,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t1505-rev-parse-last.sh:11-15",
+    "git-t/t/t5537-fetch-shallow.sh:10-14",
+    "git-t/t/t5538-push-shallow.sh:10-14",
+    "git-t/t/t5542-push-http-shallow.sh:12-16"
+   ]
+  },
+  "606a2c7d69": {
+   "sample": "gnu-build-aux",
+   "members": 12,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:336-340",
+    "gnu/coreutils-9.7/build-aux/install-sh:279-281",
+    "gnu/grep-3.12/build-aux/config.rpath:336-340",
+    "gnu/grep-3.12/build-aux/install-sh:279-281",
+    "gnu/hello-2.12.2/build-aux/config.rpath:336-340",
+    "gnu/hello-2.12.2/build-aux/install-sh:279-281"
+   ]
+  },
+  "6075584c5f": {
+   "sample": "bash-completion",
+   "members": 8,
+   "distinct_texts": 8,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/btdownloadheadless.py.bash:15-26",
+    "bash-completion/completions-core/clisp.bash:10-16",
+    "bash-completion/completions-core/dumpdb.bash:8-12",
+    "bash-completion/completions-core/gcl.bash:10-15",
+    "bash-completion/completions-core/inject.bash:20-24",
+    "bash-completion/completions-core/lisp.bash:10-15"
+   ]
+  },
+  "64ad731878": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/test-lib-functions.sh:1968-1972",
+    "git-t/t/test-lib-functions.sh:613-617"
+   ]
+  },
+  "64bb6abd59": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/gh.completion.sh:322-328",
+    "oh-my-bash/completions/hub.completion.sh:344-350"
+   ]
+  },
+  "65dbb7f26f": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    false,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/vc-list-files:71-71",
+    "gnu/grep-3.12/build-aux/vc-list-files:71-71",
+    "gnu/hello-2.12.2/build-aux/vc-list-files:71-71",
+    "gnu/sed-4.9/build-aux/vc-list-files:71-71"
+   ]
+  },
+  "6633720fce": {
+   "sample": "bash-completion",
+   "members": 6,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/deja-dup.bash:24-28",
+    "bash-completion/completions-core/eog.bash:16-20",
+    "bash-completion/completions-core/evince.bash:24-28",
+    "bash-completion/completions-core/file-roller.bash:33-37",
+    "bash-completion/completions-core/gnome-mplayer.bash:28-32",
+    "bash-completion/completions-core/pylint.bash:107-111"
+   ]
+  },
+  "6cf530ec74": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/pkg-config.bash:17-22",
+    "bash-completion/completions-fallback/su.bash:6-9"
+   ]
+  },
+  "6cf574559f": {
+   "sample": "gnu-build-aux",
+   "members": 18,
+   "distinct_texts": 1,
+   "sizes": [
+    false,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:1744-1744",
+    "gnu/coreutils-9.7/build-aux/config.guess:809-809",
+    "gnu/coreutils-9.7/build-aux/config.guess:560-560",
+    "gnu/grep-3.12/build-aux/config.guess:1744-1744",
+    "gnu/grep-3.12/build-aux/config.guess:809-809",
+    "gnu/grep-3.12/build-aux/config.guess:560-560"
+   ]
+  },
+  "6e4f4c6153": {
+   "sample": "gnu-build-aux",
+   "members": 13,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gen-single-binary.sh:18-21",
+    "gnu/coreutils-9.7/build-aux/install-sh:300-303",
+    "gnu/coreutils-9.7/build-aux/install-sh:228-231",
+    "gnu/grep-3.12/build-aux/install-sh:300-303",
+    "gnu/grep-3.12/build-aux/install-sh:228-231",
+    "gnu/hello-2.12.2/build-aux/install-sh:300-303"
+   ]
+  },
+  "6fbb8059e4": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/perf/p7527-builtin-fsmonitor.sh:61-65",
+    "git-t/t/perf/p7527-builtin-fsmonitor.sh:55-59"
+   ]
+  },
+  "71742b86ed": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t4132-apply-removal.sh:56-95",
+    "git-t/t/t7422-submodule-output.sh:81-101"
+   ]
+  },
+  "73d21c14a7": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:314-319",
+    "gnu/grep-3.12/build-aux/gnupload:314-319",
+    "gnu/hello-2.12.2/build-aux/gnupload:314-319",
+    "gnu/sed-4.9/build-aux/gnupload:311-316"
+   ]
+  },
+  "7445912a92": {
+   "sample": "oh-my-bash",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/themes/modern-t/modern-t.theme.sh:28-35",
+    "oh-my-bash/themes/modern/modern.theme.sh:28-35",
+    "oh-my-bash/themes/slick/slick.theme.sh:45-52",
+    "oh-my-bash/themes/zork/zork.theme.sh:39-46"
+   ]
+  },
+  "750a57a19f": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:665-670",
+    "gnu/grep-3.12/build-aux/config.guess:665-670",
+    "gnu/hello-2.12.2/build-aux/config.guess:665-670",
+    "gnu/make-4.4.1/build-aux/config.guess:658-663",
+    "gnu/sed-4.9/build-aux/config.guess:658-663",
+    "gnu/tar-1.35/build-aux/config.guess:658-663"
+   ]
+  },
+  "75c8c4895c": {
+   "sample": "oh-my-bash",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:4250-4257",
+    "oh-my-bash/completions/fallback/docker.bash:4211-4218",
+    "oh-my-bash/completions/fallback/docker.bash:3111-3118"
+   ]
+  },
+  "75eeddb7d2": {
+   "sample": "oh-my-bash",
+   "members": 4,
+   "distinct_texts": 4,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/themes/agnoster/agnoster.theme.sh:582-585",
+    "oh-my-bash/themes/duru/duru.theme.sh:20-22",
+    "oh-my-bash/themes/minimal/minimal.theme.sh:8-10",
+    "oh-my-bash/tools/bash-preexec.sh:138-140"
+   ]
+  },
+  "78523b0b96": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t2012-checkout-last.sh:24-28",
+    "git-t/t/t5609-clone-branch.sh:9-13"
+   ]
+  },
+  "7a5f4fc244": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/perf/perf-lib.sh:235-237",
+    "git-t/t/test-lib.sh:1110-1113"
+   ]
+  },
+  "7b6039e4c3": {
+   "sample": "oh-my-bash",
+   "members": 4,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/completions/gh.completion.sh:293-295",
+    "oh-my-bash/completions/gh.completion.sh:150-152",
+    "oh-my-bash/completions/hub.completion.sh:315-317",
+    "oh-my-bash/completions/hub.completion.sh:157-159"
+   ]
+  },
+  "7c0fa647a0": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t3303-notes-subtrees.sh:150-168",
+    "git-t/t/t3303-notes-subtrees.sh:111-129"
+   ]
+  },
+  "7f16f15a8c": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/themes/brainy/brainy.theme.sh:198-203",
+    "oh-my-bash/themes/powerbash10k/powerbash10k.theme.sh:267-272"
+   ]
+  },
+  "7fa2baf9ee": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/perf/p7820-grep-engines.sh:25-28",
+    "git-t/t/perf/p7821-grep-engines-fixed.sh:19-22",
+    "git-t/t/perf/p7822-grep-perl-character.sh:14-17"
+   ]
+  },
+  "807f9f3211": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/aliases/general.aliases.sh:37-41",
+    "oh-my-bash/aliases/general.aliases.sh:27-31"
+   ]
+  },
+  "85d4c00206": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/compile:269-297",
+    "gnu/grep-3.12/build-aux/compile:285-313",
+    "gnu/hello-2.12.2/build-aux/compile:272-300",
+    "gnu/make-4.4.1/build-aux/compile:269-297",
+    "gnu/sed-4.9/build-aux/compile:270-298",
+    "gnu/tar-1.35/build-aux/compile:269-297"
+   ]
+  },
+  "85de71d3d8": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/lib/omb-deprecate.sh:257-259",
+    "oh-my-bash/lib/omb-deprecate.sh:208-210"
+   ]
+  },
+  "8615891956": {
+   "sample": "git-t",
+   "members": 4,
+   "distinct_texts": 4,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t1016-compatObjectFormat.sh:81-90",
+    "git-t/t/t1016-compatObjectFormat.sh:70-79",
+    "git-t/t/t1016-compatObjectFormat.sh:59-68",
+    "git-t/t/t1016-compatObjectFormat.sh:48-57"
+   ]
+  },
+  "8639c1a645": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/install-sh:250-254",
+    "gnu/grep-3.12/build-aux/install-sh:250-254",
+    "gnu/hello-2.12.2/build-aux/install-sh:250-254",
+    "gnu/make-4.4.1/build-aux/install-sh:250-254",
+    "gnu/sed-4.9/build-aux/install-sh:250-254",
+    "gnu/tar-1.35/build-aux/install-sh:250-254"
+   ]
+  },
+  "89521b591a": {
+   "sample": "oh-my-bash",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/lib/git.sh:161-163",
+    "oh-my-bash/lib/git.sh:155-157",
+    "oh-my-bash/lib/git.sh:149-151"
+   ]
+  },
+  "89d6fd5adc": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:136-171",
+    "gnu/grep-3.12/build-aux/config.rpath:136-171",
+    "gnu/hello-2.12.2/build-aux/config.rpath:136-171",
+    "gnu/make-4.4.1/build-aux/config.rpath:69-104",
+    "gnu/sed-4.9/build-aux/config.rpath:69-104",
+    "gnu/tar-1.35/build-aux/config.rpath:69-104"
+   ]
+  },
+  "8a2362d005": {
+   "sample": "bash-completion",
+   "members": 13,
+   "distinct_texts": 13,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/btdownloadheadless.py.bash:15-26",
+    "bash-completion/completions-core/clisp.bash:10-16",
+    "bash-completion/completions-core/dumpdb.bash:8-12",
+    "bash-completion/completions-core/gcl.bash:10-15",
+    "bash-completion/completions-core/hcitool.bash:135-139",
+    "bash-completion/completions-core/hcitool.bash:128-132"
+   ]
+  },
+  "8abcd3ac1e": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/perf/p1501-rev-parse-oneline.sh:29-53",
+    "git-t/t/perf/p6010-merge-base.sh:29-53"
+   ]
+  },
+  "8f4c9dc4a6": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/gh.completion.sh:69-84",
+    "oh-my-bash/completions/hub.completion.sh:76-91"
+   ]
+  },
+  "9033f1c037": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:445-450",
+    "gnu/grep-3.12/build-aux/config.guess:445-450",
+    "gnu/hello-2.12.2/build-aux/config.guess:445-450",
+    "gnu/make-4.4.1/build-aux/config.guess:439-444",
+    "gnu/sed-4.9/build-aux/config.guess:439-444",
+    "gnu/tar-1.35/build-aux/config.guess:439-444"
+   ]
+  },
+  "90cd29ded4": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/brctl.bash:35-45",
+    "bash-completion/completions-core/ip.bash:470-484"
+   ]
+  },
+  "92a0ae90f2": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/themes/mairan/mairan.theme.sh:91-95",
+    "oh-my-bash/themes/zork/zork.theme.sh:58-62"
+   ]
+  },
+  "92bcddf554": {
+   "sample": "bash-completion",
+   "members": 4,
+   "distinct_texts": 4,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/tipc.bash:247-251",
+    "bash-completion/completions-core/tipc.bash:238-242",
+    "bash-completion/completions-core/tipc.bash:175-179",
+    "bash-completion/completions-core/tipc.bash:166-170"
+   ]
+  },
+  "971135c373": {
+   "sample": "git-t",
+   "members": 7,
+   "distinct_texts": 7,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t1701-racy-split-index.sh:181-212",
+    "git-t/t/t1701-racy-split-index.sh:149-179",
+    "git-t/t/t1701-racy-split-index.sh:115-147",
+    "git-t/t/t1701-racy-split-index.sh:84-113",
+    "git-t/t/t1701-racy-split-index.sh:58-82",
+    "git-t/t/t1701-racy-split-index.sh:33-56"
+   ]
+  },
+  "97744d9769": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t7503-pre-commit-and-pre-merge-commit-hooks.sh:250-258",
+    "git-t/t/t7503-pre-commit-and-pre-merge-commit-hooks.sh:214-221"
+   ]
+  },
+  "983dbedb5d": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/make-4.4.1/build-aux/install-sh:131-184",
+    "gnu/sed-4.9/build-aux/install-sh:131-184",
+    "gnu/tar-1.35/build-aux/install-sh:131-184"
+   ]
+  },
+  "988ecb5f3e": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gendocs.sh:338-413",
+    "gnu/grep-3.12/build-aux/gendocs.sh:338-413",
+    "gnu/hello-2.12.2/build-aux/gendocs.sh:338-413",
+    "gnu/sed-4.9/build-aux/gendocs.sh:338-413"
+   ]
+  },
+  "9d98c0cfea": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/lvm.bash:431-435",
+    "bash-completion/completions-core/lvm.bash:335-339"
+   ]
+  },
+  "a077185eab": {
+   "sample": "gnu-build-aux",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/grep-3.12/build-aux/test-driver:128-135",
+    "gnu/hello-2.12.2/build-aux/test-driver:128-135"
+   ]
+  },
+  "a22c33a2da": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/plugins/git/git.plugin.sh:380-383",
+    "oh-my-bash/plugins/git/git.plugin.sh:375-378"
+   ]
+  },
+  "a42f874978": {
+   "sample": "gnu-build-aux",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/ylwrap:118-120",
+    "gnu/tar-1.35/build-aux/ylwrap:118-120"
+   ]
+  },
+  "aaf520e2ab": {
+   "sample": "gnu-build-aux",
+   "members": 12,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/depcomp:513-516",
+    "gnu/coreutils-9.7/build-aux/depcomp:322-325",
+    "gnu/grep-3.12/build-aux/depcomp:513-516",
+    "gnu/grep-3.12/build-aux/depcomp:322-325",
+    "gnu/hello-2.12.2/build-aux/depcomp:513-516",
+    "gnu/hello-2.12.2/build-aux/depcomp:322-325"
+   ]
+  },
+  "ab12de4aaa": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t7527-builtin-fsmonitor.sh:113-117",
+    "git-t/t/t7527-builtin-fsmonitor.sh:107-111",
+    "git-t/t/t7527-builtin-fsmonitor.sh:101-105"
+   ]
+  },
+  "b02243418d": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t4063-diff-blobs.sh:21-23",
+    "git-t/t/t4063-diff-blobs.sh:12-14"
+   ]
+  },
+  "b4c750fa26": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/grep-3.12/build-aux/ar-lib:196-207",
+    "gnu/hello-2.12.2/build-aux/ar-lib:196-207",
+    "gnu/sed-4.9/build-aux/ar-lib:196-207"
+   ]
+  },
+  "b61c6807e6": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/install-sh:200-213",
+    "gnu/grep-3.12/build-aux/install-sh:200-213",
+    "gnu/hello-2.12.2/build-aux/install-sh:200-213",
+    "gnu/make-4.4.1/build-aux/install-sh:200-213",
+    "gnu/sed-4.9/build-aux/install-sh:200-213",
+    "gnu/tar-1.35/build-aux/install-sh:200-213"
+   ]
+  },
+  "b6efa6290d": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:4521-4523",
+    "oh-my-bash/completions/fallback/docker.bash:4501-4503"
+   ]
+  },
+  "b76e6a3129": {
+   "sample": "bash-completion",
+   "members": 8,
+   "distinct_texts": 8,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/hcitool.bash:249-253",
+    "bash-completion/completions-core/hcitool.bash:215-219",
+    "bash-completion/completions-core/hcitool.bash:148-153",
+    "bash-completion/completions-core/hcitool.bash:93-98",
+    "bash-completion/completions-core/ip.bash:366-370",
+    "bash-completion/completions-core/ip.bash:136-140"
+   ]
+  },
+  "b7fcdfce1a": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/test-lib.sh:1475-1477",
+    "git-t/t/test-lib.sh:1472-1474"
+   ]
+  },
+  "b9d5e4d8ab": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/install-sh:351-378",
+    "gnu/grep-3.12/build-aux/install-sh:351-378",
+    "gnu/hello-2.12.2/build-aux/install-sh:351-378",
+    "gnu/make-4.4.1/build-aux/install-sh:351-378",
+    "gnu/sed-4.9/build-aux/install-sh:351-378",
+    "gnu/tar-1.35/build-aux/install-sh:351-378"
+   ]
+  },
+  "b9de71fe9e": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:587-598",
+    "gnu/grep-3.12/build-aux/config.guess:587-598",
+    "gnu/hello-2.12.2/build-aux/config.guess:587-598",
+    "gnu/make-4.4.1/build-aux/config.guess:581-592",
+    "gnu/sed-4.9/build-aux/config.guess:581-592",
+    "gnu/tar-1.35/build-aux/config.guess:581-592"
+   ]
+  },
+  "baa4c77aca": {
+   "sample": "git-t",
+   "members": 33,
+   "distinct_texts": 33,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/perf/p0071-sort.sh:22-27",
+    "git-t/t/t0001-init.sh:593-603",
+    "git-t/t/t0008-ignores.sh:266-273",
+    "git-t/t/t0012-help.sh:193-214",
+    "git-t/t/t0040-parse-options.sh:612-619",
+    "git-t/t/t1006-cat-file.sh:83-88"
+   ]
+  },
+  "bd460b3f7a": {
+   "sample": "gnu-build-aux",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/ylwrap:197-200",
+    "gnu/tar-1.35/build-aux/ylwrap:197-200"
+   ]
+  },
+  "be06f43107": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:443-447",
+    "gnu/grep-3.12/build-aux/gnupload:443-447",
+    "gnu/hello-2.12.2/build-aux/gnupload:443-447",
+    "gnu/sed-4.9/build-aux/gnupload:440-444"
+   ]
+  },
+  "c178871545": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gendocs.sh:450-455",
+    "gnu/grep-3.12/build-aux/gendocs.sh:450-455",
+    "gnu/hello-2.12.2/build-aux/gendocs.sh:450-455"
+   ]
+  },
+  "c288849aec": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:582-710",
+    "gnu/grep-3.12/build-aux/config.rpath:582-710",
+    "gnu/hello-2.12.2/build-aux/config.rpath:582-710"
+   ]
+  },
+  "c2b92b1c26": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:4114-4120",
+    "oh-my-bash/completions/fallback/docker.bash:3271-3277"
+   ]
+  },
+  "c2f780da42": {
+   "sample": "oh-my-bash",
+   "members": 38,
+   "distinct_texts": 31,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker-compose.bash:575-579",
+    "oh-my-bash/completions/fallback/docker-compose.bash:223-227",
+    "oh-my-bash/completions/fallback/docker.bash:5391-5395",
+    "oh-my-bash/completions/fallback/docker.bash:5375-5379",
+    "oh-my-bash/completions/fallback/docker.bash:5319-5323",
+    "oh-my-bash/completions/fallback/docker.bash:5301-5305"
+   ]
+  },
+  "c318740bd6": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/gnatmake.bash:4-23",
+    "bash-completion/completions-core/yum-arch.bash:3-13"
+   ]
+  },
+  "c3beb5b8fe": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/grep-3.12/build-aux/ar-lib:117-119",
+    "gnu/hello-2.12.2/build-aux/ar-lib:117-119",
+    "gnu/sed-4.9/build-aux/ar-lib:117-119"
+   ]
+  },
+  "c82656e644": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t7011-skip-worktree-reading.sh:26-31",
+    "git-t/t/t7012-skip-worktree-writing.sh:56-61"
+   ]
+  },
+  "c89eb964cc": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:2875-2885",
+    "oh-my-bash/completions/fallback/docker.bash:2130-2140"
+   ]
+  },
+  "c9772e03ff": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t3070-wildmatch.sh:139-148",
+    "git-t/t/t3070-wildmatch.sh:127-136",
+    "git-t/t/t3070-wildmatch.sh:116-124"
+   ]
+  },
+  "cb7257cd88": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/gh.completion.sh:71-82",
+    "oh-my-bash/completions/hub.completion.sh:78-89"
+   ]
+  },
+  "cc1f683c34": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/gpg.bash:22-25",
+    "bash-completion/completions-core/gpg2.bash:23-26"
+   ]
+  },
+  "ce12e58e69": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/git-version-gen:148-156",
+    "gnu/grep-3.12/build-aux/git-version-gen:148-156",
+    "gnu/sed-4.9/build-aux/git-version-gen:141-149"
+   ]
+  },
+  "ce5c8bcb52": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t7503-pre-commit-and-pre-merge-commit-hooks.sh:250-258",
+    "git-t/t/t7503-pre-commit-and-pre-merge-commit-hooks.sh:214-221",
+    "git-t/t/t7503-pre-commit-and-pre-merge-commit-hooks.sh:68-74"
+   ]
+  },
+  "cfac8df511": {
+   "sample": "bash-completion",
+   "members": 5,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/lvm.bash:849-858",
+    "bash-completion/completions-core/lvm.bash:817-826",
+    "bash-completion/completions-core/lvm.bash:791-800",
+    "bash-completion/completions-core/lvm.bash:415-424",
+    "bash-completion/completions-core/lvm.bash:195-204"
+   ]
+  },
+  "d036bddad4": {
+   "sample": "gnu-build-aux",
+   "members": 18,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.rpath:336-340",
+    "gnu/coreutils-9.7/build-aux/config.rpath:247-249",
+    "gnu/coreutils-9.7/build-aux/config.rpath:223-225",
+    "gnu/grep-3.12/build-aux/config.rpath:336-340",
+    "gnu/grep-3.12/build-aux/config.rpath:247-249",
+    "gnu/grep-3.12/build-aux/config.rpath:223-225"
+   ]
+  },
+  "d0483b4dad": {
+   "sample": "git-t",
+   "members": 5,
+   "distinct_texts": 5,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t1016-compatObjectFormat.sh:81-90",
+    "git-t/t/t1016-compatObjectFormat.sh:70-79",
+    "git-t/t/t1016-compatObjectFormat.sh:59-68",
+    "git-t/t/t1016-compatObjectFormat.sh:48-57",
+    "git-t/t/t1016-compatObjectFormat.sh:37-46"
+   ]
+  },
+  "d120e1e03d": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t0612-reftable-jgit-compatibility.sh:22-26",
+    "git-t/t/t1512-rev-parse-disambiguation.sh:110-114"
+   ]
+  },
+  "d16d2a3a28": {
+   "sample": "oh-my-bash",
+   "members": 4,
+   "distinct_texts": 4,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/themes/brainy/brainy.theme.sh:31-33",
+    "oh-my-bash/themes/brainy/brainy.theme.sh:17-19",
+    "oh-my-bash/themes/powerbash10k/powerbash10k.theme.sh:68-70",
+    "oh-my-bash/themes/powerbash10k/powerbash10k.theme.sh:54-56"
+   ]
+  },
+  "d2bf2673c9": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t8002-blame.sh:10-14",
+    "git-t/t/t8012-blame-colors.sh:10-14"
+   ]
+  },
+  "d4ceab5d5c": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/lib-cat-file.sh:4-6",
+    "git-t/t/t1007-hash-object.sh:7-9"
+   ]
+  },
+  "dbc748b12d": {
+   "sample": "oh-my-bash",
+   "members": 3,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:2875-2885",
+    "oh-my-bash/completions/fallback/docker.bash:2144-2154",
+    "oh-my-bash/completions/fallback/docker.bash:2130-2140"
+   ]
+  },
+  "dee767a055": {
+   "sample": "gnu-build-aux",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/ylwrap:57-61",
+    "gnu/tar-1.35/build-aux/ylwrap:57-61"
+   ]
+  },
+  "e072c291f8": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/make-4.4.1/build-aux/config.sub:205-654",
+    "gnu/sed-4.9/build-aux/config.sub:205-654",
+    "gnu/tar-1.35/build-aux/config.sub:205-654"
+   ]
+  },
+  "e166cd38dd": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/install-sh:325-442",
+    "gnu/grep-3.12/build-aux/install-sh:325-442",
+    "gnu/hello-2.12.2/build-aux/install-sh:325-442",
+    "gnu/make-4.4.1/build-aux/install-sh:325-442",
+    "gnu/sed-4.9/build-aux/install-sh:325-442",
+    "gnu/tar-1.35/build-aux/install-sh:325-442"
+   ]
+  },
+  "e2059c95cc": {
+   "sample": "oh-my-bash",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:5260-5262",
+    "oh-my-bash/completions/fallback/docker.bash:5246-5248",
+    "oh-my-bash/completions/fallback/docker.bash:3099-3101"
+   ]
+  },
+  "e52c2eed42": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t4211-line-log.sh:46-48",
+    "git-t/t/t4211-line-log.sh:43-45"
+   ]
+  },
+  "e53eea095e": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/install-sh:145-149",
+    "gnu/grep-3.12/build-aux/install-sh:145-149",
+    "gnu/hello-2.12.2/build-aux/install-sh:145-149",
+    "gnu/make-4.4.1/build-aux/install-sh:145-149",
+    "gnu/sed-4.9/build-aux/install-sh:145-149",
+    "gnu/tar-1.35/build-aux/install-sh:145-149"
+   ]
+  },
+  "e5da652d2a": {
+   "sample": "gnu-build-aux",
+   "members": 2,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/git-version-gen:148-156",
+    "gnu/grep-3.12/build-aux/git-version-gen:148-156"
+   ]
+  },
+  "e5dba079b6": {
+   "sample": "gnu-build-aux",
+   "members": 24,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/depcomp:727-729",
+    "gnu/coreutils-9.7/build-aux/depcomp:684-686",
+    "gnu/coreutils-9.7/build-aux/depcomp:629-631",
+    "gnu/coreutils-9.7/build-aux/depcomp:578-580",
+    "gnu/grep-3.12/build-aux/depcomp:727-729",
+    "gnu/grep-3.12/build-aux/depcomp:684-686"
+   ]
+  },
+  "e6bdcbb903": {
+   "sample": "git-t",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t4216-log-bloom.sh:741-746",
+    "git-t/t/t5318-commit-graph.sh:853-858"
+   ]
+  },
+  "e6cfd9acb1": {
+   "sample": "oh-my-bash",
+   "members": 6,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/completions/gh.completion.sh:293-295",
+    "oh-my-bash/completions/gh.completion.sh:150-152",
+    "oh-my-bash/completions/gh.completion.sh:141-143",
+    "oh-my-bash/completions/hub.completion.sh:315-317",
+    "oh-my-bash/completions/hub.completion.sh:157-159",
+    "oh-my-bash/completions/hub.completion.sh:148-150"
+   ]
+  },
+  "e8fdaefda2": {
+   "sample": "bash-completion",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/avahi-browse.bash:31-35",
+    "bash-completion/completions-core/groupadd.bash:13-17",
+    "bash-completion/completions-fallback/interdiff.bash:13-17"
+   ]
+  },
+  "e93da3e0b3": {
+   "sample": "gnu-build-aux",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:696-753",
+    "gnu/grep-3.12/build-aux/config.guess:696-753",
+    "gnu/hello-2.12.2/build-aux/config.guess:696-753"
+   ]
+  },
+  "ea316ea999": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:254-257",
+    "gnu/grep-3.12/build-aux/gnupload:254-257",
+    "gnu/hello-2.12.2/build-aux/gnupload:254-257",
+    "gnu/sed-4.9/build-aux/gnupload:251-254"
+   ]
+  },
+  "ea9e8d4ea6": {
+   "sample": "git-t",
+   "members": 3,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "git-t/t/t5537-fetch-shallow.sh:10-14",
+    "git-t/t/t5538-push-shallow.sh:10-14",
+    "git-t/t/t5542-push-http-shallow.sh:12-16"
+   ]
+  },
+  "eadbe7b41b": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:453-472",
+    "gnu/grep-3.12/build-aux/gnupload:453-472",
+    "gnu/hello-2.12.2/build-aux/gnupload:453-472",
+    "gnu/sed-4.9/build-aux/gnupload:450-469"
+   ]
+  },
+  "ed4ed5e49f": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnupload:158-163",
+    "gnu/grep-3.12/build-aux/gnupload:158-163",
+    "gnu/hello-2.12.2/build-aux/gnupload:158-163",
+    "gnu/sed-4.9/build-aux/gnupload:155-160"
+   ]
+  },
+  "edc7c4a429": {
+   "sample": "gnu-build-aux",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/gnu-web-doc-update:117-124",
+    "gnu/grep-3.12/build-aux/gnu-web-doc-update:117-124",
+    "gnu/hello-2.12.2/build-aux/gnu-web-doc-update:117-124",
+    "gnu/sed-4.9/build-aux/gnu-web-doc-update:117-124"
+   ]
+  },
+  "f082a00d35": {
+   "sample": "oh-my-bash",
+   "members": 8,
+   "distinct_texts": 8,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/themes/brainy/brainy.theme.sh:31-33",
+    "oh-my-bash/themes/brainy/brainy.theme.sh:27-29",
+    "oh-my-bash/themes/brainy/brainy.theme.sh:17-19",
+    "oh-my-bash/themes/brainy/brainy.theme.sh:13-15",
+    "oh-my-bash/themes/powerbash10k/powerbash10k.theme.sh:68-70",
+    "oh-my-bash/themes/powerbash10k/powerbash10k.theme.sh:64-66"
+   ]
+  },
+  "f2568dea85": {
+   "sample": "oh-my-bash",
+   "members": 37,
+   "distinct_texts": 30,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker-compose.bash:575-579",
+    "oh-my-bash/completions/fallback/docker-compose.bash:223-227",
+    "oh-my-bash/completions/fallback/docker.bash:5391-5395",
+    "oh-my-bash/completions/fallback/docker.bash:5375-5379",
+    "oh-my-bash/completions/fallback/docker.bash:5319-5323",
+    "oh-my-bash/completions/fallback/docker.bash:5301-5305"
+   ]
+  },
+  "f279e476f2": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/mdate-sh:86-89",
+    "gnu/grep-3.12/build-aux/mdate-sh:86-89",
+    "gnu/hello-2.12.2/build-aux/mdate-sh:86-89",
+    "gnu/make-4.4.1/build-aux/mdate-sh:84-87",
+    "gnu/sed-4.9/build-aux/mdate-sh:84-87",
+    "gnu/tar-1.35/build-aux/mdate-sh:84-87"
+   ]
+  },
+  "f31537bbcd": {
+   "sample": "gnu-build-aux",
+   "members": 6,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "gnu/coreutils-9.7/build-aux/config.guess:632-656",
+    "gnu/grep-3.12/build-aux/config.guess:632-656",
+    "gnu/hello-2.12.2/build-aux/config.guess:632-656",
+    "gnu/make-4.4.1/build-aux/config.guess:626-649",
+    "gnu/sed-4.9/build-aux/config.guess:626-649",
+    "gnu/tar-1.35/build-aux/config.guess:626-649"
+   ]
+  },
+  "f7bf0a8953": {
+   "sample": "bash-completion",
+   "members": 4,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/lvm.bash:849-858",
+    "bash-completion/completions-core/lvm.bash:817-826",
+    "bash-completion/completions-core/lvm.bash:791-800",
+    "bash-completion/completions-core/lvm.bash:415-424"
+   ]
+  },
+  "f7d8fe63f5": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/tmux.completion.sh:34-38",
+    "oh-my-bash/completions/tmux.completion.sh:29-33"
+   ]
+  },
+  "f7f41dbeeb": {
+   "sample": "git-t",
+   "members": 4,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "git-t/t/t0034-root-safe-directory.sh:14-18",
+    "git-t/t/t1509-root-work-tree.sh:119-123",
+    "git-t/t/t9200-git-cvsexportcommit.sh:20-23",
+    "git-t/t/t9600-cvsimport.sh:9-12"
+   ]
+  },
+  "f957dca6ba": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/aliases/misc.aliases.sh:78-81",
+    "oh-my-bash/aliases/package-manager.aliases.bash:32-35"
+   ]
+  },
+  "f9768165bf": {
+   "sample": "bash-completion",
+   "members": 5,
+   "distinct_texts": 1,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "bash-completion/completions-core/deja-dup.bash:24-28",
+    "bash-completion/completions-core/eog.bash:16-20",
+    "bash-completion/completions-core/evince.bash:24-28",
+    "bash-completion/completions-core/file-roller.bash:33-37",
+    "bash-completion/completions-core/gnome-mplayer.bash:28-32"
+   ]
+  },
+  "fa0242b3ec": {
+   "sample": "bash-completion",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/rpcdebug.bash:14-17",
+    "bash-completion/completions-core/xrandr.bash:76-78"
+   ]
+  },
+  "fcabb35638": {
+   "sample": "bash-completion",
+   "members": 3,
+   "distinct_texts": 3,
+   "sizes": [
+    true,
+    false
+   ],
+   "locations": [
+    "bash-completion/completions-core/xrandr.bash:98-100",
+    "bash-completion/completions-core/xrandr.bash:92-94",
+    "bash-completion/completions-core/xrandr.bash:86-88"
+   ]
+  },
+  "fe944030e2": {
+   "sample": "oh-my-bash",
+   "members": 2,
+   "distinct_texts": 2,
+   "sizes": [
+    true,
+    true
+   ],
+   "locations": [
+    "oh-my-bash/completions/fallback/docker.bash:4508-4526",
+    "oh-my-bash/completions/fallback/docker.bash:2931-2949"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1330 @@
+{
+  "rows": [
+    {
+      "clone_lines": 8671,
+      "groups": 315,
+      "instances": 1132,
+      "ratio": 0.03255075379902697,
+      "sample": "git-t",
+      "size": "3-sloc",
+      "sloc": 266384,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 3497,
+      "groups": 102,
+      "instances": 358,
+      "ratio": 0.01312766532524476,
+      "sample": "git-t",
+      "size": "2-statements",
+      "sloc": 266384,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 4926,
+      "groups": 190,
+      "instances": 569,
+      "ratio": 0.01849210162772539,
+      "sample": "git-t",
+      "size": "2-statements-and-lists",
+      "sloc": 266384,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 7926,
+      "groups": 302,
+      "instances": 974,
+      "ratio": 0.02975403928163854,
+      "sample": "git-t",
+      "size": "3-sloc",
+      "sloc": 266384,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 3380,
+      "groups": 96,
+      "instances": 336,
+      "ratio": 0.012688449756742147,
+      "sample": "git-t",
+      "size": "2-statements",
+      "sloc": 266384,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 4541,
+      "groups": 162,
+      "instances": 490,
+      "ratio": 0.017046819628806536,
+      "sample": "git-t",
+      "size": "2-statements-and-lists",
+      "sloc": 266384,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 5184,
+      "groups": 226,
+      "instances": 677,
+      "ratio": 0.01946062826596192,
+      "sample": "git-t",
+      "size": "3-sloc",
+      "sloc": 266384,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 2009,
+      "groups": 73,
+      "instances": 247,
+      "ratio": 0.007541744248903838,
+      "sample": "git-t",
+      "size": "2-statements",
+      "sloc": 266384,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 2824,
+      "groups": 121,
+      "instances": 359,
+      "ratio": 0.010601237311550243,
+      "sample": "git-t",
+      "size": "2-statements-and-lists",
+      "sloc": 266384,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 5044,
+      "groups": 228,
+      "instances": 640,
+      "ratio": 0.01893507117544597,
+      "sample": "git-t",
+      "size": "3-sloc",
+      "sloc": 266384,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 2015,
+      "groups": 82,
+      "instances": 230,
+      "ratio": 0.007564268124211664,
+      "sample": "git-t",
+      "size": "2-statements",
+      "sloc": 266384,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 2752,
+      "groups": 128,
+      "instances": 337,
+      "ratio": 0.010330950807856327,
+      "sample": "git-t",
+      "size": "2-statements-and-lists",
+      "sloc": 266384,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 5353,
+      "groups": 232,
+      "instances": 695,
+      "ratio": 0.020095050753799026,
+      "sample": "git-t",
+      "size": "3-sloc",
+      "sloc": 266384,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 2147,
+      "groups": 77,
+      "instances": 257,
+      "ratio": 0.008059793380983843,
+      "sample": "git-t",
+      "size": "2-statements",
+      "sloc": 266384,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 2960,
+      "groups": 125,
+      "instances": 369,
+      "ratio": 0.011111778485194306,
+      "sample": "git-t",
+      "size": "2-statements-and-lists",
+      "sloc": 266384,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 3830,
+      "groups": 188,
+      "instances": 509,
+      "ratio": 0.014377740404829118,
+      "sample": "git-t",
+      "size": "3-sloc",
+      "sloc": 266384,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 1621,
+      "groups": 67,
+      "instances": 193,
+      "ratio": 0.0060852003123310705,
+      "sample": "git-t",
+      "size": "2-statements",
+      "sloc": 266384,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 2176,
+      "groups": 105,
+      "instances": 278,
+      "ratio": 0.008168658778305003,
+      "sample": "git-t",
+      "size": "2-statements-and-lists",
+      "sloc": 266384,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 1325,
+      "groups": 103,
+      "instances": 248,
+      "ratio": 0.00497402246381164,
+      "sample": "git-t",
+      "size": "3-sloc",
+      "sloc": 266384,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 510,
+      "groups": 36,
+      "instances": 77,
+      "ratio": 0.0019145294011652352,
+      "sample": "git-t",
+      "size": "2-statements",
+      "sloc": 266384,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 923,
+      "groups": 65,
+      "instances": 143,
+      "ratio": 0.0034649228181872784,
+      "sample": "git-t",
+      "size": "2-statements-and-lists",
+      "sloc": 266384,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 5527,
+      "groups": 253,
+      "instances": 753,
+      "ratio": 0.02074824313772599,
+      "sample": "git-t",
+      "size": "3-sloc",
+      "sloc": 266384,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 2249,
+      "groups": 84,
+      "instances": 289,
+      "ratio": 0.00844269926121689,
+      "sample": "git-t",
+      "size": "2-statements",
+      "sloc": 266384,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 3136,
+      "groups": 146,
+      "instances": 431,
+      "ratio": 0.011772478827557211,
+      "sample": "git-t",
+      "size": "2-statements-and-lists",
+      "sloc": 266384,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 34591,
+      "groups": 440,
+      "instances": 2323,
+      "ratio": 0.8897777549130569,
+      "sample": "gnu-build-aux",
+      "size": "3-sloc",
+      "sloc": 38876,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 33268,
+      "groups": 290,
+      "instances": 1446,
+      "ratio": 0.8557464759748945,
+      "sample": "gnu-build-aux",
+      "size": "2-statements",
+      "sloc": 38876,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 33298,
+      "groups": 296,
+      "instances": 1479,
+      "ratio": 0.8565181603045581,
+      "sample": "gnu-build-aux",
+      "size": "2-statements-and-lists",
+      "sloc": 38876,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 34591,
+      "groups": 443,
+      "instances": 2323,
+      "ratio": 0.8897777549130569,
+      "sample": "gnu-build-aux",
+      "size": "3-sloc",
+      "sloc": 38876,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 33268,
+      "groups": 291,
+      "instances": 1446,
+      "ratio": 0.8557464759748945,
+      "sample": "gnu-build-aux",
+      "size": "2-statements",
+      "sloc": 38876,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 33298,
+      "groups": 297,
+      "instances": 1479,
+      "ratio": 0.8565181603045581,
+      "sample": "gnu-build-aux",
+      "size": "2-statements-and-lists",
+      "sloc": 38876,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 34583,
+      "groups": 458,
+      "instances": 2321,
+      "ratio": 0.8895719724251466,
+      "sample": "gnu-build-aux",
+      "size": "3-sloc",
+      "sloc": 38876,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 33260,
+      "groups": 297,
+      "instances": 1444,
+      "ratio": 0.8555406934869842,
+      "sample": "gnu-build-aux",
+      "size": "2-statements",
+      "sloc": 38876,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 33290,
+      "groups": 303,
+      "instances": 1477,
+      "ratio": 0.8563123778166478,
+      "sample": "gnu-build-aux",
+      "size": "2-statements-and-lists",
+      "sloc": 38876,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 34580,
+      "groups": 455,
+      "instances": 2319,
+      "ratio": 0.8894948039921803,
+      "sample": "gnu-build-aux",
+      "size": "3-sloc",
+      "sloc": 38876,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 33269,
+      "groups": 296,
+      "instances": 1445,
+      "ratio": 0.8557721987858833,
+      "sample": "gnu-build-aux",
+      "size": "2-statements",
+      "sloc": 38876,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 33299,
+      "groups": 302,
+      "instances": 1478,
+      "ratio": 0.8565438831155469,
+      "sample": "gnu-build-aux",
+      "size": "2-statements-and-lists",
+      "sloc": 38876,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 34589,
+      "groups": 456,
+      "instances": 2322,
+      "ratio": 0.8897263092910793,
+      "sample": "gnu-build-aux",
+      "size": "3-sloc",
+      "sloc": 38876,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 33269,
+      "groups": 296,
+      "instances": 1445,
+      "ratio": 0.8557721987858833,
+      "sample": "gnu-build-aux",
+      "size": "2-statements",
+      "sloc": 38876,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 33299,
+      "groups": 302,
+      "instances": 1478,
+      "ratio": 0.8565438831155469,
+      "sample": "gnu-build-aux",
+      "size": "2-statements-and-lists",
+      "sloc": 38876,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 34136,
+      "groups": 471,
+      "instances": 2314,
+      "ratio": 0.8780738759131598,
+      "sample": "gnu-build-aux",
+      "size": "3-sloc",
+      "sloc": 38876,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 32809,
+      "groups": 306,
+      "instances": 1440,
+      "ratio": 0.8439397057310423,
+      "sample": "gnu-build-aux",
+      "size": "2-statements",
+      "sloc": 38876,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 32839,
+      "groups": 312,
+      "instances": 1473,
+      "ratio": 0.8447113900607058,
+      "sample": "gnu-build-aux",
+      "size": "2-statements-and-lists",
+      "sloc": 38876,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 34027,
+      "groups": 484,
+      "instances": 2308,
+      "ratio": 0.8752700895153822,
+      "sample": "gnu-build-aux",
+      "size": "3-sloc",
+      "sloc": 38876,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 32709,
+      "groups": 315,
+      "instances": 1437,
+      "ratio": 0.8413674246321639,
+      "sample": "gnu-build-aux",
+      "size": "2-statements",
+      "sloc": 38876,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 32739,
+      "groups": 321,
+      "instances": 1470,
+      "ratio": 0.8421391089618273,
+      "sample": "gnu-build-aux",
+      "size": "2-statements-and-lists",
+      "sloc": 38876,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 34647,
+      "groups": 492,
+      "instances": 2512,
+      "ratio": 0.8912182323284289,
+      "sample": "gnu-build-aux",
+      "size": "3-sloc",
+      "sloc": 38876,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 33338,
+      "groups": 316,
+      "instances": 1600,
+      "ratio": 0.8575470727441095,
+      "sample": "gnu-build-aux",
+      "size": "2-statements",
+      "sloc": 38876,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 33376,
+      "groups": 340,
+      "instances": 1767,
+      "ratio": 0.8585245395616833,
+      "sample": "gnu-build-aux",
+      "size": "2-statements-and-lists",
+      "sloc": 38876,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "3-sloc",
+      "sloc": 0,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements",
+      "sloc": 0,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements-and-lists",
+      "sloc": 0,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "3-sloc",
+      "sloc": 0,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements",
+      "sloc": 0,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements-and-lists",
+      "sloc": 0,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "3-sloc",
+      "sloc": 0,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements",
+      "sloc": 0,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements-and-lists",
+      "sloc": 0,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "3-sloc",
+      "sloc": 0,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements",
+      "sloc": 0,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements-and-lists",
+      "sloc": 0,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "3-sloc",
+      "sloc": 0,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements",
+      "sloc": 0,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements-and-lists",
+      "sloc": 0,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "3-sloc",
+      "sloc": 0,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements",
+      "sloc": 0,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements-and-lists",
+      "sloc": 0,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "3-sloc",
+      "sloc": 0,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements",
+      "sloc": 0,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements-and-lists",
+      "sloc": 0,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "3-sloc",
+      "sloc": 0,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements",
+      "sloc": 0,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 0,
+      "groups": 0,
+      "instances": 0,
+      "ratio": null,
+      "sample": "gnu-configure",
+      "size": "2-statements-and-lists",
+      "sloc": 0,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 4298,
+      "groups": 164,
+      "instances": 805,
+      "ratio": 0.20461794810759343,
+      "sample": "bash-completion",
+      "size": "3-sloc",
+      "sloc": 21005,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 2883,
+      "groups": 96,
+      "instances": 419,
+      "ratio": 0.13725303499166866,
+      "sample": "bash-completion",
+      "size": "2-statements",
+      "sloc": 21005,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 2917,
+      "groups": 100,
+      "instances": 429,
+      "ratio": 0.13887169721494882,
+      "sample": "bash-completion",
+      "size": "2-statements-and-lists",
+      "sloc": 21005,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 3711,
+      "groups": 170,
+      "instances": 710,
+      "ratio": 0.17667222089978576,
+      "sample": "bash-completion",
+      "size": "3-sloc",
+      "sloc": 21005,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 2441,
+      "groups": 90,
+      "instances": 369,
+      "ratio": 0.11621042608902642,
+      "sample": "bash-completion",
+      "size": "2-statements",
+      "sloc": 21005,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 2475,
+      "groups": 94,
+      "instances": 379,
+      "ratio": 0.1178290883123066,
+      "sample": "bash-completion",
+      "size": "2-statements-and-lists",
+      "sloc": 21005,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 3306,
+      "groups": 154,
+      "instances": 629,
+      "ratio": 0.15739109735777196,
+      "sample": "bash-completion",
+      "size": "3-sloc",
+      "sloc": 21005,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 2320,
+      "groups": 83,
+      "instances": 350,
+      "ratio": 0.11044989288264699,
+      "sample": "bash-completion",
+      "size": "2-statements",
+      "sloc": 21005,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 2348,
+      "groups": 86,
+      "instances": 358,
+      "ratio": 0.11178290883123065,
+      "sample": "bash-completion",
+      "size": "2-statements-and-lists",
+      "sloc": 21005,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 3286,
+      "groups": 153,
+      "instances": 630,
+      "ratio": 0.15643894310878362,
+      "sample": "bash-completion",
+      "size": "3-sloc",
+      "sloc": 21005,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 2297,
+      "groups": 81,
+      "instances": 347,
+      "ratio": 0.1093549154963104,
+      "sample": "bash-completion",
+      "size": "2-statements",
+      "sloc": 21005,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 2325,
+      "groups": 84,
+      "instances": 355,
+      "ratio": 0.11068793144489407,
+      "sample": "bash-completion",
+      "size": "2-statements-and-lists",
+      "sloc": 21005,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 3363,
+      "groups": 158,
+      "instances": 640,
+      "ratio": 0.16010473696738872,
+      "sample": "bash-completion",
+      "size": "3-sloc",
+      "sloc": 21005,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 2350,
+      "groups": 85,
+      "instances": 355,
+      "ratio": 0.11187812425612949,
+      "sample": "bash-completion",
+      "size": "2-statements",
+      "sloc": 21005,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 2378,
+      "groups": 88,
+      "instances": 363,
+      "ratio": 0.11321114020471316,
+      "sample": "bash-completion",
+      "size": "2-statements-and-lists",
+      "sloc": 21005,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 2619,
+      "groups": 120,
+      "instances": 507,
+      "ratio": 0.12468459890502262,
+      "sample": "bash-completion",
+      "size": "3-sloc",
+      "sloc": 21005,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 1879,
+      "groups": 63,
+      "instances": 287,
+      "ratio": 0.08945489169245417,
+      "sample": "bash-completion",
+      "size": "2-statements",
+      "sloc": 21005,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 1895,
+      "groups": 65,
+      "instances": 291,
+      "ratio": 0.09021661509164484,
+      "sample": "bash-completion",
+      "size": "2-statements-and-lists",
+      "sloc": 21005,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 1535,
+      "groups": 75,
+      "instances": 315,
+      "ratio": 0.0730778386098548,
+      "sample": "bash-completion",
+      "size": "3-sloc",
+      "sloc": 21005,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 1145,
+      "groups": 40,
+      "instances": 199,
+      "ratio": 0.05451083075458224,
+      "sample": "bash-completion",
+      "size": "2-statements",
+      "sloc": 21005,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 1161,
+      "groups": 42,
+      "instances": 203,
+      "ratio": 0.05527255415377291,
+      "sample": "bash-completion",
+      "size": "2-statements-and-lists",
+      "sloc": 21005,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 3389,
+      "groups": 164,
+      "instances": 652,
+      "ratio": 0.16134253749107355,
+      "sample": "bash-completion",
+      "size": "3-sloc",
+      "sloc": 21005,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 2350,
+      "groups": 85,
+      "instances": 355,
+      "ratio": 0.11187812425612949,
+      "sample": "bash-completion",
+      "size": "2-statements",
+      "sloc": 21005,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 2396,
+      "groups": 91,
+      "instances": 369,
+      "ratio": 0.11406807902880267,
+      "sample": "bash-completion",
+      "size": "2-statements-and-lists",
+      "sloc": 21005,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 5545,
+      "groups": 280,
+      "instances": 1111,
+      "ratio": 0.31425332955511476,
+      "sample": "oh-my-bash",
+      "size": "3-sloc",
+      "sloc": 17645,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 3890,
+      "groups": 143,
+      "instances": 495,
+      "ratio": 0.22045905355624823,
+      "sample": "oh-my-bash",
+      "size": "2-statements",
+      "sloc": 17645,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 3924,
+      "groups": 148,
+      "instances": 506,
+      "ratio": 0.2223859450269198,
+      "sample": "oh-my-bash",
+      "size": "2-statements-and-lists",
+      "sloc": 17645,
+      "variant": "V1-port"
+    },
+    {
+      "clone_lines": 4846,
+      "groups": 287,
+      "instances": 935,
+      "ratio": 0.2746387078492491,
+      "sample": "oh-my-bash",
+      "size": "3-sloc",
+      "sloc": 17645,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 3404,
+      "groups": 140,
+      "instances": 432,
+      "ratio": 0.1929158401813545,
+      "sample": "oh-my-bash",
+      "size": "2-statements",
+      "sloc": 17645,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 3426,
+      "groups": 143,
+      "instances": 439,
+      "ratio": 0.1941626523094361,
+      "sample": "oh-my-bash",
+      "size": "2-statements-and-lists",
+      "sloc": 17645,
+      "variant": "V2-commands"
+    },
+    {
+      "clone_lines": 4190,
+      "groups": 259,
+      "instances": 793,
+      "ratio": 0.23746103712099745,
+      "sample": "oh-my-bash",
+      "size": "3-sloc",
+      "sloc": 17645,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 3011,
+      "groups": 124,
+      "instances": 373,
+      "ratio": 0.170643241711533,
+      "sample": "oh-my-bash",
+      "size": "2-statements",
+      "sloc": 17645,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 3033,
+      "groups": 127,
+      "instances": 380,
+      "ratio": 0.17189005383961461,
+      "sample": "oh-my-bash",
+      "size": "2-statements-and-lists",
+      "sloc": 17645,
+      "variant": "V3-options"
+    },
+    {
+      "clone_lines": 4183,
+      "groups": 256,
+      "instances": 790,
+      "ratio": 0.2370643241711533,
+      "sample": "oh-my-bash",
+      "size": "3-sloc",
+      "sloc": 17645,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 2998,
+      "groups": 121,
+      "instances": 368,
+      "ratio": 0.16990648909039388,
+      "sample": "oh-my-bash",
+      "size": "2-statements",
+      "sloc": 17645,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 3020,
+      "groups": 124,
+      "instances": 375,
+      "ratio": 0.1711533012184755,
+      "sample": "oh-my-bash",
+      "size": "2-statements-and-lists",
+      "sloc": 17645,
+      "variant": "V4-first-word"
+    },
+    {
+      "clone_lines": 4230,
+      "groups": 260,
+      "instances": 802,
+      "ratio": 0.23972796826296403,
+      "sample": "oh-my-bash",
+      "size": "3-sloc",
+      "sloc": 17645,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 3030,
+      "groups": 124,
+      "instances": 375,
+      "ratio": 0.17172003400396713,
+      "sample": "oh-my-bash",
+      "size": "2-statements",
+      "sloc": 17645,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 3052,
+      "groups": 127,
+      "instances": 382,
+      "ratio": 0.17296684613204874,
+      "sample": "oh-my-bash",
+      "size": "2-statements-and-lists",
+      "sloc": 17645,
+      "variant": "V5-subcommand-list"
+    },
+    {
+      "clone_lines": 3716,
+      "groups": 220,
+      "instances": 688,
+      "ratio": 0.2105979030886937,
+      "sample": "oh-my-bash",
+      "size": "3-sloc",
+      "sloc": 17645,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 2740,
+      "groups": 108,
+      "instances": 335,
+      "ratio": 0.15528478322470954,
+      "sample": "oh-my-bash",
+      "size": "2-statements",
+      "sloc": 17645,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 2762,
+      "groups": 111,
+      "instances": 342,
+      "ratio": 0.15653159535279115,
+      "sample": "oh-my-bash",
+      "size": "2-statements-and-lists",
+      "sloc": 17645,
+      "variant": "V6-words"
+    },
+    {
+      "clone_lines": 2185,
+      "groups": 168,
+      "instances": 461,
+      "ratio": 0.1238311136299235,
+      "sample": "oh-my-bash",
+      "size": "3-sloc",
+      "sloc": 17645,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 1305,
+      "groups": 70,
+      "instances": 186,
+      "ratio": 0.07395862850665912,
+      "sample": "oh-my-bash",
+      "size": "2-statements",
+      "sloc": 17645,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 1327,
+      "groups": 73,
+      "instances": 193,
+      "ratio": 0.07520544063474072,
+      "sample": "oh-my-bash",
+      "size": "2-statements-and-lists",
+      "sloc": 17645,
+      "variant": "V7-variables-only"
+    },
+    {
+      "clone_lines": 4230,
+      "groups": 262,
+      "instances": 806,
+      "ratio": 0.23972796826296403,
+      "sample": "oh-my-bash",
+      "size": "3-sloc",
+      "sloc": 17645,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 3030,
+      "groups": 124,
+      "instances": 375,
+      "ratio": 0.17172003400396713,
+      "sample": "oh-my-bash",
+      "size": "2-statements",
+      "sloc": 17645,
+      "variant": "V8-list-wide"
+    },
+    {
+      "clone_lines": 3052,
+      "groups": 127,
+      "instances": 382,
+      "ratio": 0.17296684613204874,
+      "sample": "oh-my-bash",
+      "size": "2-statements-and-lists",
+      "sloc": 17645,
+      "variant": "V8-list-wide"
+    }
+  ],
+  "samples": [
+    {
+      "excluded": [
+        "git-t/t/lib-pack.sh",
+        "git-t/t/t9300-fast-import.sh",
+        "git-t/t/t9500-gitweb-standalone-no-errors.sh"
+      ],
+      "files": 1232,
+      "sample": "git-t",
+      "sloc": 266384,
+      "sloc_all_files": 270305,
+      "sloc_in_long_strings": 225945,
+      "sloc_in_narrow": 36249,
+      "sloc_in_wide": 36453
+    },
+    {
+      "excluded": [],
+      "files": 78,
+      "sample": "gnu-build-aux",
+      "sloc": 38876,
+      "sloc_all_files": 38876,
+      "sloc_in_long_strings": 1751,
+      "sloc_in_narrow": 35179,
+      "sloc_in_wide": 35435
+    },
+    {
+      "excluded": [
+        "gnu/coreutils-9.7/configure",
+        "gnu/grep-3.12/configure",
+        "gnu/hello-2.12.2/configure",
+        "gnu/make-4.4.1/configure",
+        "gnu/sed-4.9/configure",
+        "gnu/tar-1.35/configure"
+      ],
+      "files": 6,
+      "sample": "gnu-configure",
+      "sloc": 0,
+      "sloc_all_files": 234819,
+      "sloc_in_long_strings": 0,
+      "sloc_in_narrow": 0,
+      "sloc_in_wide": 0
+    },
+    {
+      "excluded": [
+        "bash-completion/bash_completion",
+        "bash-completion/completions-core/7z.bash",
+        "bash-completion/completions-core/alternatives.bash",
+        "bash-completion/completions-core/bzip2.bash",
+        "bash-completion/completions-core/chflags.bash",
+        "bash-completion/completions-core/cvs.bash",
+        "bash-completion/completions-core/doas.bash",
+        "bash-completion/completions-core/gpgv.bash",
+        "bash-completion/completions-core/growisofs.bash",
+        "bash-completion/completions-core/gzip.bash",
+        "bash-completion/completions-core/hash.bash",
+        "bash-completion/completions-core/info.bash",
+        "bash-completion/completions-core/jarsigner.bash",
+        "bash-completion/completions-core/java.bash",
+        "bash-completion/completions-core/killall.bash",
+        "bash-completion/completions-core/lastlog.bash",
+        "bash-completion/completions-core/lftp.bash",
+        "bash-completion/completions-core/lrzip.bash",
+        "bash-completion/completions-core/lsusb.bash",
+        "bash-completion/completions-core/luseradd.bash",
+        "bash-completion/completions-core/lzip.bash",
+        "bash-completion/completions-core/lzma.bash",
+        "bash-completion/completions-core/make.bash",
+        "bash-completion/completions-core/mfiutil.bash",
+        "bash-completion/completions-core/mypy.bash",
+        "bash-completion/completions-core/opera.bash",
+        "bash-completion/completions-core/perl.bash",
+        "bash-completion/completions-core/perlcritic.bash",
+        "bash-completion/completions-core/pytest.bash",
+        "bash-completion/completions-core/rpm.bash",
+        "bash-completion/completions-core/set.bash",
+        "bash-completion/completions-core/slapt-get.bash",
+        "bash-completion/completions-core/ssh-keygen.bash",
+        "bash-completion/completions-core/ssh.bash",
+        "bash-completion/completions-core/sshfs.bash",
+        "bash-completion/completions-core/sudo.bash",
+        "bash-completion/completions-core/tmux.bash",
+        "bash-completion/completions-core/update-rc.d.bash",
+        "bash-completion/completions-core/valgrind.bash",
+        "bash-completion/completions-core/watch.bash",
+        "bash-completion/completions-fallback/modinfo.bash",
+        "bash-completion/completions-fallback/modprobe.bash",
+        "bash-completion/completions-fallback/mount.linux.bash",
+        "bash-completion/completions-fallback/svn.bash",
+        "bash-completion/completions-fallback/svnadmin.bash",
+        "bash-completion/completions-fallback/svnlook.bash",
+        "bash-completion/completions-fallback/update-alternatives.bash",
+        "bash-completion/completions-fallback/yum.bash"
+      ],
+      "files": 541,
+      "sample": "bash-completion",
+      "sloc": 21005,
+      "sloc_all_files": 27873,
+      "sloc_in_long_strings": 1530,
+      "sloc_in_narrow": 20382,
+      "sloc_in_wide": 20383
+    },
+    {
+      "excluded": [
+        "oh-my-bash/completions/svn.completion.sh",
+        "oh-my-bash/lib/mo.sh",
+        "oh-my-bash/lib/omb-completion.sh",
+        "oh-my-bash/lib/omb-prompt-base.sh",
+        "oh-my-bash/lib/omb-prompt-colors.sh",
+        "oh-my-bash/lib/omb-util.sh",
+        "oh-my-bash/themes/axin/axin.theme.sh",
+        "oh-my-bash/themes/binaryanomaly/binaryanomaly.theme.sh",
+        "oh-my-bash/themes/developer/developer.theme.sh",
+        "oh-my-bash/themes/hawaii50/hawaii50.theme.sh",
+        "oh-my-bash/themes/kitsune/kitsune.theme.sh",
+        "oh-my-bash/themes/minimal-gh/minimal-gh.theme.sh",
+        "oh-my-bash/tools/git-completion.bash"
+      ],
+      "files": 235,
+      "sample": "oh-my-bash",
+      "sloc": 17645,
+      "sloc_all_files": 23194,
+      "sloc_in_long_strings": 1082,
+      "sloc_in_narrow": 15597,
+      "sloc_in_wide": 15599
+    }
+  ]
+}

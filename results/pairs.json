@@ -1,0 +1,1283 @@
+[
+  {
+    "id": "e1",
+    "class": "exact",
+    "label": "clone",
+    "change": "nothing",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "e2",
+    "class": "exact",
+    "label": "clone",
+    "change": "comments and indentation",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "e3",
+    "class": "exact",
+    "label": "clone",
+    "change": "then on its own line",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "e4",
+    "class": "exact",
+    "label": "clone",
+    "change": "comments between case items",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "e5",
+    "class": "exact",
+    "label": "clone",
+    "change": "line continuation",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "e6",
+    "class": "exact",
+    "label": "clone",
+    "change": "nothing, function with a heredoc",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "e7",
+    "class": "exact",
+    "label": "clone",
+    "change": "nothing, pipeline outside any block",
+    "passes": [
+      true,
+      false,
+      false
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "e8",
+    "class": "exact",
+    "label": "clone",
+    "change": "nothing, subshell",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "e9",
+    "class": "exact",
+    "label": "clone",
+    "change": "nothing, brace group",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r1",
+    "class": "renamed",
+    "label": "clone",
+    "change": "local variables",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r2",
+    "class": "renamed",
+    "label": "clone",
+    "change": "function name and locals",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r3",
+    "class": "renamed",
+    "label": "clone",
+    "change": "loop variable",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r4",
+    "class": "renamed",
+    "label": "clone",
+    "change": "variable named by a word after read",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": false,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r5",
+    "class": "renamed",
+    "label": "clone",
+    "change": "variables inside expansion operators",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r6",
+    "class": "renamed",
+    "label": "clone",
+    "change": "array names",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r7",
+    "class": "renamed",
+    "label": "clone",
+    "change": "variables inside a heredoc",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r8",
+    "class": "renamed",
+    "label": "clone",
+    "change": "recursive function name",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r9",
+    "class": "renamed",
+    "label": "clone",
+    "change": "helper function defined inside",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": true,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r10",
+    "class": "renamed",
+    "label": "clone",
+    "change": "variables in a subshell",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "r11",
+    "class": "renamed",
+    "label": "different",
+    "change": "second use picks the other variable",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "l1",
+    "class": "literal",
+    "label": "clone",
+    "change": "quoted strings",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l2",
+    "class": "literal",
+    "label": "clone",
+    "change": "numbers",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l3",
+    "class": "literal",
+    "label": "clone",
+    "change": "unquoted words as first arguments",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": false,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l4",
+    "class": "literal",
+    "label": "clone",
+    "change": "unquoted paths",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": false,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l5",
+    "class": "literal",
+    "label": "clone",
+    "change": "heredoc body, same number of lines",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l6",
+    "class": "literal",
+    "label": "clone",
+    "change": "heredoc body, other number of lines",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l7",
+    "class": "literal",
+    "label": "clone",
+    "change": "word becomes a quoted string",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l8",
+    "class": "literal",
+    "label": "clone",
+    "change": "number becomes a word",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l9",
+    "class": "literal",
+    "label": "clone",
+    "change": "case patterns",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l10",
+    "class": "literal",
+    "label": "clone",
+    "change": "items of a for list, same count",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l11",
+    "class": "literal",
+    "label": "clone",
+    "change": "items of a for list, other count",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "l12",
+    "class": "literal",
+    "label": "clone",
+    "change": "value of an option",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l13",
+    "class": "literal",
+    "label": "clone",
+    "change": "text beside an expansion in a path",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "l14",
+    "class": "literal",
+    "label": "clone",
+    "change": "words in a pipeline outside any block",
+    "passes": [
+      true,
+      false,
+      false
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "c1",
+    "class": "command",
+    "label": "different",
+    "change": "command name",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c2",
+    "class": "command",
+    "label": "different",
+    "change": "every command name",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c3",
+    "class": "command",
+    "label": "different",
+    "change": "option",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c4",
+    "class": "command",
+    "label": "different",
+    "change": "git subcommand",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c5",
+    "class": "command",
+    "label": "different",
+    "change": "systemctl subcommand",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c6",
+    "class": "command",
+    "label": "different",
+    "change": "subcommand after an option",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c7",
+    "class": "command",
+    "label": "different",
+    "change": "subcommand of a tool no list knows",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": false,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "c8",
+    "class": "command",
+    "label": "different",
+    "change": "command run through sudo",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c9",
+    "class": "command",
+    "label": "different",
+    "change": "operator of the test command",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c10",
+    "class": "command",
+    "label": "different",
+    "change": "operator of brackets",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c11",
+    "class": "command",
+    "label": "different",
+    "change": "comparison of the test command",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c12",
+    "class": "command",
+    "label": "different",
+    "change": "and against or",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c13",
+    "class": "command",
+    "label": "different",
+    "change": "overwrite against append",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c14",
+    "class": "command",
+    "label": "different",
+    "change": "command in a substitution",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c15",
+    "class": "command",
+    "label": "different",
+    "change": "command in a substitution inside a string",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c16",
+    "class": "command",
+    "label": "different",
+    "change": "command in a pipeline outside any block",
+    "passes": [
+      true,
+      false,
+      false
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c17",
+    "class": "command",
+    "label": "different",
+    "change": "functions called by case items",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "c18",
+    "class": "command",
+    "label": "different",
+    "change": "awk program in a string",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "c19",
+    "class": "command",
+    "label": "different",
+    "change": "shell code in a string, as in git tests",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "c20",
+    "class": "command",
+    "label": "different",
+    "change": "shell option turned off",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "s1",
+    "class": "restyled",
+    "label": "clone",
+    "change": "quotes added round expansions",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "s2",
+    "class": "restyled",
+    "label": "clone",
+    "change": "braces added round variable names",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": false,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "s3",
+    "class": "restyled",
+    "label": "clone",
+    "change": "backticks become a dollar paren",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "s4",
+    "class": "restyled",
+    "label": "clone",
+    "change": "function keyword",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "s5",
+    "class": "restyled",
+    "label": "clone",
+    "change": "single brackets become double",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  },
+  {
+    "id": "s6",
+    "class": "restyled",
+    "label": "clone",
+    "change": "test becomes brackets",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": false,
+      "V2-commands": false,
+      "V3-options": false,
+      "V4-first-word": false,
+      "V5-subcommand-list": false,
+      "V6-words": false,
+      "V7-variables-only": false,
+      "V8-list-wide": false
+    }
+  },
+  {
+    "id": "s7",
+    "class": "restyled",
+    "label": "clone",
+    "change": "single quotes become double",
+    "passes": [
+      true,
+      true,
+      true
+    ],
+    "matched": {
+      "V1-port": true,
+      "V2-commands": true,
+      "V3-options": true,
+      "V4-first-word": true,
+      "V5-subcommand-list": true,
+      "V6-words": true,
+      "V7-variables-only": false,
+      "V8-list-wide": true
+    }
+  }
+]
