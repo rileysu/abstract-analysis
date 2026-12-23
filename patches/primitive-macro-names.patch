@@ -1,0 +1,12 @@
+diff --git a/grammar.js b/grammar.js
+index 4a0ff4b..627b818 100644
+--- a/grammar.js
++++ b/grammar.js
+@@ -979,6 +979,7 @@ module.exports = grammar({
+       field('macro', choice(
+         $.scoped_identifier,
+         $.identifier,
++        alias(choice(...primitiveTypes), $.identifier),
+         $._reserved_identifier,
+       )),
+       '!',
