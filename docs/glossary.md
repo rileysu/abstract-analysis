@@ -6,3 +6,7 @@ abstract-analysis computes metrics for a repo of Rust, Python, JS/TS or shell co
 
 **Abstract metric**:
 A number computed from source code alone, whose definition does not depend on any particular language.
+
+**Section**:
+A function, file or repo that a metric analyses to produce one value.
+_Avoid_: module, scope, unit
