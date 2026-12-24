@@ -12,4 +12,4 @@ Every metric needs a syntax tree in Rust, Python, JS/TS and shell. We parse all 
 
 - The official grammars are updated slowly, so new syntax can fail to parse until they catch up.
 - The official bash grammar also parses POSIX sh, but it rejects some valid POSIX syntax and all 6 `configure` scripts we tested.
-- Metric rules name the nodes of one grammar, so replacing a grammar means revising that language's rules.
+- Each language module names the nodes of one grammar, so replacing a grammar means revising that module.

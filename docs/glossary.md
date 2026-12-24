@@ -24,6 +24,12 @@ _Avoid_: rule, which can also mean a counting rule for CC
 The commit whose code the current code is compared with to see whether a metric rose.
 _Avoid_: baseline, base branch
 
+**Construct**:
+A kind of syntax with the same meaning in every language, such as a condition, loop or arm, which measures count in place of a grammar's own nodes.
+
+**Evidence**:
+One or more places in the code, with the figures that matter there, that a metric gives to explain its value.
+
 **Section**:
 A function or file that a measure analyses to produce one value.
 _Avoid_: module, scope, unit
