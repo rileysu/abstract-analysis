@@ -436,12 +436,25 @@ mod tests {
         }
         assert_eq!(of("a=\"$(b \"$1\" 'c')\""), []);
         assert_eq!(of("cat <<E || return\nE"), [D::OperatorAfterHeredoc]);
-        for split in ["a && b >c && d", "a || b && c 2>&1 && d"] {
+        for split in [
+            "a && b >c && d",
+            "a || b && c 2>&1 && d",
+            "a && b >c | d && e",
+            "a && b >c | d >e && g",
+        ] {
             assert_eq!(of(split), [D::RedirectInRun], "{split}");
         }
-        for whole in ["a && b >c || d", "a >b && c && d", "a && { b && c; } >d"] {
+        for whole in [
+            "a && b >c || d",
+            "a >b && c && d",
+            "a && { b && c; } >d",
+            "a && b >c | d || e",
+            "a >b | c && d && e",
+            "a && b <<E | c || d\nE",
+        ] {
             assert_eq!(of(whole), [], "{whole}");
         }
+        assert_eq!(of("a && b <<E | c && d\nE"), [D::RunsUnlikeTheTree]);
     }
 
     #[test]

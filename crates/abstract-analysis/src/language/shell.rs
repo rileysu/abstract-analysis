@@ -1,4 +1,6 @@
 use std::ffi::OsStr;
+#[cfg(test)]
+use std::iter;
 
 use tree_sitter::{Language as Grammar, Node};
 
@@ -36,12 +38,14 @@ impl Syntax for Shell {
             // `-a` and `-o` are test operators, as `-eq` is.
             Construct::BooleanOperator => &["&&", "||", "test_operator"],
             // What joins commands, and what boolean operators make in `[ ]`, `[[ ]]`
-            // and arithmetic. `heredoc_redirect` holds the `&&` after a `<<`, and
-            // `redirected_statement` every command before the redirect of the last.
+            // and arithmetic. `heredoc_redirect` holds the `&&` after a `<<`,
+            // `redirected_statement` every command before the redirect of the last,
+            // and `pipeline` all of these when a `|` follows the redirect.
             Construct::BooleanGroup => &[
                 "list",
                 "heredoc_redirect",
                 "redirected_statement",
+                "pipeline",
                 "binary_expression",
                 "unary_expression",
                 "parenthesized_expression",
@@ -273,11 +277,15 @@ fn shares_next_body(arm: Node) -> bool {
             .all(|child| child.is_extra() || patterns.contains(&child))
 }
 
-/// Whether the operator before a redirect is also the one after it.
+/// Whether the operator before a redirect is also the one after it, past any
+/// pipeline that the redirected command is in.
 #[cfg(test)]
 fn is_in_run(redirected: Node) -> bool {
     let before = redirected.child_by_field_name("body").and_then(joiner);
-    before.is_some() && before == redirected.parent().and_then(joiner)
+    let after = iter::successors(redirected.parent(), Node::parent)
+        .find(|around| !matches!(around.kind(), "pipeline" | "redirected_statement"))
+        .and_then(joiner);
+    before.is_some() && before == after
 }
 
 /// The operator that joins the last command of a list to those before it.
@@ -299,7 +307,7 @@ fn holds_a_bar(arm: Node) -> bool {
 /// Whether a node is inside a `$( )` that is inside a string.
 #[cfg(test)]
 fn is_in_quoted_substitution(node: Node) -> bool {
-    let mut around = std::iter::successors(node.parent(), Node::parent);
+    let mut around = iter::successors(node.parent(), Node::parent);
     around.any(|around| around.kind() == "command_substitution")
         && around.any(|around| around.kind() == "string")
 }
@@ -461,7 +469,6 @@ const IGNORED: &[&str] = &[
     "local",
     "negated_command",
     "number",
-    "pipeline",
     "postfix_expression",
     "process_substitution",
     "program",

@@ -137,4 +137,12 @@ redirects() { //~ sloc, fn redirects, in redirects
     a && cat <<E && b //~ sloc, in redirects, cc +2, cog +1
 text //~ sloc, in redirects
 E //~ sloc, in redirects
+    a && b 2>/dev/null | c && d //~ sloc, in redirects, cc +2, cog +1
+    a || b 2>&1 | c || d //~ sloc, in redirects, cc +2, cog +1
+    a && b >x | c || d //~ sloc, in redirects, cc +2, cog +2
+    a && b >x | c >y && d //~ sloc, in redirects, cc +2, cog +1
+    a && cat <<E | c && d //~ sloc, in redirects, cc +2, cog +1
+text //~ sloc, in redirects
+E //~ sloc, in redirects
+    a | { b && c; } && d //~ sloc, in redirects, cc +2, cog +2
 } //~ sloc, in redirects
