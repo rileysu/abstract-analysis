@@ -1,6 +1,6 @@
 use tree_sitter::Node;
 
-use super::{Construct, Language, Name};
+use super::{Construct, Language, Name, text_on_one_line};
 
 pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
     match construct {
@@ -133,13 +133,8 @@ pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
         node.child_by_field_name("name")
     };
     // A closure has no name.
-    let text = &source[named?.byte_range()];
-    let words: Vec<_> = String::from_utf8_lossy(text)
-        .split_whitespace()
-        .map(str::to_owned)
-        .collect();
     Some(Name {
-        text: words.join(" "),
+        text: text_on_one_line(named?, source),
         separator: "::",
     })
 }

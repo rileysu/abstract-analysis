@@ -1,5 +1,6 @@
 //! The languages that can be measured, and what their grammars have in common.
 
+mod js_ts;
 mod python;
 mod rust;
 
@@ -39,7 +40,7 @@ pub(crate) enum Construct {
     /// Syntax that handles an error, such as `except` or `catch`.
     ErrorHandler,
     /// A decision that adds nothing to Cognitive Complexity and is no arm or
-    /// guard, such as a `for` or `if` of a comprehension.
+    /// guard, such as `??` or the `for` or `if` of a comprehension.
     QuietDecision,
     /// An operator that joins two conditions, such as `&&` or `or`.
     BooleanOperator,
@@ -64,6 +65,8 @@ pub(crate) struct Name {
 pub enum Language {
     Rust,
     Python,
+    /// JavaScript and TypeScript, with or without JSX.
+    JsTs,
 }
 
 impl Language {
@@ -95,6 +98,7 @@ impl Language {
             Self::Python => {
                 program.trim_end_matches(|end: char| end.is_ascii_digit() || end == '.') == "python"
             }
+            Self::JsTs => matches!(program, "node" | "deno" | "bun"),
         }
     }
 
@@ -102,13 +106,16 @@ impl Language {
         match self {
             Self::Rust => &["rs"],
             Self::Python => &["py", "pyi", "pyw"],
+            Self::JsTs => &["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts"],
         }
     }
 
-    pub(crate) fn grammar(self) -> tree_sitter::Language {
+    /// The grammar that reads a file with this extension, or with none.
+    pub(crate) fn grammar(self, extension: Option<&OsStr>) -> tree_sitter::Language {
         match self {
             Self::Rust => tree_sitter_rust::LANGUAGE.into(),
             Self::Python => tree_sitter_python::LANGUAGE.into(),
+            Self::JsTs => js_ts::grammar(extension),
         }
     }
 
@@ -118,6 +125,7 @@ impl Language {
         match self {
             Self::Rust => rust::is_known_exception(error, tokens, source),
             Self::Python => python::is_known_exception(error, tokens, source),
+            Self::JsTs => false,
         }
     }
 
@@ -127,6 +135,7 @@ impl Language {
         match self {
             Self::Rust => rust::IGNORED,
             Self::Python => python::IGNORED,
+            Self::JsTs => js_ts::IGNORED,
         }
     }
 
@@ -136,6 +145,7 @@ impl Language {
         match self {
             Self::Rust => rust::node_names(construct),
             Self::Python => python::node_names(construct),
+            Self::JsTs => js_ts::node_names(construct),
         }
     }
 
@@ -146,6 +156,7 @@ impl Language {
         match self {
             Self::Rust => rust::name(node, source),
             Self::Python => python::name(node, source),
+            Self::JsTs => js_ts::name(node, source),
         }
     }
 
@@ -162,6 +173,7 @@ impl Language {
         match self {
             Self::Rust => rust::fits(node, construct),
             Self::Python => python::fits(node, construct, source),
+            Self::JsTs => js_ts::fits(node, construct),
         }
     }
 
@@ -171,8 +183,18 @@ impl Language {
         match self {
             Self::Rust => [rust::body(node), None],
             Self::Python => python::bodies(node),
+            Self::JsTs => js_ts::bodies(node),
         }
     }
+}
+
+/// The source of a node, with each run of whitespace as one space.
+fn text_on_one_line(node: Node, source: &[u8]) -> String {
+    let words: Vec<_> = String::from_utf8_lossy(&source[node.byte_range()])
+        .split_whitespace()
+        .map(str::to_owned)
+        .collect();
+    words.join(" ")
 }
 
 #[cfg(test)]
@@ -184,18 +206,25 @@ mod tests {
     #[test]
     fn every_node_name_of_each_grammar_is_mapped_or_ignored() {
         for language in Language::iter() {
-            let grammar = language.grammar();
             let known: BTreeSet<&str> = Construct::iter()
                 .flat_map(|construct| language.node_names(construct))
                 .chain(language.ignored_node_names())
                 .copied()
                 .collect();
-            let unknown: BTreeSet<&str> = (0..grammar.node_kind_count())
-                .filter_map(|id| u16::try_from(id).ok())
-                .filter(|id| grammar.node_kind_is_visible(*id))
-                .filter_map(|id| grammar.node_kind_for_id(id))
-                .filter(|name| !known.contains(name))
-                .collect();
+            let mut unknown = BTreeSet::new();
+            // Its extensions reach every grammar it has.
+            for extension in language.extensions() {
+                let grammar = language.grammar(Some(OsStr::new(extension)));
+                for id in 0..grammar.node_kind_count() {
+                    let Ok(id) = u16::try_from(id) else { continue };
+                    let name = grammar.node_kind_for_id(id);
+                    if grammar.node_kind_is_visible(id)
+                        && let Some(name) = name.filter(|name| !known.contains(name))
+                    {
+                        unknown.insert(name.to_owned());
+                    }
+                }
+            }
             assert!(
                 unknown.is_empty(),
                 "{language:?} has node names that are neither mapped nor ignored: {unknown:#?}"

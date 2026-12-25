@@ -35,10 +35,11 @@ fn split(marked: &str) -> (String, Vec<Vec<String>>) {
 }
 
 /// What each line of the source adds, by every measure.
-fn measure(language: Language, source: &str, lines: usize) -> Vec<Vec<String>> {
+fn measure(language: Language, path: &Path, source: &str, lines: usize) -> Vec<Vec<String>> {
     let file = ParsedFile::check(
         SourceFile {
-            path: "case".into(),
+            // Its extension can choose the grammar.
+            path: path.to_owned(),
             language,
             content: source.as_bytes().to_vec(),
         },
@@ -108,7 +109,7 @@ fn run(language: Language, directory: &str) {
     let mut failures = Vec::new();
     for case in cases {
         let (source, expected) = split(&fs::read_to_string(&case).unwrap());
-        let actual = measure(language, &source, expected.len());
+        let actual = measure(language, &case, &source, expected.len());
         for (index, (expected, actual)) in expected.iter().zip(&actual).enumerate() {
             if expected != actual {
                 failures.push(format!(
@@ -130,4 +131,9 @@ fn rust() {
 #[test]
 fn python() {
     run(Language::Python, "python");
+}
+
+#[test]
+fn js_ts() {
+    run(Language::JsTs, "js_ts");
 }

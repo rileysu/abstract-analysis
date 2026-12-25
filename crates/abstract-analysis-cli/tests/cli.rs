@@ -882,6 +882,81 @@ fn a_python_function_is_named_by_the_names_around_it_and_starts_below_its_decora
     );
 }
 
+#[test]
+fn files_with_the_js_and_ts_extensions_and_shebang_lines_are_analysed_as_one_language() {
+    let code = "export const a = 1\n";
+    let mut files_and_content: Vec<(&str, &str)> = [
+        "a.js", "b.jsx", "c.mjs", "d.cjs", "e.ts", "f.tsx", "g.mts", "h.cts", "i.d.ts",
+    ]
+    .map(|path| (path, code))
+    .to_vec();
+    files_and_content.extend([
+        ("bin/node", "#!/usr/bin/env node\n"),
+        ("bin/deno", "#!/usr/bin/env -S deno run --allow-net\n"),
+        ("bin/bun", "#!/usr/local/bin/bun\n"),
+        ("bin/other", "#!/usr/bin/env nodemon\n"),
+    ]);
+
+    let report = Project::new(&files_and_content).json();
+
+    let mut analysed = files(&report);
+    analysed.sort_unstable();
+    assert_eq!(
+        analysed,
+        [
+            "a.js", "b.jsx", "bin/bun", "bin/deno", "bin/node", "c.mjs", "d.cjs", "e.ts", "f.tsx",
+            "g.mts", "h.cts", "i.d.ts"
+        ]
+    );
+    assert_eq!(report["languages"], json!({ "js_ts": report["combined"] }));
+}
+
+/// The names of the functions that are longer than 60 SLOC, sorted.
+fn long_functions(report: &Value) -> Vec<&str> {
+    let mut names: Vec<_> = report["combined"]["long_function_share"]["value"]["evidence"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|evidence| evidence["key"]["function"]["name"].as_str().unwrap())
+        .collect();
+    names.sort_unstable();
+    names
+}
+
+#[test]
+fn a_test_added_at_the_top_of_a_file_leaves_the_names_of_the_others_unchanged() {
+    let test = |title: &str| format!("  it({title}, () => {{\n{}  }})\n", "    a()\n".repeat(60));
+    let suite = |tests: &[String]| format!("describe(\"cart\", () => {{\n{}}})\n", tests.concat());
+    let old = [test("\"adds an item\""), test("\"removes an item\"")];
+    let new = [test("\"starts empty\""), old[0].clone(), old[1].clone()];
+
+    let before = Project::new(&[("cart.test.ts", &suite(&old))]).json();
+    let after = Project::new(&[("cart.test.ts", &suite(&new))]).json();
+
+    assert_eq!(
+        long_functions(&before),
+        [
+            "describe(\"cart\") > it(\"adds an item\")",
+            "describe(\"cart\") > it(\"removes an item\")",
+        ]
+    );
+    assert_eq!(
+        long_functions(&after),
+        [
+            "describe(\"cart\") > it(\"adds an item\")",
+            "describe(\"cart\") > it(\"removes an item\")",
+            "describe(\"cart\") > it(\"starts empty\")",
+        ]
+    );
+}
+
+#[test]
+fn a_js_or_ts_parse_error_withholds_the_one_language() {
+    let report = Project::new(&[("a.js", "const a = 1\n"), ("b.ts", "const b = )\n")]).json();
+
+    assert_eq!(withheld(&report), [("b.ts", 1)]);
+}
+
 /// Rust with a comment line and one function of 61 SLOC and CC 1, then Python
 /// with a docstring, 8 SLOC outside functions and one function of 12 SLOC, CC 11
 /// and Cognitive Complexity 55.
