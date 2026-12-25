@@ -373,30 +373,63 @@ fn assigned_to(mut value: Node) -> Option<Node> {
     (parent.child_by_field_name(field) == Some(value)).then_some(parent)
 }
 
-/// The source of what is called, without the arguments of the calls in it. Those
-/// can hold whole functions, and a change to one must not rename another.
+/// The source of what is called, without the arguments of the calls and the bodies
+/// of the functions in it. Those can hold any code, and a change to it must not
+/// rename another function. Nor must a comment, or a chain split over lines.
 fn callee_text(callee: Node, source: &[u8]) -> String {
+    // Each range to leave out, with what stands for it.
     let mut left_out = Vec::new();
     let mut cursor = callee.walk();
     let mut unread = vec![callee];
     while let Some(node) = unread.pop() {
         let arguments = node.child_by_field_name("arguments");
-        left_out.extend(arguments.map(|arguments| arguments.byte_range()));
-        unread.extend(
-            node.children(&mut cursor)
-                .filter(|child| Some(*child) != arguments),
-        );
+        let body = node
+            .child_by_field_name("body")
+            .filter(|_| JsTs.node_names(Construct::Function).contains(&node.kind()));
+        let mut end = node.start_byte();
+        for part in node.children(&mut cursor).filter(|part| !part.is_extra()) {
+            // Only whitespace and comments stand between two parts.
+            let space = if joins_without_space(node) || Some(part) == arguments {
+                ""
+            } else {
+                " "
+            };
+            if end < part.start_byte() {
+                left_out.push((end..part.start_byte(), space));
+            }
+            end = part.end_byte();
+            if Some(part) == arguments {
+                left_out.push((part.byte_range(), "()"));
+            } else if Some(part) == body {
+                left_out.push((part.byte_range(), "{}"));
+            } else {
+                unread.push(part);
+            }
+        }
     }
-    left_out.sort_by_key(|arguments| arguments.start);
+    left_out.sort_by_key(|(range, _)| range.start);
     let mut text = Vec::new();
     let mut copied = callee.start_byte();
-    for arguments in left_out {
-        text.extend(&source[copied..arguments.start]);
-        text.extend(b"()");
-        copied = arguments.end;
+    for (range, stands_for_it) in left_out {
+        text.extend(&source[copied..range.start]);
+        text.extend(stands_for_it.as_bytes());
+        copied = range.end;
     }
     text.extend(&source[copied..callee.end_byte()]);
     on_one_line(&text)
+}
+
+/// Whether the parts of an expression are usually written with no space between
+/// them, as those of a chain are.
+fn joins_without_space(expression: Node) -> bool {
+    matches!(
+        expression.kind(),
+        "call_expression"
+            | "member_expression"
+            | "subscript_expression"
+            | "non_null_expression"
+            | "parenthesized_expression"
+    )
 }
 
 #[cfg(test)]

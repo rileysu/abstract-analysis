@@ -80,3 +80,22 @@ select("g").on("over", () => { //~ sloc, fn select().on("over"), in select().on(
 test.each([[1, 2]])("adds", () => {}) //~ sloc, fn test.each()("adds"), in test.each()("adds")
 test.each`table ${1}`("removes", () => {}) //~ sloc, fn test.each()("removes"), in test.each()("removes")
 new Shop(1).on("sale", () => {}) //~ sloc, fn new Shop().on("sale"), in new Shop().on("sale")
+
+// It also leaves out comments, the bodies of functions and how it is split over lines. //~ comment
+select("g") //~ sloc
+    // Draw the axis. //~ comment
+    .on("comment", () => {}); //~ sloc, fn select().on("comment"), in select().on("comment")
+select("g") //~ sloc
+    .on("split", () => {}); //~ sloc, fn select().on("split"), in select().on("split")
+( //~ sloc
+    await later() //~ sloc
+).on("parentheses", () => {}); //~ sloc, fn (await later()).on("parentheses"), in (await later()).on("parentheses")
+new /* open */ Shop (1).on("word", () => {}); //~ sloc, comment, fn new Shop().on("word"), in new Shop().on("word")
+(function () { //~ sloc, fn {closure}#4, in {closure}#4
+    return first(1) //~ sloc, in {closure}#4
+})().on("body", () => { //~ sloc, fn (function () {})().on("body"), in {closure}#4
+}); //~ sloc, in (function () {})().on("body")
+(() => first(1))() //~ sloc, fn {closure}#5, in {closure}#5
+    .on("arrow", () => {}); //~ sloc, fn (() => {})().on("arrow"), in (() => {})().on("arrow")
+({ open() { return 1 } }) //~ sloc, fn open, in open
+    .open().on("method", () => {}); //~ sloc, fn ({ open() {} }).open().on("method"), in ({ open() {} }).open().on("method")

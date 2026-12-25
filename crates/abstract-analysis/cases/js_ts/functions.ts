@@ -25,3 +25,6 @@ const checked = (() => 0) satisfies Handler //~ sloc, fn checked, in checked
 const sure = (() => 0)! //~ sloc, fn sure, in sure
 const asserted = <Handler>(() => 0) //~ sloc, fn asserted, in asserted
 export = function () {} //~ sloc, fn default, in default
+
+cart! //~ sloc
+    .on("split", () => {}) //~ sloc, fn cart!.on("split"), in cart!.on("split")
