@@ -112,9 +112,18 @@ fn is_jump_outwards(command: Node, source: &[u8]) -> bool {
 
 /// Whether one of the patterns of a `case` arm is `*`.
 fn is_catch_all(arm: Node, source: &[u8]) -> bool {
+    // What stands between two patterns or around them. The grammar splits a
+    // pattern such as `*"a"` into `*` and `"a"`, so a `*` alone has one of
+    // these on each side.
+    let ends_a_pattern =
+        |node: Option<Node>| node.is_none_or(|node| matches!(node.kind(), "(" | "|" | ")"));
     let mut cursor = arm.walk();
     arm.children_by_field_name("value", &mut cursor)
-        .any(|pattern| &source[pattern.byte_range()] == b"*")
+        .any(|pattern| {
+            &source[pattern.byte_range()] == b"*"
+                && ends_a_pattern(pattern.prev_sibling())
+                && ends_a_pattern(pattern.next_sibling())
+        })
 }
 
 /// Whether a `case` arm has no commands and falls through, so that its patterns
