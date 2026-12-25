@@ -149,6 +149,15 @@ impl Language {
         }
     }
 
+    /// Where the signature of a function starts, which is after any decorators
+    /// that its node holds.
+    pub(crate) fn signature_start(self, function: Node) -> Node {
+        match self {
+            Self::Rust | Self::Python => function,
+            Self::JsTs => js_ts::signature_start(function),
+        }
+    }
+
     /// The name of a function, namespace or closure that is scored alone, when
     /// it has one. Without one, a function is numbered and adds nothing to the
     /// names inside it.

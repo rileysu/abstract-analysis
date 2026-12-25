@@ -174,6 +174,16 @@ pub(super) fn bodies(node: Node) -> [Option<Node>; 2] {
     [body, None]
 }
 
+/// The JavaScript grammar puts the decorators of a method inside it, and the
+/// TypeScript grammars put them before it.
+pub(super) fn signature_start(function: Node) -> Node {
+    let mut cursor = function.walk();
+    function
+        .children(&mut cursor)
+        .find(|child| !child.is_extra() && child.kind() != "decorator")
+        .unwrap_or(function)
+}
+
 /// A function or class is named by what it is declared as or assigned to, and an
 /// unnamed function by the call it is given to and that call's first string.
 pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
