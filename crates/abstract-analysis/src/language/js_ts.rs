@@ -1,0 +1,518 @@
+//! JavaScript, JSX, TypeScript and TSX, which are one language read by three
+//! grammars.
+
+use std::{ffi::OsStr, iter};
+
+use tree_sitter::Node;
+
+use super::{Construct, Name, text_on_one_line};
+
+pub(super) fn grammar(extension: Option<&OsStr>) -> tree_sitter::Language {
+    match extension.and_then(OsStr::to_str) {
+        Some("ts" | "mts" | "cts") => tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into(),
+        Some("tsx") => tree_sitter_typescript::LANGUAGE_TSX.into(),
+        // It also reads JSX, and a script with no extension.
+        _ => tree_sitter_javascript::LANGUAGE.into(),
+    }
+}
+
+pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
+    match construct {
+        Construct::Comment => &["comment", "html_comment"],
+        Construct::Function => &[
+            "function_declaration",
+            "generator_function_declaration",
+            "method_definition",
+            "arrow_function",
+            "function_expression",
+            "generator_function",
+        ],
+        Construct::Closure => &[
+            "arrow_function",
+            "function_expression",
+            "generator_function",
+        ],
+        Construct::Namespace => &[
+            "class_declaration",
+            "abstract_class_declaration",
+            "class",
+            "internal_module",
+            "module",
+            "object",
+        ],
+        Construct::Condition => &["if_statement", "ternary_expression"],
+        Construct::ElseIf => &["if_statement"],
+        Construct::Else => &["else_clause"],
+        Construct::Loop => &[
+            "for_statement",
+            "for_in_statement",
+            "while_statement",
+            "do_statement",
+        ],
+        Construct::MultiwayBranch => &["switch_statement"],
+        Construct::Arm => &["switch_case"],
+        Construct::ErrorHandler => &["catch_clause"],
+        Construct::QuietDecision => &["??", "??="],
+        Construct::BooleanOperator => &["&&", "||", "&&=", "||="],
+        Construct::BooleanGroup => &[
+            "binary_expression",
+            "augmented_assignment_expression",
+            "parenthesized_expression",
+        ],
+        Construct::LabelledJump => &["break_statement", "continue_statement"],
+        Construct::StringLiteral => &["string", "template_string"],
+        Construct::Elif | Construct::LetElse | Construct::Guard => &[],
+    }
+}
+
+pub(super) fn fits(node: Node, construct: Construct) -> bool {
+    let after_else = || {
+        node.parent()
+            .is_some_and(|parent| parent.kind() == "else_clause")
+    };
+    let operator_is = |operators: &[&str]| {
+        node.child_by_field_name("operator")
+            .is_some_and(|operator| operators.contains(&operator.kind()))
+    };
+    match construct {
+        Construct::Function => match node.kind() {
+            "arrow_function" | "function_expression" | "generator_function" => {
+                assigned_to(node).is_some()
+            }
+            _ => true,
+        },
+        // Keywords share the names of some nodes, such as `class` and `string`.
+        Construct::Closure | Construct::StringLiteral => node.is_named(),
+        // An object names its functions only when it has a name itself.
+        Construct::Namespace => {
+            node.is_named() && (node.kind() != "object" || assigned_to(node).is_some())
+        }
+        Construct::Condition => node.kind() != "if_statement" || !after_else(),
+        Construct::ElseIf => after_else(),
+        Construct::Arm => is_arm(node),
+        Construct::BooleanGroup => match node.kind() {
+            "binary_expression" => operator_is(&["&&", "||"]),
+            "augmented_assignment_expression" => operator_is(&["&&=", "||="]),
+            _ => true,
+        },
+        Construct::LabelledJump => node.child_by_field_name("label").is_some(),
+        _ => true,
+    }
+}
+
+/// Whether a `case` is the last of the labels that share its body, and `default`
+/// is not one of them.
+fn is_arm(case: Node) -> bool {
+    let has_body = |label: &Node| label.child_by_field_name("body").is_some();
+    if !has_body(&case) && neighbouring_label(case, Node::next_named_sibling).is_some() {
+        return false;
+    }
+    !iter::successors(previous_label(&case), previous_label)
+        .take_while(|label| !has_body(label))
+        .any(|label| label.kind() == "switch_default")
+}
+
+fn previous_label<'tree>(label: &Node<'tree>) -> Option<Node<'tree>> {
+    neighbouring_label(*label, Node::prev_named_sibling)
+}
+
+/// The next `case` or `default` that way.
+fn neighbouring_label<'tree>(
+    label: Node<'tree>,
+    step: fn(&Node<'tree>) -> Option<Node<'tree>>,
+) -> Option<Node<'tree>> {
+    iter::successors(step(&label), step)
+        .find(|sibling| matches!(sibling.kind(), "switch_case" | "switch_default"))
+}
+
+/// The syntax that gives a value its name, when it is assigned to a variable,
+/// property or field, or exported as default.
+fn assigned_to(mut value: Node) -> Option<Node> {
+    let mut parent = value.parent()?;
+    // These only wrap a value.
+    while matches!(
+        parent.kind(),
+        "parenthesized_expression"
+            | "as_expression"
+            | "satisfies_expression"
+            | "non_null_expression"
+            | "type_assertion"
+    ) {
+        value = parent;
+        parent = value.parent()?;
+    }
+    let field = match parent.kind() {
+        "variable_declarator" | "pair" | "field_definition" | "public_field_definition" => "value",
+        "assignment_expression" | "augmented_assignment_expression" => "right",
+        // Also `export =`, which has no field.
+        "export_statement" => return Some(parent),
+        _ => return None,
+    };
+    (parent.child_by_field_name(field) == Some(value)).then_some(parent)
+}
+
+pub(super) fn bodies(node: Node) -> [Option<Node>; 2] {
+    let body = match node.kind() {
+        "ternary_expression" => {
+            return [
+                node.child_by_field_name("consequence"),
+                node.child_by_field_name("alternative"),
+            ];
+        }
+        "if_statement" => node.child_by_field_name("consequence"),
+        // The body of an `else if` belongs to its `if`.
+        "else_clause" => {
+            let mut cursor = node.walk();
+            node.named_children(&mut cursor)
+                .find(|child| !child.is_extra() && child.kind() != "if_statement")
+        }
+        // An arm leaves nesting as it is, though the grammar calls what it holds
+        // a body.
+        "switch_case" => None,
+        _ => node.child_by_field_name("body"),
+    };
+    [body, None]
+}
+
+/// The JavaScript grammar puts the decorators of a method inside it, and the
+/// TypeScript grammars put them before it.
+pub(super) fn signature_start(function: Node) -> Node {
+    let mut cursor = function.walk();
+    function
+        .children(&mut cursor)
+        .find(|child| !child.is_extra() && child.kind() != "decorator")
+        .unwrap_or(function)
+}
+
+/// A function or class is named by what it is declared as or assigned to, and an
+/// unnamed function by the call it is given to and that call's first string.
+pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
+    // The name of a function expression is its own business, so does not name it.
+    let declared = match node.kind() {
+        "function_expression" | "generator_function" => None,
+        _ => node.child_by_field_name("name"),
+    };
+    let text = |node: Node| text_on_one_line(node, source);
+    let dotted = |text| Name {
+        text,
+        separator: ".",
+    };
+    if let Some(declared) = declared {
+        return Some(dotted(text(declared)));
+    }
+    if let Some(holder) = assigned_to(node) {
+        let target = match holder.kind() {
+            "variable_declarator" | "public_field_definition" => holder.child_by_field_name("name"),
+            "pair" => holder.child_by_field_name("key"),
+            "field_definition" => holder.child_by_field_name("property"),
+            "assignment_expression" | "augmented_assignment_expression" => {
+                holder.child_by_field_name("left")
+            }
+            _ => None,
+        };
+        return Some(dotted(target.map_or_else(|| "default".to_owned(), text)));
+    }
+    let arguments = node
+        .parent()
+        .filter(|parent| parent.kind() == "arguments")?;
+    let callee = arguments.parent()?.child_by_field_name("function")?;
+    let mut cursor = arguments.walk();
+    let title = arguments
+        .named_children(&mut cursor)
+        .find(|argument| matches!(argument.kind(), "string" | "template_string"))?;
+    Some(Name {
+        text: format!("{}({})", text(callee), text(title)),
+        separator: " > ",
+    })
+}
+
+#[cfg(test)]
+pub(super) const IGNORED: &[&str] = &[
+    "!",
+    "!=",
+    "!==",
+    "\"",
+    "${",
+    "%",
+    "%=",
+    "&",
+    "&=",
+    "'",
+    "(",
+    ")",
+    "*",
+    "**",
+    "**=",
+    "*=",
+    "+",
+    "++",
+    "+=",
+    "+?:",
+    ",",
+    "-",
+    "--",
+    "-=",
+    "-?:",
+    ".",
+    "...",
+    "/",
+    "/=",
+    "/>",
+    ":",
+    ";",
+    "<",
+    "</",
+    "<<",
+    "<<=",
+    "<=",
+    "=",
+    "==",
+    "===",
+    "=>",
+    ">",
+    ">=",
+    ">>",
+    ">>=",
+    ">>>",
+    ">>>=",
+    "?",
+    "?.",
+    "?:",
+    "@",
+    "[",
+    "]",
+    "^",
+    "^=",
+    "`",
+    "abstract",
+    "abstract_method_signature",
+    "accessibility_modifier",
+    "accessor",
+    "adding_type_annotation",
+    "ambient_declaration",
+    "any",
+    "arguments",
+    "array",
+    "array_pattern",
+    "array_type",
+    "as",
+    "as_expression",
+    "assert",
+    "asserts",
+    "asserts_annotation",
+    "assignment_expression",
+    "assignment_pattern",
+    "async",
+    "await",
+    "await_expression",
+    "boolean",
+    "break",
+    "call_expression",
+    "call_signature",
+    "case",
+    "catch",
+    "class_body",
+    "class_heritage",
+    "class_static_block",
+    "computed_property_name",
+    "conditional_type",
+    "const",
+    "constraint",
+    "construct_signature",
+    "constructor_type",
+    "continue",
+    "debugger",
+    "debugger_statement",
+    "declare",
+    "decorator",
+    "default",
+    "default_type",
+    "delete",
+    "do",
+    "else",
+    "empty_statement",
+    "enum",
+    "enum_assignment",
+    "enum_body",
+    "enum_declaration",
+    "escape_sequence",
+    "existential_type",
+    "export",
+    "export_clause",
+    "export_specifier",
+    "export_statement",
+    "expression_statement",
+    "extends",
+    "extends_clause",
+    "extends_type_clause",
+    "false",
+    "field_definition",
+    "finally",
+    "finally_clause",
+    "flow_maybe_type",
+    "for",
+    "formal_parameters",
+    "from",
+    "function",
+    "function_signature",
+    "function_type",
+    "generic_type",
+    "get",
+    "global",
+    "hash_bang_line",
+    "html_character_reference",
+    "identifier",
+    "if",
+    "implements",
+    "implements_clause",
+    "import",
+    "import_alias",
+    "import_attribute",
+    "import_clause",
+    "import_require_clause",
+    "import_specifier",
+    "import_statement",
+    "in",
+    "index_signature",
+    "index_type_query",
+    "infer",
+    "infer_type",
+    "instanceof",
+    "instantiation_expression",
+    "interface",
+    "interface_body",
+    "interface_declaration",
+    "intersection_type",
+    "is",
+    "jsx_attribute",
+    "jsx_closing_element",
+    "jsx_element",
+    "jsx_expression",
+    "jsx_namespace_name",
+    "jsx_opening_element",
+    "jsx_self_closing_element",
+    "jsx_text",
+    "keyof",
+    "labeled_statement",
+    "let",
+    "lexical_declaration",
+    "literal_type",
+    "lookup_type",
+    "mapped_type_clause",
+    "member_expression",
+    "meta",
+    "meta_property",
+    "method_signature",
+    "named_imports",
+    "namespace",
+    "namespace_export",
+    "namespace_import",
+    "nested_identifier",
+    "nested_type_identifier",
+    "never",
+    "new",
+    "new_expression",
+    "non_null_expression",
+    "null",
+    "number",
+    "object_assignment_pattern",
+    "object_pattern",
+    "object_type",
+    "of",
+    "omitting_type_annotation",
+    "opting_type_annotation",
+    "optional_chain",
+    "optional_parameter",
+    "optional_type",
+    "override",
+    "override_modifier",
+    "pair",
+    "pair_pattern",
+    "parenthesized_type",
+    "predefined_type",
+    "private",
+    "private_property_identifier",
+    "program",
+    "property_identifier",
+    "property_signature",
+    "protected",
+    "public",
+    "public_field_definition",
+    "readonly",
+    "readonly_type",
+    "regex",
+    "regex_flags",
+    "regex_pattern",
+    "require",
+    "required_parameter",
+    "rest_pattern",
+    "rest_type",
+    "return",
+    "return_statement",
+    "satisfies",
+    "satisfies_expression",
+    "sequence_expression",
+    "set",
+    "shorthand_property_identifier",
+    "shorthand_property_identifier_pattern",
+    "spread_element",
+    "statement_block",
+    "statement_identifier",
+    "static",
+    "static get",
+    "string_fragment",
+    "subscript_expression",
+    "super",
+    "switch",
+    "switch_body",
+    "switch_default",
+    "symbol",
+    "target",
+    "template_literal_type",
+    "template_substitution",
+    "template_type",
+    "this",
+    "this_type",
+    "throw",
+    "throw_statement",
+    "true",
+    "try",
+    "try_statement",
+    "tuple_type",
+    "type",
+    "type_alias_declaration",
+    "type_annotation",
+    "type_arguments",
+    "type_assertion",
+    "type_identifier",
+    "type_parameter",
+    "type_parameters",
+    "type_predicate",
+    "type_predicate_annotation",
+    "type_query",
+    "typeof",
+    "unary_expression",
+    "undefined",
+    "union_type",
+    "unique symbol",
+    "unknown",
+    "update_expression",
+    "using",
+    "using_declaration",
+    "var",
+    "variable_declaration",
+    "variable_declarator",
+    "void",
+    "while",
+    "with",
+    "with_statement",
+    "yield",
+    "yield_expression",
+    "{",
+    "{|",
+    "|",
+    "|=",
+    "|}",
+    "}",
+    "~",
+];

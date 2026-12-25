@@ -189,7 +189,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 node: node.id(),
                 name: qualified(around, name.as_ref()),
                 lines: LineRange {
-                    start: node.start_position().row + 1,
+                    start: language.signature_start(node).start_position().row + 1,
                     end: last_line(node),
                 },
                 depth: scopes

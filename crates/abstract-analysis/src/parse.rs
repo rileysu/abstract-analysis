@@ -43,7 +43,7 @@ impl ParsedFile {
         }
         let mut parser = Parser::new();
         parser
-            .set_language(&language.grammar())
+            .set_language(&language.grammar(path.extension()))
             .expect("grammars are built for this tree-sitter version");
         let tree = parser
             .parse(&source, None)
