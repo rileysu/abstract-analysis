@@ -78,9 +78,7 @@ pub(super) fn fits(node: Node, construct: Construct) -> bool {
     match construct {
         Construct::Condition => !after_else(),
         Construct::ElseIf => after_else(),
-        Construct::Arm => node
-            .parent()
-            .is_some_and(|arms| free_arm(arms) != Some(node)),
+        Construct::Arm => node.parent().is_some_and(|block| !is_free(node, block)),
         Construct::Guard => node.child_by_field_name("condition").is_some(),
         // The same tokens also write references and closures.
         Construct::BooleanOperator => node
@@ -102,22 +100,26 @@ pub(super) fn fits(node: Node, construct: Construct) -> bool {
     }
 }
 
-/// The arm that is no decision. A `match` covers every value, so one of its
+/// Whether an arm is no decision. A `match` covers every value, so one of its
 /// arms is what remains when the others are not taken, being its unguarded `_`,
 /// or its first arm when it has none.
-fn free_arm(arms: Node) -> Option<Node> {
-    let mut cursor = arms.walk();
-    let arms: Vec<_> = arms
-        .named_children(&mut cursor)
-        .filter(|child| child.kind() == "match_arm")
-        .collect();
-    let is_wildcard = |arm: &&Node| {
+fn is_free(arm: Node, block: Node) -> bool {
+    let is_wildcard = |arm: &Node| {
         arm.child_by_field_name("pattern").is_some_and(|pattern| {
             pattern.child_by_field_name("condition").is_none()
                 && pattern.child(0).is_some_and(|only| only.kind() == "_")
         })
     };
-    arms.iter().find(is_wildcard).or(arms.first()).copied()
+    let mut cursor = block.walk();
+    let mut arms = block
+        .named_children(&mut cursor)
+        .filter(|child| child.kind() == "match_arm");
+    // Reads the other arms for few of them, since a `match` can have thousands.
+    if is_wildcard(&arm) {
+        arms.find(is_wildcard) == Some(arm)
+    } else {
+        arms.next() == Some(arm) && !arms.any(|other| is_wildcard(&other))
+    }
 }
 
 pub(super) fn body(node: Node) -> Option<Node> {
