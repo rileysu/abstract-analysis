@@ -774,13 +774,16 @@ fn str_macros_that_hold_only_strings_or_nothing_change_no_value() {
 }
 
 #[test]
-fn other_content_in_the_macro_withholds() {
+fn other_content_or_braces_in_the_macro_withhold() {
     for code in [
         "fn f() { str![a && b]; }",
         "fn f() { str![[a]]; }",
         "fn f() { a(str![1]); }",
         "fn f() { a(str![\"a\" + \"b\"]); }",
         "fn f() { let x = str![[\"a\"] }",
+        // The grammar can read these braces as the body of the `if`.
+        "fn f() { if a && str!{} && b {} }",
+        "fn f() { a(str!{\"a\"}); }",
     ] {
         let report = Project::new(&[("a.rs", code)]).json();
 

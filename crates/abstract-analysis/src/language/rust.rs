@@ -44,14 +44,14 @@ pub(super) fn is_known_exception(error: Node, tokens: &[Node], source: &[u8]) ->
 }
 
 /// Whether `tokens` start with brackets that hold only string literals, commas
-/// and more square brackets, as in `[["a", "b"]]`.
+/// and more square brackets, as in `[["a", "b"]]`. Braces do not match, since
+/// the grammar reads those of `if a == str!{} {}` as the body of the `if`.
 fn holds_only_strings(tokens: &[Node], source: &[u8]) -> bool {
     let mut closers: Vec<&[u8]> = Vec::new();
     for token in tokens {
         match &source[token.byte_range()] {
             b"[" => closers.push(b"]"),
             b"(" if closers.is_empty() => closers.push(b")"),
-            b"{" if closers.is_empty() => closers.push(b"}"),
             _ if closers.is_empty() => return false,
             b"," => {}
             close if closers.last() == Some(&close) => {
