@@ -231,7 +231,7 @@ impl<'tree> Runs<'tree> {
         };
         let mut outermost = tree;
         let mut is_in_tree = true;
-        while let Some(around) = outermost.parent().filter(is_group) {
+        while let Some(around) = language.expression_around(outermost).filter(is_group) {
             match operator_of(around) {
                 Some(found) if found == operator && is_in_tree => tree = around,
                 Some(_) => is_in_tree = false,

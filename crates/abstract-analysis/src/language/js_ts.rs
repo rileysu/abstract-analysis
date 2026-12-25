@@ -60,8 +60,6 @@ pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
             "binary_expression",
             "augmented_assignment_expression",
             "parenthesized_expression",
-            // The TypeScript grammars read `a && b! >= 0` as `(a && b)! >= 0`.
-            "non_null_expression",
         ],
         Construct::LabelledJump => &["break_statement", "continue_statement"],
         Construct::StringLiteral => &["string", "template_string"],
@@ -73,10 +71,6 @@ pub(super) fn fits(node: Node, construct: Construct) -> bool {
     let after_else = || {
         node.parent()
             .is_some_and(|parent| parent.kind() == "else_clause")
-    };
-    let operator_is = |operators: &[&str]| {
-        node.child_by_field_name("operator")
-            .is_some_and(|operator| operators.contains(&operator.kind()))
     };
     match construct {
         Construct::Function => match node.kind() {
@@ -95,8 +89,10 @@ pub(super) fn fits(node: Node, construct: Construct) -> bool {
         Construct::ElseIf => after_else(),
         Construct::Arm => is_arm(node),
         Construct::BooleanGroup => match node.kind() {
-            "binary_expression" => operator_is(&["&&", "||"]) || is_split_by_non_null(node),
-            "augmented_assignment_expression" => operator_is(&["&&=", "||="]),
+            "binary_expression" => is_boolean(node),
+            "augmented_assignment_expression" => node
+                .child_by_field_name("operator")
+                .is_some_and(|operator| matches!(operator.kind(), "&&=" | "||=")),
             _ => true,
         },
         Construct::LabelledJump => node.child_by_field_name("label").is_some(),
@@ -104,19 +100,78 @@ pub(super) fn fits(node: Node, construct: Construct) -> bool {
     }
 }
 
-/// Whether an expression such as `a && b! >= 0` was read as `(a && b)! >= 0`,
-/// which puts this comparison around the boolean expression it is part of. A `!`
-/// cannot follow an expression with an operator unless parentheses hold it.
-fn is_split_by_non_null(expression: Node) -> bool {
-    iter::successors(expression.child_by_field_name("left"), |left| {
-        left.child_by_field_name("left")
+fn is_boolean(expression: Node) -> bool {
+    expression.kind() == "binary_expression"
+        && expression
+            .child_by_field_name("operator")
+            .is_some_and(|operator| matches!(operator.kind(), "&&" | "||"))
+}
+
+/// The expression that a boolean one, its operator or parentheses are directly
+/// in, as the author wrote it. Types around them are no expression.
+///
+/// The TypeScript grammars take what follows an operand with a type or `!` for a
+/// part of every operand before it too, so read `a && b!.c` as `(a && b)!.c`.
+pub(super) fn expression_around(node: Node) -> Option<Node> {
+    let mut read = node;
+    if is_boolean(node) {
+        while let Some(misread) = misread_around(read) {
+            read = misread;
+        }
+    } else if node.kind() == "parenthesized_expression" {
+        // In `a && (b || c)!.d`, the `.d` is around the parentheses alone.
+        let ended = iter::successors(Some(node), |end| {
+            let end = outside_types(*end);
+            end.parent().filter(|around| {
+                is_boolean(*around) && around.child_by_field_name("right") == Some(end)
+            })
+        });
+        if ended.skip(1).any(|ended| misread_around(ended).is_some()) {
+            return None;
+        }
+    }
+    outside_types(read).parent()
+}
+
+/// The expression that wrongly holds a whole boolean one as its first part. It
+/// binds tighter than `&&`, so could do so only with parentheses.
+fn misread_around(boolean: Node) -> Option<Node> {
+    let boolean = outside_types(boolean);
+    boolean.parent().filter(|around| {
+        let binds_tighter = match around.kind() {
+            "member_expression"
+            | "subscript_expression"
+            | "call_expression"
+            | "update_expression" => true,
+            "binary_expression" => {
+                !is_boolean(*around)
+                    && around
+                        .child_by_field_name("operator")
+                        .is_some_and(|operator| operator.kind() != "??")
+            }
+            _ => false,
+        };
+        binds_tighter && around.child(0) == Some(boolean)
     })
-    .any(|left| {
-        left.kind() == "non_null_expression"
-            && left
-                .named_child(0)
-                .is_some_and(|inner| inner.kind() == "binary_expression")
-    })
+}
+
+/// The expression with the types and `!` that are written on it.
+fn outside_types(mut expression: Node) -> Node {
+    while let Some(typed) = expression.parent().filter(only_gives_a_type) {
+        expression = typed;
+    }
+    expression
+}
+
+fn only_gives_a_type(expression: &Node) -> bool {
+    matches!(
+        expression.kind(),
+        "as_expression"
+            | "satisfies_expression"
+            | "non_null_expression"
+            | "type_assertion"
+            | "instantiation_expression"
+    )
 }
 
 /// Whether a `case` is the last of the labels that share its body, and `default`
@@ -149,14 +204,7 @@ fn neighbouring_label<'tree>(
 fn assigned_to(mut value: Node) -> Option<Node> {
     let mut parent = value.parent()?;
     // These only wrap a value.
-    while matches!(
-        parent.kind(),
-        "parenthesized_expression"
-            | "as_expression"
-            | "satisfies_expression"
-            | "non_null_expression"
-            | "type_assertion"
-    ) {
+    while parent.kind() == "parenthesized_expression" || only_gives_a_type(&parent) {
         value = parent;
         parent = value.parent()?;
     }
@@ -490,6 +538,7 @@ pub(super) const IGNORED: &[&str] = &[
     "never",
     "new",
     "new_expression",
+    "non_null_expression",
     "null",
     "number",
     "object_assignment_pattern",

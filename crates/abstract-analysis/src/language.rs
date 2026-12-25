@@ -288,6 +288,15 @@ impl Language {
         }
     }
 
+    /// The expression that a boolean group or operator is directly part of, which
+    /// a grammar can put in another place than the author wrote it.
+    pub(crate) fn expression_around(self, node: Node) -> Option<Node> {
+        match self {
+            Self::Rust | Self::Python | Self::Shell => node.parent(),
+            Self::JsTs => js_ts::expression_around(node),
+        }
+    }
+
     /// The parts of a construct that are nested inside it.
     pub(crate) fn bodies(self, node: Node) -> Vec<Option<Node>> {
         match self {

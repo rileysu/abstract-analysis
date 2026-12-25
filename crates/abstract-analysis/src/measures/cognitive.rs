@@ -78,12 +78,13 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
             | Construct::ErrorHandler => 1 + nesting,
             Construct::Elif | Construct::Else | Construct::LetElse | Construct::LabelledJump => 1,
             Construct::BooleanGroup => {
-                runs.group(node);
+                runs.group(node, language.expression_around(node));
                 0
             }
-            Construct::BooleanOperator => {
-                usize::from(runs.starts(node, language.operator(node, file.source())))
-            }
+            Construct::BooleanOperator => usize::from(runs.starts(
+                language.expression_around(node),
+                language.operator(node, file.source()),
+            )),
             // Arms, guards and quiet decisions add nothing. An `else if` adds through its `else`, so
             // its `if` adds nothing.
             Construct::ElseIf
@@ -127,18 +128,19 @@ struct Runs<'tree> {
 }
 
 impl<'tree> Runs<'tree> {
-    fn group(&mut self, node: Node) {
-        let outermost = self.outermost_around(node).unwrap_or(node.id());
+    /// Reads a group, given the expression it is directly part of.
+    fn group(&mut self, node: Node, around: Option<Node>) {
+        let outermost = self.outermost(around).unwrap_or(node.id());
         self.outermost.insert(node.id(), outermost);
     }
 
-    fn starts(&mut self, node: Node, operator: &'tree str) -> bool {
-        self.outermost_around(node)
+    /// Whether an operator starts a run, given the expression it is part of.
+    fn starts(&mut self, around: Option<Node>, operator: &'tree str) -> bool {
+        self.outermost(around)
             .is_some_and(|outermost| self.last.insert(outermost, operator) != Some(operator))
     }
 
-    fn outermost_around(&self, node: Node) -> Option<usize> {
-        let parent = node.parent()?;
-        self.outermost.get(&parent.id()).copied()
+    fn outermost(&self, group: Option<Node>) -> Option<usize> {
+        self.outermost.get(&group?.id()).copied()
     }
 }
