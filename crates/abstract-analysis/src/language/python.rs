@@ -1,0 +1,347 @@
+use tree_sitter::Node;
+
+use super::Construct;
+
+pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
+    match construct {
+        Construct::Comment => &["comment", "string", "concatenated_string"],
+        Construct::Function => &["function_definition"],
+        Construct::Closure => &["lambda"],
+        Construct::Namespace => &["class_definition"],
+        Construct::Condition => &["if_statement", "conditional_expression"],
+        Construct::Elif => &["elif_clause"],
+        Construct::Else => &["else_clause"],
+        Construct::Loop => &["for_statement", "while_statement"],
+        Construct::MultiwayBranch => &["match_statement"],
+        Construct::Arm => &["case_clause"],
+        Construct::Guard => &["if_clause"],
+        Construct::ErrorHandler => &["except_clause"],
+        Construct::QuietDecision => &["for_in_clause", "if_clause"],
+        Construct::BooleanOperator => &["and", "or"],
+        Construct::BooleanGroup => &["boolean_operator", "parenthesized_expression"],
+        Construct::StringLiteral => &["string", "concatenated_string"],
+        Construct::ElseIf | Construct::LetElse | Construct::LabelledJump => &[],
+    }
+}
+
+pub(super) fn fits(node: Node, construct: Construct, source: &[u8]) -> bool {
+    match construct {
+        // The grammar reads a `#!` line as a comment, and it is source.
+        Construct::Comment if node.kind() == "comment" => {
+            node.start_byte() > 0 || !source.starts_with(b"#!")
+        }
+        Construct::Comment => is_docstring(node, source),
+        // The keyword has the same name.
+        Construct::Closure => node.is_named(),
+        Construct::Arm => !is_catch_all(node),
+        // An `if` clause guards an arm or filters a comprehension.
+        Construct::Guard => is_in_case(node),
+        Construct::QuietDecision => !is_in_case(node),
+        _ => true,
+    }
+}
+
+/// The one known exception is the word `lazy` of Python 3.15 before `import`
+/// or `from`.
+pub(super) fn is_known_exception(error: Node, tokens: &[Node], source: &[u8]) -> bool {
+    let at = tokens.partition_point(|token| token.start_byte() < error.start_byte());
+    &source[error.byte_range()] == b"lazy"
+        && tokens
+            .get(at + 1)
+            .is_some_and(|next| matches!(&source[next.byte_range()], b"import" | b"from"))
+}
+
+/// Whether a string is the first statement of a module, class or function. A
+/// string with a `b`, `f` or `t` prefix is data, so is none.
+fn is_docstring(string: Node, source: &[u8]) -> bool {
+    let Some(statement) = string
+        .parent()
+        .filter(|parent| parent.kind() == "expression_statement" && parent.child_count() == 1)
+    else {
+        return false;
+    };
+    let Some(holder) = statement.parent() else {
+        return false;
+    };
+    let documented = match holder.kind() {
+        "module" => true,
+        "block" => holder.parent().is_some_and(|parent| {
+            matches!(parent.kind(), "function_definition" | "class_definition")
+        }),
+        _ => false,
+    };
+    let mut cursor = holder.walk();
+    documented
+        && holder
+            .named_children(&mut cursor)
+            .find(|child| child.kind() != "comment")
+            == Some(statement)
+        && is_text(string, source)
+}
+
+/// Whether every part of a string is plain or raw text.
+fn is_text(string: Node, source: &[u8]) -> bool {
+    let mut cursor = string.walk();
+    match string.kind() {
+        "concatenated_string" => string
+            .named_children(&mut cursor)
+            .all(|part| is_text(part, source)),
+        // The first child is the prefix and the opening quotes.
+        _ => string.child(0).is_some_and(|start| {
+            !source[start.byte_range()]
+                .iter()
+                .any(|letter| matches!(letter.to_ascii_lowercase(), b'b' | b'f' | b't'))
+        }),
+    }
+}
+
+fn is_in_case(node: Node) -> bool {
+    node.parent()
+        .is_some_and(|parent| parent.kind() == "case_clause")
+}
+
+/// Whether an arm is an unguarded `case _` or `case name`.
+fn is_catch_all(case: Node) -> bool {
+    let mut cursor = case.walk();
+    let mut patterns = 0;
+    for child in case.children(&mut cursor) {
+        // A comma makes the patterns a sequence.
+        if matches!(child.kind(), "," | "if_clause") {
+            return false;
+        }
+        if child.kind() == "case_pattern" {
+            patterns += 1;
+            let takes_all = child.child(0).is_some_and(|pattern| {
+                pattern.kind() == "_"
+                    || pattern.kind() == "dotted_name" && pattern.child_count() == 1
+            });
+            if !takes_all {
+                return false;
+            }
+        }
+    }
+    patterns == 1
+}
+
+pub(super) fn bodies(node: Node) -> [Option<Node>; 2] {
+    let child = |index| {
+        let mut cursor = node.walk();
+        node.named_children(&mut cursor)
+            .filter(|child| child.kind() != "comment")
+            .nth(index)
+    };
+    match node.kind() {
+        // Its values, on each side of the condition.
+        "conditional_expression" => [child(0), child(2)],
+        "if_statement" | "elif_clause" => [node.child_by_field_name("consequence"), None],
+        "except_clause" => {
+            let mut cursor = node.walk();
+            let block = node
+                .named_children(&mut cursor)
+                .find(|child| child.kind() == "block");
+            [block, None]
+        }
+        // A class only names what it holds.
+        "class_definition" => [None, None],
+        _ => [node.child_by_field_name("body"), None],
+    }
+}
+
+pub(super) fn name(node: Node, source: &[u8]) -> String {
+    // Only a parse error leaves a node without its name.
+    let text = node
+        .child_by_field_name("name")
+        .map_or(&[][..], |name| &source[name.byte_range()]);
+    String::from_utf8_lossy(text).into_owned()
+}
+
+#[cfg(test)]
+pub(super) const IGNORED: &[&str] = &[
+    "!=",
+    "%",
+    "%=",
+    "&",
+    "&=",
+    "(",
+    ")",
+    "*",
+    "**",
+    "**=",
+    "*=",
+    "+",
+    "+=",
+    ",",
+    "-",
+    "-=",
+    "->",
+    ".",
+    "/",
+    "//",
+    "//=",
+    "/=",
+    ":",
+    ":=",
+    ";",
+    "<",
+    "<<",
+    "<<=",
+    "<=",
+    "<>",
+    "=",
+    "==",
+    ">",
+    ">=",
+    ">>",
+    ">>=",
+    "@",
+    "@=",
+    "[",
+    "\\",
+    "]",
+    "^",
+    "^=",
+    "_",
+    "__future__",
+    "aliased_import",
+    "argument_list",
+    "as",
+    "as_pattern",
+    "as_pattern_target",
+    "assert",
+    "assert_statement",
+    "assignment",
+    "async",
+    "attribute",
+    "augmented_assignment",
+    "await",
+    "binary_operator",
+    "block",
+    "break",
+    "break_statement",
+    "call",
+    "case",
+    "case_pattern",
+    "chevron",
+    "class",
+    "class_pattern",
+    "comparison_operator",
+    "complex_pattern",
+    "constrained_type",
+    "continue",
+    "continue_statement",
+    "decorated_definition",
+    "decorator",
+    "def",
+    "default_parameter",
+    "del",
+    "delete_statement",
+    "dict_pattern",
+    "dictionary",
+    "dictionary_comprehension",
+    "dictionary_splat",
+    "dictionary_splat_pattern",
+    "dotted_name",
+    "elif",
+    "ellipsis",
+    "else",
+    "escape_interpolation",
+    "escape_sequence",
+    "except",
+    "exec",
+    "exec_statement",
+    "expression_list",
+    "expression_statement",
+    "false",
+    "finally",
+    "finally_clause",
+    "float",
+    "for",
+    "format_expression",
+    "format_specifier",
+    "from",
+    "future_import_statement",
+    "generator_expression",
+    "generic_type",
+    "global",
+    "global_statement",
+    "identifier",
+    "if",
+    "import",
+    "import_from_statement",
+    "import_prefix",
+    "import_statement",
+    "in",
+    "integer",
+    "interpolation",
+    "is",
+    "is not",
+    "keyword_argument",
+    "keyword_pattern",
+    "keyword_separator",
+    "lambda_parameters",
+    "line_continuation",
+    "list",
+    "list_comprehension",
+    "list_pattern",
+    "list_splat",
+    "list_splat_pattern",
+    "match",
+    "member_type",
+    "module",
+    "named_expression",
+    "none",
+    "nonlocal",
+    "nonlocal_statement",
+    "not",
+    "not in",
+    "not_operator",
+    "pair",
+    "parameters",
+    "parenthesized_list_splat",
+    "pass",
+    "pass_statement",
+    "pattern_list",
+    "positional_separator",
+    "print",
+    "print_statement",
+    "raise",
+    "raise_statement",
+    "relative_import",
+    "return",
+    "return_statement",
+    "set",
+    "set_comprehension",
+    "slice",
+    "splat_pattern",
+    "splat_type",
+    "string_content",
+    "string_end",
+    "string_start",
+    "subscript",
+    "true",
+    "try",
+    "try_statement",
+    "tuple",
+    "tuple_pattern",
+    "type",
+    "type_alias_statement",
+    "type_conversion",
+    "type_parameter",
+    "typed_default_parameter",
+    "typed_parameter",
+    "unary_operator",
+    "union_pattern",
+    "union_type",
+    "while",
+    "wildcard_import",
+    "with",
+    "with_clause",
+    "with_item",
+    "with_statement",
+    "yield",
+    "{",
+    "|",
+    "|=",
+    "}",
+    "~",
+];

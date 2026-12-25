@@ -8,6 +8,9 @@ pub(super) fn adds(construct: Construct) -> usize {
     match construct {
         Construct::Condition
         | Construct::ElseIf
+        | Construct::Elif
+        | Construct::ErrorHandler
+        | Construct::QuietDecision
         | Construct::LetElse
         | Construct::Loop
         | Construct::Arm

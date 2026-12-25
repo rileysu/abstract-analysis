@@ -13,8 +13,6 @@ serde = { version = "1.0.230", features = ["derive"] }
 strum = { version = "0.28.0", features = ["derive"] }
 thiserror = "2.0.24"
 tree-sitter = "=0.27.3"
+tree-sitter-python = "=0.25.0"
 tree-sitter-rust = "=0.24.2"
 vec1 = { version = "1.12.1", features = ["serde"] }
-
-[dev-dependencies]
-tree-sitter-python = "=0.25.0"

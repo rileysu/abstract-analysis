@@ -17,6 +17,7 @@ pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
         Construct::BooleanOperator => &["&&", "||"],
         Construct::BooleanGroup => &["binary_expression", "let_chain", "parenthesized_expression"],
         Construct::LetElse => &["let_declaration"],
+        Construct::Elif | Construct::ErrorHandler | Construct::QuietDecision => &[],
         Construct::LabelledJump => &["break_expression", "continue_expression"],
         Construct::StringLiteral => &["string_literal", "raw_string_literal"],
     }
@@ -60,7 +61,7 @@ fn holds_only_strings(tokens: &[Node], source: &[u8]) -> bool {
                     return true;
                 }
             }
-            _ if Language::Rust.construct(*token) == Some(Construct::StringLiteral) => {}
+            _ if Language::Rust.construct(*token, source) == Some(Construct::StringLiteral) => {}
             _ => return false,
         }
     }

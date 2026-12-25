@@ -9,6 +9,9 @@ const EVIDENCE_SHOWN: usize = 10;
 
 pub(crate) fn render(report: &Report) -> String {
     let mut text = String::new();
+    if let Some(warning) = report.warning {
+        text = format!("warning: {warning}\n");
+    }
     for (language, metrics) in &report.languages {
         section(&mut text, &name(language), metrics);
     }

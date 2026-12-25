@@ -126,3 +126,8 @@ fn run(language: Language, directory: &str) {
 fn rust() {
     run(Language::Rust, "rust");
 }
+
+#[test]
+fn python() {
+    run(Language::Python, "python");
+}

@@ -11,6 +11,8 @@ use crate::{config::Config, language::Language, measures::LanguageMeasures, metr
 /// Rises when a field of the JSON is removed or changes meaning.
 const SCHEMA_VERSION: u32 = 1;
 
+const COMPARISON_WARNING: &str = "Values of different languages can be compared only roughly";
+
 /// The metrics of one directory. It holds no timestamp, so the same code and
 /// config give the same report.
 #[derive(Debug, Serialize)]
@@ -22,6 +24,8 @@ pub struct Report {
     pub revision: Revision,
     #[serde(flatten)]
     pub config: Config,
+    /// Given when there are 2 or more languages.
+    pub warning: Option<&'static str>,
     /// Only the languages that have files.
     pub languages: BTreeMap<Language, LanguageReport>,
     /// All code of every language together.
@@ -43,6 +47,7 @@ impl Report {
                 .collect(),
             revision,
             config,
+            warning: (languages.len() > 1).then_some(COMPARISON_WARNING),
             languages: languages
                 .iter()
                 .map(|(language, measures)| (*language, Metrics::of(&[measures])))

@@ -1,8 +1,9 @@
 //! The languages that can be measured, and what their grammars have in common.
 
+mod python;
 mod rust;
 
-use std::path::Path;
+use std::ffi::OsStr;
 
 use serde::Serialize;
 use strum::{EnumIter, IntoEnumIterator};
@@ -22,6 +23,8 @@ pub(crate) enum Construct {
     Condition,
     /// An `if` that is all that an `else` holds.
     ElseIf,
+    /// A further condition of an `if` that one word writes, such as `elif`.
+    Elif,
     /// An `else`, including the one of an `else if`.
     Else,
     /// A binding with an `else` that runs when it does not match.
@@ -33,6 +36,11 @@ pub(crate) enum Construct {
     Arm,
     /// A further condition on an arm.
     Guard,
+    /// Syntax that handles an error, such as `except` or `catch`.
+    ErrorHandler,
+    /// A decision that adds nothing to Cognitive Complexity and is no arm or
+    /// guard, such as a `for` or `if` of a comprehension.
+    QuietDecision,
     /// An operator that joins two conditions, such as `&&` or `or`.
     BooleanOperator,
     /// Syntax whose boolean operators are read as one sequence with those around
@@ -48,24 +56,52 @@ pub(crate) enum Construct {
 #[serde(rename_all = "snake_case")]
 pub enum Language {
     Rust,
+    Python,
 }
 
 impl Language {
-    /// The language of a file, from its extension.
-    pub(crate) fn of(path: &Path) -> Option<Self> {
-        let extension = path.extension()?.to_str()?;
+    /// The language of a file with this extension.
+    pub(crate) fn of_extension(extension: &OsStr) -> Option<Self> {
+        let extension = extension.to_str()?;
         Self::iter().find(|language| language.extensions().contains(&extension))
+    }
+
+    /// The language of a file with no extension, from its first line when that
+    /// is a `#!` line.
+    pub(crate) fn of_shebang(line: &[u8]) -> Option<Self> {
+        let line = String::from_utf8_lossy(line.strip_prefix(b"#!")?);
+        let mut words = line.split_ascii_whitespace();
+        let name = |path: &'_ str| path.rsplit('/').next().map(str::to_owned);
+        let mut program = name(words.next()?)?;
+        if program == "env" {
+            // Its options and variables come before the program.
+            program = name(words.find(|word| !word.starts_with('-') && !word.contains('='))?)?;
+        }
+        Self::iter().find(|language| language.runs(&program))
+    }
+
+    /// Whether the program of a `#!` line runs this language.
+    fn runs(self, program: &str) -> bool {
+        match self {
+            Self::Rust => false,
+            // With any version, such as `python3.12`.
+            Self::Python => {
+                program.trim_end_matches(|end: char| end.is_ascii_digit() || end == '.') == "python"
+            }
+        }
     }
 
     fn extensions(self) -> &'static [&'static str] {
         match self {
             Self::Rust => &["rs"],
+            Self::Python => &["py", "pyi", "pyw"],
         }
     }
 
     pub(crate) fn grammar(self) -> tree_sitter::Language {
         match self {
             Self::Rust => tree_sitter_rust::LANGUAGE.into(),
+            Self::Python => tree_sitter_python::LANGUAGE.into(),
         }
     }
 
@@ -74,6 +110,7 @@ impl Language {
     pub(crate) fn is_known_exception(self, error: Node, tokens: &[Node], source: &[u8]) -> bool {
         match self {
             Self::Rust => rust::is_known_exception(error, tokens, source),
+            Self::Python => python::is_known_exception(error, tokens, source),
         }
     }
 
@@ -82,6 +119,7 @@ impl Language {
     fn ignored_node_names(self) -> &'static [&'static str] {
         match self {
             Self::Rust => rust::IGNORED,
+            Self::Python => python::IGNORED,
         }
     }
 
@@ -90,6 +128,7 @@ impl Language {
     fn node_names(self, construct: Construct) -> &'static [&'static str] {
         match self {
             Self::Rust => rust::node_names(construct),
+            Self::Python => python::node_names(construct),
         }
     }
 
@@ -97,27 +136,40 @@ impl Language {
     pub(crate) fn name(self, node: Node, source: &[u8]) -> String {
         match self {
             Self::Rust => rust::name(node, source),
+            Self::Python => python::name(node, source),
         }
     }
 
-    pub(crate) fn construct(self, node: Node) -> Option<Construct> {
+    /// What joins the names of a function and those around it.
+    pub(crate) fn name_separator(self) -> &'static str {
+        match self {
+            Self::Rust => "::",
+            Self::Python => ".",
+        }
+    }
+
+    pub(crate) fn construct(self, node: Node, source: &[u8]) -> Option<Construct> {
         Construct::iter().find(|construct| {
-            self.node_names(*construct).contains(&node.kind()) && self.fits(node, *construct)
+            self.node_names(*construct).contains(&node.kind())
+                && self.fits(node, *construct, source)
         })
     }
 
     /// Whether a node with one of the construct's names is that construct where
     /// it stands.
-    fn fits(self, node: Node, construct: Construct) -> bool {
+    fn fits(self, node: Node, construct: Construct, source: &[u8]) -> bool {
         match self {
             Self::Rust => rust::fits(node, construct),
+            Self::Python => python::fits(node, construct, source),
         }
     }
 
-    /// The part of a construct that is nested inside it, if it has one.
-    pub(crate) fn body(self, node: Node) -> Option<Node> {
+    /// The parts of a construct that are nested inside it, being two for a
+    /// ternary and at most one for anything else.
+    pub(crate) fn bodies(self, node: Node) -> [Option<Node>; 2] {
         match self {
-            Self::Rust => rust::body(node),
+            Self::Rust => [rust::body(node), None],
+            Self::Python => python::bodies(node),
         }
     }
 }

@@ -3,6 +3,8 @@ use std::{
     collections::{BTreeSet, HashMap},
 };
 
+use tree_sitter::Node;
+
 use super::nodes;
 use crate::{language::Construct, parse::ParsedFile, report::LineRange};
 
@@ -82,6 +84,20 @@ struct Found {
     decisions: Vec<Decision>,
 }
 
+/// The line where the code of a node ends. The grammar can put the comments
+/// that follow a body inside it.
+fn last_line(mut node: Node) -> usize {
+    let mut cursor = node.walk();
+    while let Some(last) = node
+        .children(&mut cursor)
+        .filter(|child| !child.is_extra())
+        .last()
+    {
+        node = last;
+    }
+    node.end_position().row + 1
+}
+
 /// Syntax around the node being read that says something about it.
 struct Scope {
     end_byte: usize,
@@ -101,7 +117,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
             .pop_if(|scope| scope.end_byte <= node.start_byte())
             .is_some()
         {}
-        let Some(construct) = language.construct(node) else {
+        let Some(construct) = language.construct(node, file.source()) else {
             continue;
         };
         let (name, scored) = match construct {
@@ -112,6 +128,9 @@ fn find(file: &ParsedFile) -> Vec<Found> {
             | Construct::LabelledJump => continue,
             Construct::Condition
             | Construct::ElseIf
+            | Construct::Elif
+            | Construct::ErrorHandler
+            | Construct::QuietDecision
             | Construct::LetElse
             | Construct::Loop
             | Construct::MultiwayBranch
@@ -148,10 +167,10 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 .collect();
             found.push(Found {
                 node: node.id(),
-                name: names.join("::"),
+                name: names.join(language.name_separator()),
                 lines: LineRange {
                     start: node.start_position().row + 1,
-                    end: node.end_position().row + 1,
+                    end: last_line(node),
                 },
                 depth: scopes
                     .iter()
