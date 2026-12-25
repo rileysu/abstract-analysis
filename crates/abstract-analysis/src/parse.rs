@@ -1,11 +1,19 @@
-//! Turns source text into the syntax trees that measures read.
+//! Turns source text into the syntax trees that measures read, and rejects the
+//! text that has a parse error.
 
 use std::path::{Path, PathBuf};
 
-use tree_sitter::{Parser, Tree};
+use tree_sitter::{Node, Parser, Tree};
+use vec1::{Vec1, vec1};
 
-use crate::{files::SourceFile, language::Language};
+use crate::{
+    files::SourceFile,
+    language::{Construct, Language},
+    report::ParseErrorLocation,
+};
 
+/// A file that holds no parse error, other than the known exceptions when they
+/// are accepted. Measures read code only through this type.
 pub(crate) struct ParsedFile {
     path: PathBuf,
     language: Language,
@@ -14,7 +22,11 @@ pub(crate) struct ParsedFile {
 }
 
 impl ParsedFile {
-    pub(crate) fn new(file: SourceFile) -> Self {
+    /// The parsed file, or every parse error in it.
+    pub(crate) fn check(
+        file: SourceFile,
+        known_exceptions: bool,
+    ) -> Result<Self, Vec1<ParseErrorLocation>> {
         let SourceFile {
             path,
             language,
@@ -24,6 +36,11 @@ impl ParsedFile {
         if source.starts_with(b"\xEF\xBB\xBF") {
             source.drain(..3);
         }
+        if let Err(error) = str::from_utf8(&source) {
+            let before = &source[..error.valid_up_to()];
+            let line = 1 + before.iter().filter(|byte| **byte == b'\n').count();
+            return Err(vec1![ParseErrorLocation { path, line }]);
+        }
         let mut parser = Parser::new();
         parser
             .set_language(&language.grammar())
@@ -31,11 +48,28 @@ impl ParsedFile {
         let tree = parser
             .parse(&source, None)
             .expect("a parser with a language and no time limit returns a tree");
-        Self {
-            path,
-            language,
-            source,
-            tree,
+        let mut errors = errors(tree.root_node());
+        if known_exceptions && !errors.is_empty() {
+            let tokens = tokens(language, tree.root_node());
+            errors.retain(|error| {
+                !(error.is_error() && language.is_known_exception(*error, &tokens, &source))
+            });
+        }
+        let locations = errors
+            .into_iter()
+            .map(|error| ParseErrorLocation {
+                path: path.clone(),
+                line: error.start_position().row + 1,
+            })
+            .collect();
+        match Vec1::try_from_vec(locations) {
+            Ok(locations) => Err(locations),
+            Err(_) => Ok(Self {
+                path,
+                language,
+                source,
+                tree,
+            }),
         }
     }
 
@@ -53,5 +87,73 @@ impl ParsedFile {
 
     pub(crate) fn tree(&self) -> &Tree {
         &self.tree
+    }
+}
+
+/// The outermost `ERROR` and `MISSING` nodes. The parser can also mark a node
+/// as having an error and show no such node under it, and then the smallest
+/// marked node stands for the error.
+fn errors(root: Node) -> Vec<Node> {
+    let mut errors = Vec::new();
+    let mut marked = Vec::from_iter(root.has_error().then_some(root));
+    let mut cursor = root.walk();
+    // A stack, since code can nest too deeply to recurse over.
+    while let Some(node) = marked.pop() {
+        if node.is_error() || node.is_missing() {
+            errors.push(node);
+            continue;
+        }
+        let found = marked.len();
+        marked.extend(
+            node.children(&mut cursor)
+                .filter(|child| child.has_error() || child.is_missing()),
+        );
+        if marked.len() == found {
+            errors.push(node);
+        }
+    }
+    errors
+}
+
+/// The tokens in file order, without comments. A string literal is one token.
+fn tokens(language: Language, root: Node) -> Vec<Node> {
+    let mut tokens = Vec::new();
+    let mut cursor = root.walk();
+    loop {
+        let node = cursor.node();
+        let construct = language.construct(node);
+        if construct.is_none() && cursor.goto_first_child() {
+            continue;
+        }
+        if construct != Some(Construct::Comment) {
+            tokens.push(node);
+        }
+        while !cursor.goto_next_sibling() {
+            if !cursor.goto_parent() {
+                return tokens;
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// No input was found that makes the Rust grammar do this, so the test uses
+    /// the Python grammar, which leaves a missing newline out of the tree.
+    #[test]
+    fn a_marked_tree_with_no_error_node_has_an_error() {
+        let mut parser = Parser::new();
+        parser
+            .set_language(&tree_sitter_python::LANGUAGE.into())
+            .unwrap();
+        let tree = parser.parse("bco>ntinuecrate ove", None).unwrap();
+        let root = tree.root_node();
+
+        let errors = errors(root);
+
+        assert_eq!(errors.len(), 1, "{}", root.to_sexp());
+        assert!(!errors[0].is_error() && !errors[0].is_missing());
     }
 }

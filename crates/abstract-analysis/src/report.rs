@@ -6,7 +6,7 @@ use serde::Serialize;
 use strum::IntoEnumIterator;
 use vec1::Vec1;
 
-use crate::{config::Config, language::Language, measures::FileMeasures, metrics::Metric};
+use crate::{config::Config, language::Language, measures::LanguageMeasures, metrics::Metric};
 
 /// Rises when a field of the JSON is removed or changes meaning.
 const SCHEMA_VERSION: u32 = 1;
@@ -32,9 +32,9 @@ impl Report {
     pub(crate) fn new(
         revision: Revision,
         config: Config,
-        languages: &BTreeMap<Language, Vec<FileMeasures>>,
+        languages: &BTreeMap<Language, LanguageMeasures>,
     ) -> Self {
-        let all: Vec<_> = languages.values().flatten().collect();
+        let all: Vec<_> = languages.values().collect();
         Self {
             schema_version: SCHEMA_VERSION,
             tool_version: env!("CARGO_PKG_VERSION"),
@@ -45,9 +45,7 @@ impl Report {
             config,
             languages: languages
                 .iter()
-                .map(|(language, files)| {
-                    (*language, Metrics::of(&files.iter().collect::<Vec<_>>()))
-                })
+                .map(|(language, measures)| (*language, Metrics::of(&[measures])))
                 .collect(),
             combined: Metrics::of(&all),
         }
@@ -71,10 +69,28 @@ pub struct Metrics(BTreeMap<Metric, Outcome>);
 pub type LanguageReport = Metrics;
 
 impl Metrics {
-    fn of(files: &[&FileMeasures]) -> Self {
+    /// The metrics over some languages. A parse error in any of them withholds
+    /// every metric.
+    fn of(languages: &[&LanguageMeasures]) -> Self {
+        let mut files = Vec::new();
+        let mut errors = Vec::new();
+        for measures in languages {
+            match measures {
+                Ok(measured) => files.extend(measured),
+                Err(found) => errors.extend(found.iter().cloned()),
+            }
+        }
+        errors.sort();
         Self(
             Metric::iter()
-                .map(|metric| (metric, metric.compute(files)))
+                .map(|metric| {
+                    let outcome = if errors.is_empty() {
+                        metric.compute(&files)
+                    } else {
+                        Outcome::Withheld(errors.clone())
+                    };
+                    (metric, outcome)
+                })
                 .collect(),
         )
     }
@@ -114,7 +130,7 @@ pub enum NoValueReason {
     ZeroDenominator,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 pub struct ParseErrorLocation {
     pub path: PathBuf,
     pub line: usize,

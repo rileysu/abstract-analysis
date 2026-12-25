@@ -30,11 +30,15 @@ fn split(marked: &str) -> (String, Vec<Vec<String>>) {
 
 /// What each line of the source adds, by every measure.
 fn measure(language: Language, source: &str, lines: usize) -> Vec<Vec<String>> {
-    let file = ParsedFile::new(SourceFile {
-        path: "case".into(),
-        language,
-        content: source.as_bytes().to_vec(),
-    });
+    let file = ParsedFile::check(
+        SourceFile {
+            path: "case".into(),
+            language,
+            content: source.as_bytes().to_vec(),
+        },
+        true,
+    )
+    .unwrap_or_else(|errors| panic!("the case has parse errors: {errors:?}"));
     let source_lines = sloc::source_lines(&file);
     (1..=lines)
         .map(|line| {

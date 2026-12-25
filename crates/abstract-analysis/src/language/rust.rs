@@ -1,9 +1,57 @@
-use super::Construct;
+use tree_sitter::Node;
+
+use super::{Construct, Language};
 
 pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
     match construct {
         Construct::Comment => &["line_comment", "block_comment"],
+        Construct::StringLiteral => &["string_literal", "raw_string_literal"],
     }
+}
+
+const PRIMITIVE_TYPES: &[&[u8]] = &[
+    b"bool", b"char", b"str", b"u8", b"u16", b"u32", b"u64", b"u128", b"usize", b"i8", b"i16",
+    b"i32", b"i64", b"i128", b"isize", b"f32", b"f64",
+];
+
+/// The one known exception is a macro named after a primitive type, such as
+/// `str![...]`, whose brackets hold only string literals or nothing. The grammar
+/// puts either the name or the `!` in an `ERROR` node.
+pub(super) fn is_known_exception(error: Node, tokens: &[Node], source: &[u8]) -> bool {
+    let text = |token: &Node| &source[token.byte_range()];
+    let is_name = |token: &Node| PRIMITIVE_TYPES.contains(&text(token));
+    let at = tokens.partition_point(|token| token.start_byte() < error.start_byte());
+    let bang = match text(&error) {
+        b"!" if at.checked_sub(1).is_some_and(|name| is_name(&tokens[name])) => at,
+        _ if is_name(&error) => at + 1,
+        _ => return false,
+    };
+    tokens.get(bang).is_some_and(|token| text(token) == b"!")
+        && holds_only_strings(&tokens[bang + 1..], source)
+}
+
+/// Whether `tokens` start with brackets that hold only string literals, commas
+/// and more square brackets, as in `[["a", "b"]]`.
+fn holds_only_strings(tokens: &[Node], source: &[u8]) -> bool {
+    let mut closers: Vec<&[u8]> = Vec::new();
+    for token in tokens {
+        match &source[token.byte_range()] {
+            b"[" => closers.push(b"]"),
+            b"(" if closers.is_empty() => closers.push(b")"),
+            b"{" if closers.is_empty() => closers.push(b"}"),
+            _ if closers.is_empty() => return false,
+            b"," => {}
+            close if closers.last() == Some(&close) => {
+                closers.pop();
+                if closers.is_empty() {
+                    return true;
+                }
+            }
+            _ if Language::Rust.construct(*token) == Some(Construct::StringLiteral) => {}
+            _ => return false,
+        }
+    }
+    false
 }
 
 #[cfg(test)]
@@ -194,7 +242,6 @@ pub(super) const IGNORED: &[&str] = &[
     "range_expression",
     "range_pattern",
     "raw",
-    "raw_string_literal",
     "ref",
     "ref_pattern",
     "reference_expression",
@@ -218,7 +265,6 @@ pub(super) const IGNORED: &[&str] = &[
     "static_item",
     "stmt",
     "string_content",
-    "string_literal",
     "struct",
     "struct_expression",
     "struct_item",

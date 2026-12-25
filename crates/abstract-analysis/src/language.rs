@@ -12,6 +12,7 @@ use tree_sitter::Node;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, EnumIter)]
 pub(crate) enum Construct {
     Comment,
+    StringLiteral,
 }
 
 /// A language that can be measured.
@@ -37,6 +38,14 @@ impl Language {
     pub(crate) fn grammar(self) -> tree_sitter::Language {
         match self {
             Self::Rust => tree_sitter_rust::LANGUAGE.into(),
+        }
+    }
+
+    /// Whether an `ERROR` node is known to change no value. `tokens` are those
+    /// of its file, in order and without comments.
+    pub(crate) fn is_known_exception(self, error: Node, tokens: &[Node], source: &[u8]) -> bool {
+        match self {
+            Self::Rust => rust::is_known_exception(error, tokens, source),
         }
     }
 

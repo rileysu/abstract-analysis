@@ -26,7 +26,7 @@ pub use report::{
     NoValueReason, Outcome, ParseErrorLocation, Place, Places, Report, Revision,
 };
 
-use measures::FileMeasures;
+use measures::{FileMeasures, LanguageMeasures};
 use parse::ParsedFile;
 
 /// Measures the supported files under `dir`.
@@ -43,13 +43,22 @@ pub fn measure(dir: &Path, config: &Config) -> Result<Report, Error> {
         Some(_) => git::revision(&root)?,
         None => Revision::default(),
     };
-    let mut languages: BTreeMap<Language, Vec<FileMeasures>> = BTreeMap::new();
+    let mut languages: BTreeMap<Language, LanguageMeasures> = BTreeMap::new();
     for source in files::select(&root, repo, &config.exclude)? {
-        let file = ParsedFile::new(source);
-        languages
-            .entry(file.language())
-            .or_default()
-            .push(FileMeasures::of(&file));
+        let measures = languages
+            .entry(source.language)
+            .or_insert_with(|| Ok(Vec::new()));
+        match ParsedFile::check(source, config.known_exceptions) {
+            Ok(file) => {
+                if let Ok(files) = measures {
+                    files.push(FileMeasures::of(&file));
+                }
+            }
+            Err(found) => match measures {
+                Ok(_) => *measures = Err(found),
+                Err(errors) => errors.extend(found),
+            },
+        }
     }
     Ok(Report::new(revision, config.clone(), &languages))
 }

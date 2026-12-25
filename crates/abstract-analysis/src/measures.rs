@@ -7,7 +7,13 @@ mod cases;
 
 use std::path::PathBuf;
 
-use crate::parse::ParsedFile;
+use vec1::Vec1;
+
+use crate::{parse::ParsedFile, report::ParseErrorLocation};
+
+/// The measures of each file of one language, or the parse errors that stop
+/// them.
+pub(crate) type LanguageMeasures = Result<Vec<FileMeasures>, Vec1<ParseErrorLocation>>;
 
 /// The measures of one file.
 pub(crate) struct FileMeasures {
