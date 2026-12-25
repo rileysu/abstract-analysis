@@ -4,11 +4,12 @@
 //! without the marker adds nothing. The marker is removed before parsing.
 //!
 //! `fn NAME` stands on the line where a function starts, and `in NAME` on each
-//! source line that counts toward its length.
+//! source line that counts toward its length. `cog +N` is what the line adds to
+//! Cognitive Complexity.
 
 use std::{fs, path::Path};
 
-use super::{comment_lines, functions, sloc};
+use super::{cognitive, comment_lines, functions, sloc};
 use crate::{files::SourceFile, language::Language, parse::ParsedFile};
 
 const MARKER: &str = "//~";
@@ -41,6 +42,7 @@ fn measure(language: Language, source: &str, lines: usize) -> Vec<Vec<String>> {
     let source_lines = sloc::source_lines(&file);
     let comment_lines = comment_lines::comment_lines(&file);
     let functions = functions::functions(&file, &source_lines);
+    let increments = cognitive::increments(&file, &functions);
     (1..=lines)
         .map(|line| {
             let mut adds = Vec::new();
@@ -59,6 +61,14 @@ fn measure(language: Language, source: &str, lines: usize) -> Vec<Vec<String>> {
                 if function.source_lines.contains(&line) {
                     adds.push(format!("in {}", function.name));
                 }
+            }
+            let cognitive: usize = increments
+                .iter()
+                .filter(|increment| increment.line == line)
+                .map(|increment| increment.amount)
+                .sum();
+            if cognitive > 0 {
+                adds.push(format!("cog +{cognitive}"));
             }
             adds
         })

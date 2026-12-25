@@ -8,6 +8,56 @@ pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
         Construct::Function => &["function_item"],
         Construct::Closure => &["closure_expression"],
         Construct::Namespace => &["impl_item", "mod_item", "trait_item"],
+        Construct::Condition | Construct::ElseIf => &["if_expression"],
+        Construct::Else => &["else_clause"],
+        Construct::Loop => &["for_expression", "while_expression", "loop_expression"],
+        Construct::MultiwayBranch => &["match_expression"],
+        Construct::BooleanOperator => &["&&", "||"],
+        Construct::BooleanGroup => &["binary_expression", "let_chain", "parenthesized_expression"],
+        Construct::LetElse => &["let_declaration"],
+        Construct::LabelledJump => &["break_expression", "continue_expression"],
+    }
+}
+
+pub(super) fn fits(node: Node, construct: Construct) -> bool {
+    let after_else = || {
+        node.parent()
+            .is_some_and(|parent| parent.kind() == "else_clause")
+    };
+    match construct {
+        Construct::Condition => !after_else(),
+        Construct::ElseIf => after_else(),
+        // The same tokens also write references and closures.
+        Construct::BooleanOperator => node
+            .parent()
+            .is_some_and(|parent| matches!(parent.kind(), "binary_expression" | "let_chain")),
+        Construct::BooleanGroup => {
+            node.kind() != "binary_expression"
+                || node
+                    .child_by_field_name("operator")
+                    .is_some_and(|operator| matches!(operator.kind(), "&&" | "||"))
+        }
+        Construct::LetElse => node.child_by_field_name("alternative").is_some(),
+        Construct::LabelledJump => {
+            let mut cursor = node.walk();
+            node.named_children(&mut cursor)
+                .any(|child| child.kind() == "label")
+        }
+        _ => true,
+    }
+}
+
+pub(super) fn body(node: Node) -> Option<Node> {
+    match node.kind() {
+        "if_expression" => node.child_by_field_name("consequence"),
+        "let_declaration" => node.child_by_field_name("alternative"),
+        // The body of an `else if` belongs to its `if`.
+        "else_clause" => {
+            let mut cursor = node.walk();
+            node.named_children(&mut cursor)
+                .find(|child| child.kind() == "block")
+        }
+        _ => node.child_by_field_name("body"),
     }
 }
 
@@ -43,7 +93,6 @@ pub(super) const IGNORED: &[&str] = &[
     "%",
     "%=",
     "&",
-    "&&",
     "&=",
     "'",
     "(",
@@ -100,13 +149,11 @@ pub(super) const IGNORED: &[&str] = &[
     "await",
     "await_expression",
     "base_field_initializer",
-    "binary_expression",
     "block",
     "boolean_literal",
     "bounded_type",
     "bracketed_type",
     "break",
-    "break_expression",
     "call_expression",
     "captured_pattern",
     "char_literal",
@@ -117,7 +164,6 @@ pub(super) const IGNORED: &[&str] = &[
     "const_item",
     "const_parameter",
     "continue",
-    "continue_expression",
     "crate",
     "declaration_list",
     "default",
@@ -125,7 +171,6 @@ pub(super) const IGNORED: &[&str] = &[
     "dyn",
     "dynamic_type",
     "else",
-    "else_clause",
     "empty_statement",
     "enum",
     "enum_item",
@@ -149,7 +194,6 @@ pub(super) const IGNORED: &[&str] = &[
     "float_literal",
     "fn",
     "for",
-    "for_expression",
     "for_lifetimes",
     "foreign_mod_item",
     "fragment_specifier",
@@ -166,7 +210,6 @@ pub(super) const IGNORED: &[&str] = &[
     "ident",
     "identifier",
     "if",
-    "if_expression",
     "impl",
     "in",
     "index_expression",
@@ -176,14 +219,11 @@ pub(super) const IGNORED: &[&str] = &[
     "item",
     "label",
     "let",
-    "let_chain",
     "let_condition",
-    "let_declaration",
     "lifetime",
     "lifetime_parameter",
     "literal",
     "loop",
-    "loop_expression",
     "macro_definition",
     "macro_invocation",
     "macro_rule",
@@ -191,7 +231,6 @@ pub(super) const IGNORED: &[&str] = &[
     "match",
     "match_arm",
     "match_block",
-    "match_expression",
     "match_pattern",
     "meta",
     "metavariable",
@@ -206,7 +245,6 @@ pub(super) const IGNORED: &[&str] = &[
     "outer_doc_comment_marker",
     "parameter",
     "parameters",
-    "parenthesized_expression",
     "pat",
     "pat_param",
     "path",
@@ -292,12 +330,10 @@ pub(super) const IGNORED: &[&str] = &[
     "where_clause",
     "where_predicate",
     "while",
-    "while_expression",
     "yield",
     "yield_expression",
     "{",
     "|",
     "|=",
-    "||",
     "}",
 ];

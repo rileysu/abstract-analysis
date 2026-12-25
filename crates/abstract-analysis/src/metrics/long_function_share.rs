@@ -1,13 +1,9 @@
 //! The share of function SLOC that is in long functions, explained by those
 //! functions.
 
-use std::cmp::Reverse;
-
-use vec1::vec1;
-
 use crate::{
-    measures::{FileMeasures, Function},
-    report::{Evidence, EvidenceKey, Figure, FigureKind, Outcome, Place},
+    measures::FileMeasures,
+    report::{Figure, FigureKind, Outcome},
 };
 
 pub(super) const DEFINITION_VERSION: u32 = 1;
@@ -16,38 +12,17 @@ pub(super) const DEFINITION_VERSION: u32 = 1;
 const LIMIT: usize = 60;
 
 pub(super) fn compute(files: &[&FileMeasures]) -> Outcome {
-    let functions = files
-        .iter()
-        .flat_map(|file| file.functions.iter().map(move |function| (*file, function)));
-    let all = functions.clone().map(|(_, function)| function.sloc).sum();
-    let mut long: Vec<_> = functions
-        .filter(|(_, function)| function.sloc > LIMIT)
-        .collect();
-    long.sort_by_key(|(file, function)| (Reverse(function.sloc), &file.path, function.lines.start));
-    let in_long = long.iter().map(|(_, function)| function.sloc).sum();
-    let evidence = long
-        .into_iter()
-        .map(|(file, function)| evidence(file, function))
-        .collect();
-    super::ratio(files, in_long, all, evidence)
-}
-
-fn evidence(file: &FileMeasures, function: &Function) -> Evidence {
-    Evidence {
-        key: EvidenceKey::Function {
-            path: file.path.clone(),
-            name: function.name.clone(),
+    super::share_above(
+        files,
+        LIMIT,
+        |function| function.sloc,
+        |function| {
+            vec![Figure {
+                kind: FigureKind::Sloc,
+                value: function.sloc as f64,
+            }]
         },
-        places: vec1![Place {
-            path: file.path.clone(),
-            lines: function.lines,
-            function: Some(function.name.clone()),
-        }],
-        figures: vec![Figure {
-            kind: FigureKind::Sloc,
-            value: function.sloc as f64,
-        }],
-    }
+    )
 }
 
 #[cfg(test)]
@@ -74,6 +49,7 @@ mod tests {
                         end: index + 1,
                     },
                     sloc: *sloc,
+                    cognitive_complexity: 0,
                 })
                 .collect(),
         }

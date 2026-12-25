@@ -1,5 +1,6 @@
 //! Numbers computed for one file or function, from which metrics are built.
 
+pub(crate) mod cognitive;
 pub(crate) mod comment_lines;
 pub(crate) mod functions;
 pub(crate) mod sloc;
@@ -31,6 +32,7 @@ pub(crate) struct Function {
     pub(crate) name: String,
     pub(crate) lines: LineRange,
     pub(crate) sloc: usize,
+    pub(crate) cognitive_complexity: usize,
 }
 
 impl FileMeasures {
@@ -48,12 +50,19 @@ impl FileMeasures {
 
     pub(crate) fn of(file: &ParsedFile) -> Self {
         let source_lines = sloc::source_lines(file);
-        let functions = functions::functions(file, &source_lines)
+        let functions = functions::functions(file, &source_lines);
+        let mut cognitive_complexity = vec![0; functions.len()];
+        for increment in cognitive::increments(file, &functions) {
+            cognitive_complexity[increment.function] += increment.amount;
+        }
+        let functions = functions
             .into_iter()
-            .map(|function| Function {
+            .zip(cognitive_complexity)
+            .map(|(function, cognitive_complexity)| Function {
                 name: function.name,
                 lines: function.lines,
                 sloc: function.source_lines.len(),
+                cognitive_complexity,
             })
             .collect();
         Self {

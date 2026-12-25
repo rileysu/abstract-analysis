@@ -165,4 +165,5 @@ pub struct Figure {
 pub enum FigureKind {
     Sloc,
     CommentLines,
+    CognitiveComplexity,
 }

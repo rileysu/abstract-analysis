@@ -18,6 +18,24 @@ pub(crate) enum Construct {
     Closure,
     /// Syntax whose name is part of the name of every function inside it.
     Namespace,
+    /// An `if` or ternary that is not an `else if`.
+    Condition,
+    /// An `if` that is all that an `else` holds.
+    ElseIf,
+    /// An `else`, including the one of an `else if`.
+    Else,
+    Loop,
+    /// A branch with any number of arms, such as `match` or `switch`.
+    MultiwayBranch,
+    /// An operator that joins two conditions, such as `&&` or `or`.
+    BooleanOperator,
+    /// Syntax whose boolean operators are read as one sequence with those around
+    /// it, being an expression made with them, or parentheses.
+    BooleanGroup,
+    /// A binding with an `else` that runs when it does not match.
+    LetElse,
+    /// A `break` or `continue` that names how far it goes.
+    LabelledJump,
 }
 
 /// A language that can be measured.
@@ -70,7 +88,24 @@ impl Language {
     }
 
     pub(crate) fn construct(self, node: Node) -> Option<Construct> {
-        Construct::iter().find(|construct| self.node_names(*construct).contains(&node.kind()))
+        Construct::iter().find(|construct| {
+            self.node_names(*construct).contains(&node.kind()) && self.fits(node, *construct)
+        })
+    }
+
+    /// Whether a node with one of the construct's names is that construct where
+    /// it stands.
+    fn fits(self, node: Node, construct: Construct) -> bool {
+        match self {
+            Self::Rust => rust::fits(node, construct),
+        }
+    }
+
+    /// The part of a construct that is nested inside it, if it has one.
+    pub(crate) fn body(self, node: Node) -> Option<Node> {
+        match self {
+            Self::Rust => rust::body(node),
+        }
     }
 }
 
