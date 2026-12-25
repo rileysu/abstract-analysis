@@ -1,6 +1,8 @@
 use tree_sitter::Node;
 
 use super::{Construct, Name};
+#[cfg(test)]
+use super::{Difference, holds_a_blank_line};
 
 pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
     match construct {
@@ -112,9 +114,18 @@ fn is_jump_outwards(command: Node, source: &[u8]) -> bool {
 
 /// Whether one of the patterns of a `case` arm is `*`.
 fn is_catch_all(arm: Node, source: &[u8]) -> bool {
+    // What stands between two patterns or around them. The grammar splits a
+    // pattern such as `*"a"` into `*` and `"a"`, so a `*` alone has one of
+    // these on each side.
+    let ends_a_pattern =
+        |node: Option<Node>| node.is_none_or(|node| matches!(node.kind(), "(" | "|" | ")"));
     let mut cursor = arm.walk();
     arm.children_by_field_name("value", &mut cursor)
-        .any(|pattern| &source[pattern.byte_range()] == b"*")
+        .any(|pattern| {
+            &source[pattern.byte_range()] == b"*"
+                && ends_a_pattern(pattern.prev_sibling())
+                && ends_a_pattern(pattern.next_sibling())
+        })
 }
 
 /// Whether a `case` arm has no commands and falls through, so that its patterns
@@ -181,6 +192,98 @@ pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
         text: String::from_utf8_lossy(&source[name.byte_range()]).into_owned(),
         separator: ".",
     })
+}
+
+#[cfg(test)]
+pub(super) fn differences(node: Node, source: &[u8]) -> Vec<Difference> {
+    let text = &source[node.byte_range()];
+    let is_quoted = || is_in_quoted_substitution(node);
+    // `scc` takes a backslash before a quote for an escape in every string, and
+    // pairs the quotes of a string without regard to a `$( )` inside it.
+    let is_misread = match node.kind() {
+        "raw_string" => {
+            text.ends_with(b"\\'") || (text.contains(&b'"') || text.contains(&b'#')) && is_quoted()
+        }
+        "string" => text.contains(&b'#') && is_quoted(),
+        "comment" => is_quoted(),
+        _ => false,
+    };
+    let is_after_heredoc = matches!(node.kind(), "&&" | "||")
+        && node
+            .parent()
+            .is_some_and(|parent| parent.kind() == "heredoc_redirect");
+    match node.kind() {
+        _ if is_misread => vec![Difference::MisreadByScc],
+        _ if is_after_heredoc => vec![Difference::OperatorAfterHeredoc],
+        "test_operator" if fits(node, Construct::BooleanOperator, source) => {
+            vec![Difference::TestConnective]
+        }
+        "case_item"
+            if shares_next_body(node) || is_catch_all(node, source) && holds_a_bar(node) =>
+        {
+            vec![Difference::SharedCaseBody]
+        }
+        "string" | "raw_string" | "ansi_c_string" | "translated_string"
+            if holds_a_blank_line(node, source) =>
+        {
+            vec![Difference::BlankLineInString]
+        }
+        "heredoc_redirect" => heredoc_differences(node, source),
+        _ => Vec::new(),
+    }
+}
+
+/// Whether a `case` arm has more than one pattern.
+#[cfg(test)]
+fn holds_a_bar(arm: Node) -> bool {
+    let mut cursor = arm.walk();
+    arm.children(&mut cursor).any(|child| child.kind() == "|")
+}
+
+/// Whether a node is inside a `$( )` that is inside a string.
+#[cfg(test)]
+fn is_in_quoted_substitution(node: Node) -> bool {
+    let mut around = std::iter::successors(node.parent(), Node::parent);
+    around.any(|around| around.kind() == "command_substitution")
+        && around.any(|around| around.kind() == "string")
+}
+
+#[cfg(test)]
+fn heredoc_differences(redirect: Node, source: &[u8]) -> Vec<Difference> {
+    let mut cursor = redirect.walk();
+    let Some(end) = redirect
+        .children(&mut cursor)
+        .find(|child| child.kind() == "heredoc_end")
+    else {
+        return Vec::new();
+    };
+    // The lines after that of `<<` and before the end word, since the body node
+    // leaves out the blank lines that start it.
+    let mut lines: Vec<&[u8]> = source[redirect.start_byte()..end.start_byte()]
+        .split(|byte| *byte == b'\n')
+        .skip(1)
+        .collect();
+    // What is before the end word on its line.
+    lines.pop();
+    let mut found = Vec::new();
+    if lines.iter().any(|line| line.trim_ascii().is_empty()) {
+        found.push(Difference::BlankLineInString);
+    }
+    if lines
+        .iter()
+        .any(|line| line.trim_ascii_start().starts_with(b"#"))
+    {
+        found.push(Difference::HashLineInHeredoc);
+    }
+    found
+}
+
+#[cfg(test)]
+pub(super) fn called(node: Node) -> Option<Node> {
+    if node.kind() != "command" {
+        return None;
+    }
+    node.child_by_field_name("name")
 }
 
 #[cfg(test)]

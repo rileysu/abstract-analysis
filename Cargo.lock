@@ -8,6 +8,7 @@ version = "0.1.0"
 dependencies = [
  "ignore",
  "serde",
+ "serde_json",
  "strum",
  "thiserror",
  "tree-sitter",

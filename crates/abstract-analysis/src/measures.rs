@@ -8,6 +8,8 @@ pub(crate) mod sloc;
 
 #[cfg(test)]
 mod cases;
+#[cfg(test)]
+mod compare;
 
 use std::{iter, path::PathBuf};
 

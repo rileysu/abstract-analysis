@@ -63,6 +63,10 @@ arms() { //~ sloc, fn arms, in arms, lookup arms
         (d) x ;; //~ sloc, in arms, cc +1
         "*") x ;; //~ sloc, in arms, cc +1
         *.txt) x ;; //~ sloc, in arms, cc +1
+        *"/m") x ;; //~ sloc, in arms, cc +1
+        *" n "* | o) x ;; //~ sloc, in arms, cc +1
+        p | *"q"*) x ;; //~ sloc, in arms, cc +1
+        *$(r)) x ;; //~ sloc, in arms, cc +1
         e) ;; //~ sloc, in arms, cc +1
         f) x ;& //~ sloc, in arms, cc +1
         g) x ;;& //~ sloc, in arms, cc +1
@@ -79,6 +83,8 @@ catch_all() { //~ sloc, fn catch_all, in catch_all
         *) x ;; //~ sloc, in catch_all
     esac //~ sloc, in catch_all
     case $1 in l) x; esac //~ sloc, in catch_all, cc +1, cog +1
+    case $1 in (*) x ;; esac //~ sloc, in catch_all, cog +1
+    case $1 in *| s) x ;; esac //~ sloc, in catch_all, cog +1
 } //~ sloc, in catch_all
 
 adds_nothing() { //~ sloc, fn adds_nothing, in adds_nothing

@@ -21,8 +21,8 @@ pub(crate) struct Increment {
 
 /// Syntax around the node being read that changes what it adds.
 enum Around {
-    /// A function scored alone, by its index.
-    Function(usize),
+    /// A function scored alone, by its index and where its signature starts.
+    Function { index: usize, start_byte: usize },
     /// A body that raises the nesting of what is inside it.
     Body,
 }
@@ -49,15 +49,26 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
             around.push((node.end_byte(), Around::Body));
         }
         if let Some(index) = scored_alone.get(&node.id()) {
-            around.push((node.end_byte(), Around::Function(*index)));
+            around.push((
+                node.end_byte(),
+                Around::Function {
+                    index: *index,
+                    start_byte: functions[*index].start_byte,
+                },
+            ));
             continue;
         }
         let Some(construct) = language.construct(node, file.source()) else {
             continue;
         };
-        let nesting = around
-            .iter()
-            .rev()
+        // A function is not yet around what comes before its signature.
+        let outward = || {
+            around.iter().rev().filter(|(_, around)| match around {
+                Around::Function { start_byte, .. } => *start_byte <= node.start_byte(),
+                Around::Body => true,
+            })
+        };
+        let nesting = outward()
             .take_while(|(_, around)| matches!(around, Around::Body))
             .count();
         let amount = match construct {
@@ -89,8 +100,8 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
         if construct != Construct::Namespace {
             bodies.extend(language.bodies(node).iter().flatten().map(Node::id));
         }
-        let function = around.iter().rev().find_map(|(_, around)| match around {
-            Around::Function(index) => Some(*index),
+        let function = outward().find_map(|(_, around)| match around {
+            Around::Function { index, .. } => Some(*index),
             Around::Body => None,
         });
         // Code outside every function counts toward no function.

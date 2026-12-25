@@ -16,6 +16,9 @@ use crate::{
 pub(crate) struct FunctionLines {
     /// The id of its node in the file's tree.
     pub(crate) node: usize,
+    /// Where its signature starts. What its node holds before that, being
+    /// decorators, is no part of it.
+    pub(crate) start_byte: usize,
     /// The names around it and its own. Equal names in one file are numbered in
     /// file order from the second one. A function with no name is always
     /// numbered.
@@ -59,6 +62,7 @@ pub(crate) fn functions(file: &ParsedFile, source_lines: &BTreeSet<usize>) -> Ve
         .zip(claimed)
         .map(|(function, source_lines)| FunctionLines {
             node: function.node,
+            start_byte: function.start_byte,
             name: numbers.number(function.name, function.is_named),
             lines: function.lines,
             source_lines,
@@ -98,6 +102,7 @@ impl Numbers {
 /// A function that is scored alone, before its lines and number are known.
 struct Found {
     node: usize,
+    start_byte: usize,
     /// Without a number.
     name: String,
     lines: LineRange,
@@ -124,6 +129,8 @@ fn last_line(mut node: Node) -> usize {
 
 /// Syntax around the node being read that says something about it.
 struct Scope {
+    /// Where the signature of a function starts, or where other syntax does.
+    start_byte: usize,
     end_byte: usize,
     construct: Construct,
     /// What it adds to the names inside it.
@@ -144,6 +151,10 @@ fn find(file: &ParsedFile) -> Vec<Found> {
         let Some(construct) = language.construct(node, file.source()) else {
             continue;
         };
+        // A function is not yet around what comes before its signature.
+        let around = scopes
+            .iter()
+            .filter(|scope| scope.start_byte <= node.start_byte());
         let (name, scored) = match construct {
             Construct::Comment
             | Construct::StringLiteral
@@ -162,7 +173,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
             | Construct::Guard
             | Construct::BooleanOperator => {
                 // Code outside every function counts toward none.
-                if let Some(owner) = scopes.iter().rev().find_map(|scope| scope.scored) {
+                if let Some(owner) = around.rev().find_map(|scope| scope.scored) {
                     found[owner].decisions.push(Decision {
                         line: node.start_position().row + 1,
                         construct,
@@ -173,8 +184,8 @@ fn find(file: &ParsedFile) -> Vec<Found> {
             Construct::Namespace => (language.name(node, file.source()), false),
             Construct::Function => (language.name(node, file.source()), true),
             Construct::Closure => {
-                let inside_named = scopes
-                    .iter()
+                let inside_named = around
+                    .clone()
                     .any(|scope| scope.construct == Construct::Function);
                 if inside_named {
                     continue;
@@ -182,18 +193,21 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 (language.name(node, file.source()), true)
             }
         };
+        let mut start_byte = node.start_byte();
         let scored = scored.then_some(found.len());
         if scored.is_some() {
-            let around = scopes.iter().filter_map(|scope| scope.name.as_ref());
+            let signature = language.signature_start(node);
+            start_byte = signature.start_byte();
+            let names = around.clone().filter_map(|scope| scope.name.as_ref());
             found.push(Found {
                 node: node.id(),
-                name: qualified(around, name.as_ref()),
+                start_byte,
+                name: qualified(names, name.as_ref()),
                 lines: LineRange {
-                    start: language.signature_start(node).start_position().row + 1,
+                    start: signature.start_position().row + 1,
                     end: last_line(node),
                 },
-                depth: scopes
-                    .iter()
+                depth: around
                     .filter(|scope| scope.construct != Construct::Namespace)
                     .count(),
                 is_named: name.is_some(),
@@ -201,6 +215,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
             });
         }
         scopes.push(Scope {
+            start_byte,
             end_byte: node.end_byte(),
             construct,
             name,
