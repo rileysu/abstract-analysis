@@ -26,7 +26,7 @@
 - `crates/abstract-analysis` is the library and does all the work, including git. `crates/abstract-analysis-cli` only parses arguments, reads the config file and prints the report.
 - A metric is one module under `metrics/`, a measure is one module under `measures/`, and a language is one module under `language/`. Only a language module names the nodes of a grammar.
 - Measures are internal to the library (ADR 0004). The comparison with `cccc` and `scc` is therefore an ignored test in `measures/compare.rs`.
-- The `Difference` enum in `language.rs` is the list of code that the comparison skips. Each language module finds its own.
+- The `Difference` enum in `language.rs` is the list of code that the comparison skips. Each language module finds those of its syntax, and `measures/compare/ours.rs` finds those that are the same in every language.
 
 ## Standards
 
