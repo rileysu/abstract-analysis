@@ -108,7 +108,10 @@ fn find(file: &ParsedFile) -> Vec<Found> {
             continue;
         };
         let (name, scored) = match construct {
-            Construct::Comment => continue,
+            Construct::Comment
+            | Construct::Else
+            | Construct::BooleanGroup
+            | Construct::LabelledJump => continue,
             Construct::Condition
             | Construct::ElseIf
             | Construct::LetElse
@@ -137,7 +140,6 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 }
                 (None, true)
             }
-            _ => continue,
         };
         let scored = scored.then_some(found.len());
         if scored.is_some() {
