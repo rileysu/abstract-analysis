@@ -327,6 +327,29 @@ fn hidden_files_count_and_the_git_directory_does_not() {
 }
 
 #[test]
+fn a_path_inside_the_git_directory_holds_no_files_to_measure() {
+    let project = Project::new(&[("a.rs", CODE)]);
+    git(project.path(), &["init", "--quiet"]);
+    commit_all(&project);
+    project.write(".git/hooks/b.rs", CODE);
+    // The top of a working tree can be there, and is no part of what git keeps.
+    let add = ["worktree", "add", "--quiet", ".git/trees/linked"];
+    git(project.path(), &add);
+    project.write(".git/trees/linked/src/c.rs", CODE);
+    let measured = |path: &str| {
+        let mut command = project.command();
+        let output = command.args([path, "--format", "json"]).output().unwrap();
+        files(&parse(&output)).join(" ")
+    };
+
+    for inside in [".git", ".git/hooks", ".git/trees"] {
+        assert_eq!(measured(inside), "", "{inside}");
+    }
+    assert_eq!(measured(".git/trees/linked"), "a.rs src/c.rs");
+    assert_eq!(measured(".git/trees/linked/src"), "c.rs");
+}
+
+#[test]
 fn symlinks_are_not_followed() {
     let elsewhere = Project::new(&[("outside.rs", CODE)]);
     let project = Project::new(&[("real.rs", CODE)]);

@@ -45,14 +45,17 @@ pub(crate) fn select(
         // A sum of fractions depends on the order in its last digits.
         .sort_by_file_path(Path::cmp)
         .filter_entry(move |entry| {
+            // Also when `root` is inside it. The walk never asks about its own top,
+            // so a working tree that is itself inside a `.git` is measured.
+            if entry.file_name() == ".git" {
+                return false;
+            }
             let path = entry.path();
             if measured.starts_with(path) {
                 return true;
             }
             let is_dir = entry.file_type().is_some_and(|kind| kind.is_dir());
-            path.starts_with(&measured)
-                && entry.file_name() != ".git"
-                && !exclude.matched(path, is_dir).is_ignore()
+            path.starts_with(&measured) && !exclude.matched(path, is_dir).is_ignore()
         })
         .build();
     let mut files = Vec::new();
