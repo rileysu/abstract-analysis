@@ -74,6 +74,8 @@ mod tests {
                         end: index + 1,
                     },
                     sloc: *sloc,
+                    cc: 1,
+                    is_lookup: false,
                 })
                 .collect(),
         }

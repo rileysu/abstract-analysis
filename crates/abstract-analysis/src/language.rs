@@ -18,6 +18,17 @@ pub(crate) enum Construct {
     Closure,
     /// Syntax whose name is part of the name of every function inside it.
     Namespace,
+    /// A branch taken or not on a test.
+    Condition,
+    Loop,
+    /// A branch with any number of arms, such as `match`.
+    MultiwayBranch,
+    /// An arm of a multi-way branch that is a decision, so not a catch-all.
+    Arm,
+    /// A further condition on an arm.
+    Guard,
+    /// An operator that can skip its right side.
+    ShortCircuit,
 }
 
 /// A language that can be measured.
@@ -70,7 +81,17 @@ impl Language {
     }
 
     pub(crate) fn construct(self, node: Node) -> Option<Construct> {
-        Construct::iter().find(|construct| self.node_names(*construct).contains(&node.kind()))
+        Construct::iter().find(|construct| {
+            self.node_names(*construct).contains(&node.kind()) && self.is(*construct, node)
+        })
+    }
+
+    /// Whether a node with a name of the construct is one, which can depend on
+    /// what is around it.
+    fn is(self, construct: Construct, node: Node) -> bool {
+        match self {
+            Self::Rust => rust::is(construct, node),
+        }
     }
 }
 

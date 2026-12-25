@@ -87,7 +87,12 @@ fn json_holds_the_sloc_of_rust_and_of_all_code_explained_by_files() {
         json!({
             "schema_version": 1,
             "tool_version": env!("CARGO_PKG_VERSION"),
-            "definition_versions": { "sloc": 1, "comment_ratio": 1, "long_function_share": 1 },
+            "definition_versions": {
+                "sloc": 1,
+                "comment_ratio": 1,
+                "erosion": 1,
+                "long_function_share": 1,
+            },
             "commit": null,
             "uncommitted_changes": null,
         })
@@ -157,11 +162,49 @@ fn json_holds_the_long_function_share_explained_by_the_long_functions() {
 }
 
 #[test]
+fn json_holds_the_erosion_explained_by_the_eroded_functions() {
+    // CC 11 and 4 SLOC, then CC 1 and 49 SLOC, so masses of 22 and 7. The
+    // lookup has CC 12 and 16 SLOC, so a mass of 48.
+    let source = [
+        format!(
+            "fn eroded() {{\n{}\n    b();\n}}\n",
+            "    ".to_owned() + &"if a {} ".repeat(10)
+        ),
+        function("fn simple()", 49),
+        format!(
+            "fn table() {{\n    match a {{\n{}    }}\n}}\n",
+            (0..12)
+                .map(|arm| format!("        {arm} => {{}}\n"))
+                .collect::<String>()
+        ),
+    ]
+    .concat();
+    let report = Project::new(&[("a.rs", &source)]).json();
+
+    let erosion = &report["combined"]["erosion"]["value"];
+    assert_eq!(erosion["functions"], json!(3));
+    assert_eq!(
+        erosion["evidence"],
+        json!([{
+            "key": { "function": { "path": "a.rs", "name": "eroded" } },
+            "places": [{ "path": "a.rs", "lines": { "start": 1, "end": 4 }, "function": "eroded" }],
+            "figures": [{ "kind": "cc", "value": 11.0 }, { "kind": "sloc", "value": 4.0 }],
+        }])
+    );
+    let number = erosion["number"].as_f64().unwrap();
+    assert!(
+        (number - 22.0 / (22.0 + 7.0 + 48.0)).abs() < 1e-12,
+        "{number}"
+    );
+}
+
+#[test]
 fn a_ratio_with_a_denominator_of_0_has_no_value_and_gives_a_reason() {
     let report = Project::new(&[("a.rs", "// only a comment\n")]).json();
 
     let none = json!({ "no_value": "zero_denominator" });
     assert_eq!(report["combined"]["comment_ratio"], none);
+    assert_eq!(report["combined"]["erosion"], none);
     assert_eq!(report["combined"]["long_function_share"], none);
 }
 
@@ -399,6 +442,7 @@ fn text_prints_the_first_10_pieces_of_evidence() {
             "combined",
             "sloc 12",
             "comment_ratio 0 (sloc 12, functions 12)",
+            "erosion 0 (sloc 12, functions 12)",
             "long_function_share 0 (sloc 12, functions 12)",
         ] {
             assert!(text.contains(shown), "{shown} is not in:\n{text}");
