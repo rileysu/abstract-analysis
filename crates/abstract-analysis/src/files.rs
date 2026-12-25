@@ -1,0 +1,79 @@
+//! Chooses the files to measure and reads them.
+
+use std::{
+    fs::{self, File},
+    path::{Path, PathBuf},
+};
+
+use ignore::WalkBuilder;
+
+use crate::{Error, language::Language};
+
+/// A file in a supported language.
+pub(crate) struct SourceFile {
+    /// Relative to the directory that is measured.
+    pub(crate) path: PathBuf,
+    pub(crate) language: Language,
+    pub(crate) content: Vec<u8>,
+}
+
+/// Every file in a supported language under `root` that no `.gitignore`
+/// excludes, without following symlinks.
+pub(crate) fn select(root: &Path, repo: Option<&Path>) -> Result<Vec<SourceFile>, Error> {
+    if let Some(repo) = repo {
+        for above in root
+            .ancestors()
+            .skip(1)
+            .take_while(|above| above.starts_with(repo))
+        {
+            check_gitignore(above)?;
+        }
+    }
+    let walk = WalkBuilder::new(root)
+        // Only `.gitignore` files decide, and hidden files count.
+        .hidden(false)
+        .ignore(false)
+        .git_global(false)
+        .git_exclude(false)
+        // In a git repo, the files above `root` apply up to the repo root, as in
+        // git. Outside one, nothing above `root` applies.
+        .parents(repo.is_some())
+        .require_git(repo.is_some())
+        .filter_entry(|entry| entry.file_name() != ".git")
+        .build();
+    let mut files = Vec::new();
+    for entry in walk {
+        let entry = entry?;
+        let Some(kind) = entry.file_type() else {
+            continue;
+        };
+        if kind.is_dir() {
+            check_gitignore(entry.path())?;
+        }
+        let Some(language) = Language::of(entry.path()).filter(|_| kind.is_file()) else {
+            continue;
+        };
+        let content =
+            fs::read(entry.path()).map_err(|source| Error::unreadable(entry.path(), source))?;
+        files.push(SourceFile {
+            path: entry
+                .path()
+                .strip_prefix(root)
+                .expect("the walk stays under its root")
+                .to_owned(),
+            language,
+            content,
+        });
+    }
+    Ok(files)
+}
+
+/// The walk skips a `.gitignore` it cannot open without saying so, which would
+/// change which files are measured.
+fn check_gitignore(directory: &Path) -> Result<(), Error> {
+    let path = directory.join(".gitignore");
+    if path.is_file() {
+        File::open(&path).map_err(|source| Error::unreadable(&path, source))?;
+    }
+    Ok(())
+}

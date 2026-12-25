@@ -1,0 +1,78 @@
+//! Measures a repo with metrics that are defined the same way in every language.
+//!
+//! [`measure`] takes a directory and returns a [`Report`], in which each metric
+//! is a value with evidence, no value, or withheld.
+
+mod config;
+mod files;
+mod git;
+mod language;
+mod measures;
+mod metrics;
+mod parse;
+mod report;
+
+use std::{
+    collections::BTreeMap,
+    io,
+    path::{Path, PathBuf},
+};
+
+pub use config::Config;
+pub use language::Language;
+pub use metrics::Metric;
+pub use report::{
+    Evidence, EvidenceKey, Figure, FigureKind, LanguageReport, LineRange, Measured, Metrics,
+    NoValueReason, Outcome, ParseErrorLocation, Place, Places, Report, Revision,
+};
+
+use measures::FileMeasures;
+use parse::ParsedFile;
+
+/// Measures the supported files under `dir`.
+pub fn measure(dir: &Path, _config: &Config) -> Result<Report, Error> {
+    // Finding the git repo above the directory needs its absolute path.
+    let root = dir
+        .canonicalize()
+        .map_err(|source| Error::unreadable(dir, source))?;
+    if !root.is_dir() {
+        return Err(Error::NotADirectory(dir.to_owned()));
+    }
+    let repo = git::repo_root(&root);
+    let revision = match repo {
+        Some(_) => git::revision(&root)?,
+        None => Revision::default(),
+    };
+    let mut languages: BTreeMap<Language, Vec<FileMeasures>> = BTreeMap::new();
+    for source in files::select(&root, repo)? {
+        let file = ParsedFile::new(source);
+        languages
+            .entry(file.language())
+            .or_default()
+            .push(FileMeasures::of(&file));
+    }
+    Ok(Report::new(revision, &languages))
+}
+
+/// Why a directory could not be measured.
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error("cannot read {}: {source}", path.display())]
+    Unreadable { path: PathBuf, source: io::Error },
+    /// Its message names the path.
+    #[error("cannot read the files: {0}")]
+    Walk(#[from] ignore::Error),
+    #[error("{} is not a directory", .0.display())]
+    NotADirectory(PathBuf),
+    #[error("git failed: {0}")]
+    Git(String),
+}
+
+impl Error {
+    fn unreadable(path: &Path, source: io::Error) -> Self {
+        Self::Unreadable {
+            path: path.to_owned(),
+            source,
+        }
+    }
+}
