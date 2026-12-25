@@ -37,3 +37,5 @@ outer() { //~ sloc, fn outer, in outer
 greet() { :; } //~ sloc, fn greet#2, in greet#2
 echo outside //~ sloc
 greet //~ sloc
+
+around() { within() { :; }; } //~ sloc, fn around, fn around.within, in around.within

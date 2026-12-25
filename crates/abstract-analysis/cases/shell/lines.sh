@@ -1,4 +1,5 @@
 #!/usr/bin/env bash //~ sloc
+# Copyright (c) 2026 A license header //~ comment
 
 # A line of only a comment //~ comment
 #! a comment that looks like a shebang //~ comment

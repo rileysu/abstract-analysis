@@ -114,3 +114,13 @@ def outer(a): //~ sloc, fn outer, in outer
 @app.route(a if a else 0) //~ sloc
 def defaults(b=None, c=1): //~ sloc, fn defaults, in defaults
     return b //~ sloc, in defaults
+
+
+def mixed(a, b): //~ sloc, fn mixed, in mixed
+    match b: //~ sloc, in mixed, cog +1
+        case x if (x if a else b): //~ sloc, in mixed, cc +3, cog +2
+            pass //~ sloc, in mixed
+    assert 1 if a else 2 //~ sloc, in mixed, cc +1, cog +1
+
+
+def chosen(a=1 if b else 2): pass //~ sloc, fn chosen, in chosen, cc +1, cog +1

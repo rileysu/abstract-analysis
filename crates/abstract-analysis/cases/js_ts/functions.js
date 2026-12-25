@@ -62,3 +62,11 @@ describe("cart", () => { //~ sloc, fn describe("cart"), in describe("cart")
     it(`holds ${count}`, function () {}) //~ sloc, fn describe("cart") > it(`holds ${count}`), in describe("cart") > it(`holds ${count}`)
 }) //~ sloc, in describe("cart")
 app.route(1, "/items", () => {}) //~ sloc, fn app.route("/items"), in app.route("/items")
+
+function spread( //~ sloc, fn spread, in spread
+    first, // the signature counts //~ sloc, comment, in spread
+) { //~ sloc, in spread
+    first(() => { //~ sloc, in spread
+        function inside() { if (a) {} } //~ sloc, fn spread.inside, in spread.inside, cc +1, cog +1
+    }) //~ sloc, in spread
+} //~ sloc, in spread

@@ -147,3 +147,22 @@ fn holds() { //~ sloc, fn holds, in holds
         const C: u8 = if true { 1 } else { 0 }; //~ sloc, in holds, cc +1, cog +2
     } //~ sloc, in holds
 } //~ sloc, in holds
+
+fn deep(a: Option<u8>) { //~ sloc, fn deep, in deep
+    if true { //~ sloc, in deep, cc +1, cog +1
+        for x in 0..1 { //~ sloc, in deep, cc +1, cog +2
+            if let Some(y) = a { //~ sloc, in deep, cc +1, cog +3
+                if true {} //~ sloc, in deep, cc +1, cog +4
+            } //~ sloc, in deep
+        } //~ sloc, in deep
+    } //~ sloc, in deep
+} //~ sloc, in deep
+
+fn mixed(a: bool, b: u8) -> Option<u8> { //~ sloc, fn mixed, in mixed
+    match b { //~ sloc, in mixed, cog +1
+        x if if a { x > 1 } else { false } => {} //~ sloc, in mixed, cc +2, cog +3
+        _ => {} //~ sloc, in mixed, cc +1
+    } //~ sloc, in mixed
+    f(if a { 1 } else { 2 })?; //~ sloc, in mixed, cc +1, cog +2
+    None //~ sloc, in mixed
+} //~ sloc, in mixed

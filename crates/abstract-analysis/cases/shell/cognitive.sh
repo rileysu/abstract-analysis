@@ -113,3 +113,17 @@ stars() { //~ sloc, fn stars, in stars, lookup stars
         **) x ;; //~ sloc, in stars, cc +1
     esac //~ sloc, in stars
 } //~ sloc, in stars
+
+deep() { //~ sloc, fn deep, in deep
+    if a; then //~ sloc, in deep, cc +1, cog +1
+        for x in a; do //~ sloc, in deep, cc +1, cog +2
+            select y in b; do //~ sloc, in deep, cc +1, cog +3
+                if c; then :; fi //~ sloc, in deep, cc +1, cog +4
+            done //~ sloc, in deep
+        done //~ sloc, in deep
+    fi //~ sloc, in deep
+} //~ sloc, in deep
+
+mixed() { //~ sloc, fn mixed, in mixed
+    x=${x:-$(if a; then :; fi)} //~ sloc, in mixed, cc +1, cog +1
+} //~ sloc, in mixed

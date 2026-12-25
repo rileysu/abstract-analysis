@@ -94,3 +94,23 @@ run("alone", () => { //~ sloc, fn run("alone"), in run("alone")
     if (a) {} //~ sloc, in run("alone"), cc +1, cog +1
     each(b => b ? 1 : 2) //~ sloc, fn run("alone") > {closure}#1, in run("alone") > {closure}#1, cc +1, cog +1
 }) //~ sloc, in run("alone")
+
+function deep(a) { //~ sloc, fn deep, in deep
+    if (a) { //~ sloc, in deep, cc +1, cog +1
+        for (const x of a) { //~ sloc, in deep, cc +1, cog +2
+            for (const key in x) { //~ sloc, in deep, cc +1, cog +3
+                if (key) {} //~ sloc, in deep, cc +1, cog +4
+            } //~ sloc, in deep
+        } //~ sloc, in deep
+    } //~ sloc, in deep
+} //~ sloc, in deep
+
+function mixed(a, b, c) { //~ sloc, fn mixed, in mixed
+    a?.f(b ? 1 : 2) //~ sloc, in mixed, cc +1, cog +1
+    a ?? (b ? 1 : 2) //~ sloc, in mixed, cc +2, cog +1
+    a ??= b ? 1 : 2 //~ sloc, in mixed, cc +2, cog +1
+    console.assert(a ? b : c) //~ sloc, in mixed, cc +1, cog +1
+    with (a) { if (b) {} } //~ sloc, in mixed, cc +1, cog +1
+} //~ sloc, in mixed
+
+function chosen(a = b ? 1 : 2) {} //~ sloc, fn chosen, in chosen, cc +1, cog +1
