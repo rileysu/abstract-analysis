@@ -25,20 +25,21 @@
 
 - `crates/abstract-analysis` is the library and does all the work, including git. `crates/abstract-analysis-cli` only parses arguments, reads the config file and prints the report.
 - A metric is one module under `metrics/`, a measure is one module under `measures/`, and a language is one module under `language/`. Only a language module names the nodes of a grammar.
-- A language module implements the `Syntax` trait of `language.rs`, and is registered as a variant of `Language` with its line in `Language::syntax`.
-- Measures are internal to the library (ADR 0004). The comparison with `cccc` and `scc` is therefore an ignored test in `measures/compare.rs`.
-- The `Difference` enum in `language.rs` is the list of code that the comparison skips. Each language module finds those of its syntax, and `measures/compare/ours.rs` finds those that are the same in every language.
+- A language module implements the `Syntax` trait of `language/mod.rs`, and is registered as a variant of `Language` with its line in `Language::syntax`.
+- Measures are internal to the library (ADR 0004). The comparison with `cccc` and `scc` is therefore an ignored test in `measures/compare/mod.rs`.
+- The `Difference` enum in `language/mod.rs` is the list of code that the comparison skips. Each language module finds those of its syntax, and `measures/compare/ours.rs` finds those that are the same in every language.
 
 ## Standards
 
 - Raise `SCHEMA_VERSION` in `report.rs` when a JSON field is removed or changes meaning, and a metric's `DEFINITION_VERSION` when a change to it changes values already stored.
+- A new crate has `[lints]` with `workspace = true` in its `Cargo.toml`, or the workspace lints skip it.
 
 ## Enforced by tooling
 
 | Tool | Config | Runs in |
 | --- | --- | --- |
 | rustfmt | Its defaults | CI |
-| Clippy, with warnings as errors | Its defaults | CI |
+| Clippy, with warnings as errors | Its defaults, plus `[workspace.lints.clippy]` in `Cargo.toml`, which requires `foo/mod.rs` over `foo.rs` for a module with submodules | CI |
 
 ## Verifying a change
 
