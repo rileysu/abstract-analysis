@@ -30,30 +30,29 @@ pub(crate) fn select(
     exclude: &[String],
 ) -> Result<Vec<SourceFile>, Error> {
     let exclude = matcher(root, exclude)?;
-    if let Some(repo) = repo {
-        for above in root
-            .ancestors()
-            .skip(1)
-            .take_while(|above| above.starts_with(repo))
-        {
-            check_gitignore(above)?;
-        }
-    }
-    let walk = WalkBuilder::new(root)
+    let measured = root.to_owned();
+    // In a git repo, the walk goes from its top down to `root`, so that the
+    // `.gitignore` files on the way apply to `root` itself too, as in git.
+    // Outside one, nothing above `root` applies.
+    let walk = WalkBuilder::new(repo.unwrap_or(root))
         // Only `.gitignore` files decide, and hidden files count.
         .hidden(false)
         .ignore(false)
         .git_global(false)
         .git_exclude(false)
-        // In a git repo, the files above `root` apply up to the repo root, as in
-        // git. Outside one, nothing above `root` applies.
-        .parents(repo.is_some())
+        .parents(false)
         .require_git(repo.is_some())
         // A sum of fractions depends on the order in its last digits.
         .sort_by_file_path(Path::cmp)
         .filter_entry(move |entry| {
+            let path = entry.path();
+            if measured.starts_with(path) {
+                return true;
+            }
             let is_dir = entry.file_type().is_some_and(|kind| kind.is_dir());
-            entry.file_name() != ".git" && !exclude.matched(entry.path(), is_dir).is_ignore()
+            path.starts_with(&measured)
+                && entry.file_name() != ".git"
+                && !exclude.matched(path, is_dir).is_ignore()
         })
         .build();
     let mut files = Vec::new();

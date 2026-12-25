@@ -362,6 +362,49 @@ fn in_a_git_repo_gitignore_files_apply_from_the_repo_root_down() {
 }
 
 #[test]
+fn a_path_that_git_ignores_holds_no_files_to_measure() {
+    let project = Project::new(&[
+        (".gitignore", "gen/\n/kept/*\n!/kept/sub/\n"),
+        ("gen/a.rs", CODE),
+        // Git reads no patterns inside a directory that it ignores.
+        ("gen/.gitignore", "!*\n"),
+        ("gen/sub/b.rs", CODE),
+        ("kept/sub/c.rs", CODE),
+        ("nested/.gitignore", "out/\n"),
+        ("nested/out/d.rs", CODE),
+    ]);
+    git(project.path(), &["init", "--quiet"]);
+    let measured = |path: &str| {
+        let mut command = project.command();
+        let output = command.args([path, "--format", "json"]).output().unwrap();
+        files(&parse(&output)).join(" ")
+    };
+
+    for ignored in ["gen", "gen/sub", "nested/out"] {
+        assert_eq!(measured(ignored), "", "{ignored}");
+    }
+    assert_eq!(measured("kept/sub"), "c.rs");
+}
+
+#[test]
+fn an_exclude_pattern_applies_inside_the_path_only() {
+    let project = Project::new(&[
+        ("sub/abstract-analysis.toml", "exclude = [\"*\", \"!a.rs\"]"),
+        ("sub/a.rs", CODE),
+        ("sub/b.rs", CODE),
+    ]);
+    git(project.path(), &["init", "--quiet"]);
+
+    let output = project
+        .command()
+        .args(["sub", "--format", "json"])
+        .output()
+        .unwrap();
+
+    assert_eq!(files(&parse(&output)), ["a.rs"]);
+}
+
+#[test]
 fn outside_a_git_repo_a_gitignore_above_the_path_does_not_apply() {
     let outside = Project::new(&[(".gitignore", "a.rs\n"), ("sub/a.rs", CODE)]);
 
