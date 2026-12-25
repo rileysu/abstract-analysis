@@ -10,8 +10,9 @@ use crate::{language::Construct, parse::ParsedFile, report::LineRange};
 pub(crate) struct FunctionLines {
     /// The id of its node in the file's tree.
     pub(crate) node: usize,
-    /// The names around it and its own, numbered in file order when the file has
-    /// equal ones. A closure is always numbered, since it has no name of its own.
+    /// The names around it and its own. Equal names in one file are numbered in
+    /// file order from the second one. A closure is always numbered, since it has
+    /// no name of its own.
     pub(crate) name: String,
     /// From the signature to the end of the body.
     pub(crate) lines: LineRange,
@@ -46,10 +47,6 @@ pub(crate) fn functions(file: &ParsedFile, source_lines: &BTreeSet<usize>) -> Ve
         unclaimed.retain(|line| !claimed[index].contains(line));
     }
 
-    let mut totals: HashMap<String, usize> = HashMap::new();
-    for function in &found {
-        *totals.entry(function.name.clone()).or_default() += 1;
-    }
     let mut seen: HashMap<String, usize> = HashMap::new();
     found
         .into_iter()
@@ -57,7 +54,7 @@ pub(crate) fn functions(file: &ParsedFile, source_lines: &BTreeSet<usize>) -> Ve
         .map(|(function, source_lines)| {
             let number = seen.entry(function.name.clone()).or_default();
             *number += 1;
-            let name = if function.is_closure || totals[&function.name] > 1 {
+            let name = if function.is_closure || *number > 1 {
                 format!("{}#{number}", function.name)
             } else {
                 function.name
