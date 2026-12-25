@@ -42,3 +42,7 @@ A line holding any code, including a line of only punctuation. SLOC is the numbe
 
 **Comment line**:
 A line holding any part of a comment, docstring or doc comment. A line can be both a source line and a comment line.
+
+**Clone**:
+A block of code with the same syntax as another block and calling the same functions, where only names of other things and literal values may differ.
+_Avoid_: duplicate, copy
