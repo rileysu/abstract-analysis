@@ -6,7 +6,7 @@ Every metric is withheld because an error can affect all of them. Erosion, Cogni
 
 Known exceptions are parse errors that we measured and found to change no value, and they withhold nothing. They are on by default, and a setting in the config turns them off. Each one is matched by the error's text and the tokens beside it.
 
-- A Rust macro named after a primitive type, such as `str![...]`, whose brackets hold only string literals or nothing. Other content is parsed as code and can change CC, so it is an ordinary error.
+- A Rust macro named after a primitive type, such as `str![...]`, whose brackets hold only string literals or nothing. Other content is parsed as code and can change CC, so it is an ordinary error. The brackets are `str![]` or `str!()`. A `str!{}` with braces is an ordinary error, since the grammar can read the braces as a block.
 - The word `lazy` before a Python `import` or `from`, which is new in Python 3.15.
 
 Without them, repos such as clap, ruff and CPython would lose metrics that are correct.

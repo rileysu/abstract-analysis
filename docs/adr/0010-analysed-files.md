@@ -1,6 +1,6 @@
 # Analyse every file that `.gitignore` does not exclude
 
-A repo can hold vendored and generated code that its authors did not write, and that code can dominate a metric such as clone ratio. We analyse every file in a supported language that `.gitignore` does not exclude, and the user excludes the rest with globs in the config. The set of analysed files then follows only from rules the user can see.
+A repo can hold vendored and generated code that its authors did not write, and that code can dominate a metric such as clone ratio. We analyse every file in a supported language that `.gitignore` does not exclude, and the user excludes the rest with globs in the config. The set of analysed files then follows only from rules the user can see. When `PATH` is inside a git repo, the `.gitignore` files above it apply too, up to the root of the repo, so measuring a subdirectory leaves out what git ignores there.
 
 A file's language comes from its extension, or from its `#!` line when it has no extension. Every entry below is also in GitHub Linguist 9.8.2, the list GitHub uses to detect languages.
 
