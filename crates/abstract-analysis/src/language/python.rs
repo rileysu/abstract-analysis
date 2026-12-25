@@ -1,6 +1,8 @@
 use tree_sitter::Node;
 
 use super::{Construct, Name};
+#[cfg(test)]
+use super::{Difference, holds_a_blank_line};
 
 pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
     match construct {
@@ -152,6 +154,73 @@ pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
         text: String::from_utf8_lossy(&source[name.byte_range()]).into_owned(),
         separator: ".",
     })
+}
+
+#[cfg(test)]
+pub(super) fn differences(node: Node, source: &[u8]) -> Vec<Difference> {
+    let parent_is = |kinds: &[&str]| {
+        node.parent()
+            .is_some_and(|parent| kinds.contains(&parent.kind()))
+    };
+    let difference = match node.kind() {
+        "if_clause" if is_in_case(node) => Some(Difference::Guard),
+        "for_in_clause" => Some(Difference::Comprehension),
+        "else_clause" if parent_is(&["for_statement", "while_statement", "try_statement"]) => {
+            Some(Difference::LoopOrTryElse)
+        }
+        _ => None,
+    };
+    let mut found = Vec::from_iter(difference);
+    if node.kind() == "string" {
+        found.extend(string_differences(node, source));
+    }
+    found
+}
+
+#[cfg(test)]
+fn string_differences(string: Node, source: &[u8]) -> Vec<Difference> {
+    let mut found = Vec::new();
+    if holds_a_blank_line(string, source) {
+        found.push(Difference::BlankLineInString);
+    }
+    let text = &source[string.byte_range()];
+    // `scc` takes a backslash in a raw string for no escape.
+    let is_raw = |quote: u8| {
+        text.starts_with(&[b'r', quote]) && text.windows(2).any(|pair| pair == [b'\\', quote])
+    };
+    if is_raw(b'"') || is_raw(b'\'') {
+        found.push(Difference::MisreadByScc);
+    }
+    let is_triple = text.ends_with(b"\"\"\"") || text.ends_with(b"'''");
+    let before = &source[..string.start_byte()];
+    let starts_its_line = before
+        .rsplit(|byte| *byte == b'\n')
+        .next()
+        .is_some_and(|line| line.trim_ascii().is_empty());
+    let rest = source[string.end_byte()..]
+        .split(|byte| *byte == b'\n')
+        .next()
+        .unwrap_or_default();
+    if is_docstring(string, source) {
+        if !is_triple || !rest.trim_ascii().is_empty() {
+            found.push(Difference::DocstringNotInTripleQuotes);
+        }
+    } else if is_triple && starts_its_line {
+        found.push(Difference::TripleQuotedData);
+    }
+    found
+}
+
+#[cfg(test)]
+pub(super) fn called(node: Node) -> Option<Node> {
+    if node.kind() != "call" {
+        return None;
+    }
+    let function = node.child_by_field_name("function")?;
+    match function.kind() {
+        "attribute" => function.child_by_field_name("attribute"),
+        _ => Some(function),
+    }
 }
 
 #[cfg(test)]

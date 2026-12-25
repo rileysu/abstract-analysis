@@ -1,6 +1,8 @@
 use tree_sitter::Node;
 
 use super::{Construct, Language, Name, text_on_one_line};
+#[cfg(test)]
+use super::{Difference, holds_a_blank_line};
 
 pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
     match construct {
@@ -137,6 +139,57 @@ pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
         text: text_on_one_line(named?, source),
         separator: "::",
     })
+}
+
+#[cfg(test)]
+pub(super) fn differences(node: Node, source: &[u8]) -> Vec<Difference> {
+    let difference = match node.kind() {
+        "let_declaration" if fits(node, Construct::LetElse) => Some(Difference::LetElse),
+        "match_pattern" if fits(node, Construct::Guard) => Some(Difference::Guard),
+        "string_literal" | "raw_string_literal" if holds_a_blank_line(node, source) => {
+            Some(Difference::BlankLineInString)
+        }
+        "match_expression" if catch_alls(node) != 1 => Some(Difference::UncountedCatchAll),
+        "char_literal" if source[node.byte_range()].ends_with(b"'\"'") => {
+            Some(Difference::MisreadByScc)
+        }
+        _ => None,
+    };
+    Vec::from_iter(difference)
+}
+
+/// How many arms of a `match` are an unguarded `_` or bare name.
+#[cfg(test)]
+fn catch_alls(branch: Node) -> usize {
+    let Some(arms) = branch.child_by_field_name("body") else {
+        return 0;
+    };
+    let mut cursor = arms.walk();
+    arms.named_children(&mut cursor)
+        .filter_map(|arm| arm.child_by_field_name("pattern"))
+        .filter(|pattern| pattern.child_by_field_name("condition").is_none())
+        .filter(|pattern| {
+            pattern
+                .child(0)
+                .is_some_and(|only| matches!(only.kind(), "_" | "identifier"))
+        })
+        .count()
+}
+
+#[cfg(test)]
+pub(super) fn called(node: Node) -> Option<Node> {
+    if node.kind() != "call_expression" {
+        return None;
+    }
+    let mut function = node.child_by_field_name("function")?;
+    loop {
+        function = match function.kind() {
+            "generic_function" => function.child_by_field_name("function")?,
+            "scoped_identifier" => function.child_by_field_name("name")?,
+            "field_expression" => function.child_by_field_name("field")?,
+            _ => return Some(function),
+        };
+    }
 }
 
 #[cfg(test)]

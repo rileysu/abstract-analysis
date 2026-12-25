@@ -53,6 +53,50 @@ pub(crate) enum Construct {
     StringLiteral,
 }
 
+/// Code that makes `cccc` or `scc` give another value than our rules, which is
+/// the skip list of #31.
+#[cfg(test)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum Difference {
+    LetElse,
+    Guard,
+    /// `case` labels that share a body.
+    SharedCaseBody,
+    OptionalChain,
+    /// `&&=`, `||=` or `??=`.
+    LogicalAssignment,
+    NullishCoalescing,
+    /// `-a` or `-o`.
+    TestConnective,
+    UnnamedFunction,
+    Recursion,
+    Comprehension,
+    /// An `else` on a loop or `try`.
+    LoopOrTryElse,
+    /// A `match` in which the arms that `cccc` takes for a catch-all, being `_`
+    /// or a bare name such as `None`, are not exactly one.
+    UncountedCatchAll,
+    /// Text that `scc`, which knows only pairs of quotes and comment markers,
+    /// takes for the start or end of a string or comment.
+    MisreadByScc,
+    /// A docstring that `scc` counts as code.
+    DocstringNotInTripleQuotes,
+    /// A string that `scc` takes for a docstring.
+    TripleQuotedData,
+    /// `&&` or `||` after a `<<` on one line, which `cccc` does not count.
+    OperatorAfterHeredoc,
+    /// Syntax that adds its nesting level to Cognitive Complexity, in the
+    /// header of a loop. `cccc` takes a header for inside the loop.
+    LoopHeader,
+    /// Runs of boolean operators, as they are written, that are not the groups
+    /// of operators in the syntax tree, which `cccc` counts.
+    RunsUnlikeTheTree,
+    BlankLineInString,
+    ShebangLine,
+    /// A line of a heredoc that starts with `#`.
+    HashLineInHeredoc,
+}
+
 /// What a function or namespace adds to the name of a function.
 pub(crate) struct Name {
     pub(crate) text: String,
@@ -136,6 +180,41 @@ impl Language {
         }
     }
 
+    /// What this node makes `cccc` or `scc` count differently. Recursion and
+    /// unnamed functions are not among them.
+    #[cfg(test)]
+    pub(crate) fn differences(self, node: Node, source: &[u8]) -> Vec<Difference> {
+        match self {
+            Self::Rust => rust::differences(node, source),
+            Self::Python => python::differences(node, source),
+            Self::JsTs => js_ts::differences(node, source),
+            Self::Shell => shell::differences(node, source),
+        }
+    }
+
+    /// The name that a call calls, without what is before it.
+    #[cfg(test)]
+    pub(crate) fn called_name<'source>(
+        self,
+        node: Node,
+        source: &'source [u8],
+    ) -> Option<&'source [u8]> {
+        let called = match self {
+            Self::Rust => rust::called(node),
+            Self::Python => python::called(node),
+            Self::JsTs => js_ts::called(node),
+            Self::Shell => shell::called(node),
+        }?;
+        Some(&source[called.byte_range()])
+    }
+
+    /// Whether a node is a signature with no body, which `cccc` can read as a
+    /// function.
+    #[cfg(test)]
+    pub(crate) fn is_bodiless_signature(self, node: Node) -> bool {
+        self == Self::JsTs && js_ts::is_bodiless_signature(node)
+    }
+
     /// The names of the grammar's nodes that no construct needs.
     #[cfg(test)]
     fn ignored_node_names(self) -> &'static [&'static str] {
@@ -215,6 +294,16 @@ impl Language {
             Self::Shell => shell::bodies(node).into_iter().map(Some).collect(),
         }
     }
+}
+
+/// Whether a line of the node holds only whitespace.
+#[cfg(test)]
+fn holds_a_blank_line(node: Node, source: &[u8]) -> bool {
+    let mut lines = source[node.byte_range()].split(|byte| *byte == b'\n');
+    // The first and last parts hold the quotes, so are no lines of their own.
+    lines.next();
+    lines.next_back();
+    lines.any(|line| line.trim_ascii().is_empty())
 }
 
 /// The source of a node, with each run of whitespace as one space.

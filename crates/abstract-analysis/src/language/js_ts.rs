@@ -6,6 +6,8 @@ use std::{ffi::OsStr, iter};
 use tree_sitter::Node;
 
 use super::{Construct, Name, text_on_one_line};
+#[cfg(test)]
+use super::{Difference, holds_a_blank_line};
 
 pub(super) fn grammar(extension: Option<&OsStr>) -> tree_sitter::Language {
     match extension.and_then(OsStr::to_str) {
@@ -241,6 +243,65 @@ pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
         text: format!("{}({})", text(callee), text(title)),
         separator: " > ",
     })
+}
+
+#[cfg(test)]
+pub(super) fn differences(node: Node, source: &[u8]) -> Vec<Difference> {
+    let has_no_body = |case: Node| case.child_by_field_name("body").is_none();
+    let difference = match node.kind() {
+        "?." | "optional_chain" => Some(Difference::OptionalChain),
+        "??" => Some(Difference::NullishCoalescing),
+        "&&=" | "||=" | "??=" => Some(Difference::LogicalAssignment),
+        "switch_case" | "switch_default"
+            if has_no_body(node)
+                && neighbouring_label(node, Node::next_named_sibling).is_some() =>
+        {
+            Some(Difference::SharedCaseBody)
+        }
+        "string" | "template_string" if holds_a_blank_line(node, source) => {
+            Some(Difference::BlankLineInString)
+        }
+        _ => None,
+    };
+    let mut found = Vec::from_iter(difference);
+    let text = || &source[node.byte_range()];
+    let holds = |marker: &[u8]| text().windows(marker.len()).any(|at| at == marker);
+    let holds_a_quote = || [b"\"", b"'", b"`"].iter().any(|quote| holds(*quote));
+    let is_in_template = || {
+        iter::successors(node.parent(), Node::parent)
+            .any(|around| around.kind() == "template_string")
+    };
+    let is_misread = match node.kind() {
+        "regex" => holds_a_quote() || holds(b"/*"),
+        "jsx_text" => holds_a_quote(),
+        "template_string" => is_in_template(),
+        "comment" => holds(b"<?xml"),
+        _ => false,
+    };
+    if is_misread {
+        found.push(Difference::MisreadByScc);
+    }
+    found
+}
+
+#[cfg(test)]
+pub(super) fn called(node: Node) -> Option<Node> {
+    if node.kind() != "call_expression" {
+        return None;
+    }
+    let function = node.child_by_field_name("function")?;
+    match function.kind() {
+        "member_expression" => function.child_by_field_name("property"),
+        _ => Some(function),
+    }
+}
+
+#[cfg(test)]
+pub(super) fn is_bodiless_signature(node: Node) -> bool {
+    matches!(
+        node.kind(),
+        "function_signature" | "method_signature" | "abstract_method_signature"
+    )
 }
 
 #[cfg(test)]
