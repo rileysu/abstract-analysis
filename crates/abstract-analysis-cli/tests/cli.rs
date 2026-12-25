@@ -92,6 +92,7 @@ fn json_holds_the_sloc_of_rust_and_of_all_code_explained_by_files() {
                 "comment_ratio": 1,
                 "erosion": 1,
                 "long_function_share": 1,
+                "cognitive_complexity_share": 1,
             },
             "commit": null,
             "uncommitted_changes": null,
@@ -161,6 +162,40 @@ fn json_holds_the_long_function_share_explained_by_the_long_functions() {
     );
 }
 
+/// A function of 7 source lines with a Cognitive Complexity of 21.
+fn complex(signature: &str) -> String {
+    let ifs = "if a { ".repeat(6) + &"}".repeat(6);
+    format!("{signature} {{\n    {ifs}\n{}}}\n", "    a();\n".repeat(4))
+}
+
+#[test]
+fn json_holds_the_cognitive_complexity_share_explained_by_the_complex_functions() {
+    let source = [
+        complex("fn tangled()"),
+        // Its nested function takes its own lines and decisions.
+        "fn simple() {\n    fn inner() {\n        if a {}\n    }\n}\n".to_owned(),
+    ]
+    .concat();
+    let report = Project::new(&[("a.rs", &source)]).json();
+
+    assert_eq!(
+        report["combined"]["cognitive_complexity_share"],
+        json!({ "value": {
+            "number": 7.0 / 12.0,
+            "sloc": 12,
+            "functions": 3,
+            "evidence": [{
+                "key": { "function": { "path": "a.rs", "name": "tangled" } },
+                "places": [{ "path": "a.rs", "lines": { "start": 1, "end": 7 }, "function": "tangled" }],
+                "figures": [
+                    { "kind": "cognitive_complexity", "value": 21.0 },
+                    { "kind": "sloc", "value": 7.0 },
+                ],
+            }],
+        }})
+    );
+}
+
 #[test]
 fn json_holds_the_erosion_explained_by_the_eroded_functions() {
     // CC 11 and 4 SLOC, then CC 1 and 49 SLOC, so masses of 22 and 7. The
@@ -206,6 +241,7 @@ fn a_ratio_with_a_denominator_of_0_has_no_value_and_gives_a_reason() {
     assert_eq!(report["combined"]["comment_ratio"], none);
     assert_eq!(report["combined"]["erosion"], none);
     assert_eq!(report["combined"]["long_function_share"], none);
+    assert_eq!(report["combined"]["cognitive_complexity_share"], none);
 }
 
 #[test]
@@ -444,6 +480,7 @@ fn text_prints_the_first_10_pieces_of_evidence() {
             "comment_ratio 0 (sloc 12, functions 12)",
             "erosion 0 (sloc 12, functions 12)",
             "long_function_share 0 (sloc 12, functions 12)",
+            "cognitive_complexity_share 0 (sloc 12, functions 12)",
         ] {
             assert!(text.contains(shown), "{shown} is not in:\n{text}");
         }

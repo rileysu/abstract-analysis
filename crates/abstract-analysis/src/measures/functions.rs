@@ -8,6 +8,8 @@ use crate::{language::Construct, parse::ParsedFile, report::LineRange};
 
 /// A function and the lines that count toward it.
 pub(crate) struct FunctionLines {
+    /// The id of its node in the file's tree.
+    pub(crate) node: usize,
     /// The names around it and its own, numbered in file order when the file has
     /// equal ones. A closure is always numbered, since it has no name of its own.
     pub(crate) name: String,
@@ -61,6 +63,7 @@ pub(crate) fn functions(file: &ParsedFile, source_lines: &BTreeSet<usize>) -> Ve
                 function.name
             };
             FunctionLines {
+                node: function.node,
                 name,
                 lines: function.lines,
                 source_lines,
@@ -72,6 +75,7 @@ pub(crate) fn functions(file: &ParsedFile, source_lines: &BTreeSet<usize>) -> Ve
 
 /// A function that is scored alone, before its lines and number are known.
 struct Found {
+    node: usize,
     /// Without a number.
     name: String,
     lines: LineRange,
@@ -106,11 +110,13 @@ fn find(file: &ParsedFile) -> Vec<Found> {
         let (name, scored) = match construct {
             Construct::Comment => continue,
             Construct::Condition
+            | Construct::ElseIf
+            | Construct::LetElse
             | Construct::Loop
             | Construct::MultiwayBranch
             | Construct::Arm
             | Construct::Guard
-            | Construct::ShortCircuit => {
+            | Construct::BooleanOperator => {
                 // Code outside every function counts toward none.
                 if let Some(owner) = scopes.iter().rev().find_map(|scope| scope.scored) {
                     found[owner].decisions.push(Decision {
@@ -131,6 +137,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 }
                 (None, true)
             }
+            _ => continue,
         };
         let scored = scored.then_some(found.len());
         if scored.is_some() {
@@ -140,6 +147,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 .chain([name.as_deref().unwrap_or("{closure}")])
                 .collect();
             found.push(Found {
+                node: node.id(),
                 name: names.join("::"),
                 lines: LineRange {
                     start: node.start_position().row + 1,

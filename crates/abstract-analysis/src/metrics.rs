@@ -1,16 +1,20 @@
 //! Numbers reported to the user, each one built from measures.
 
+mod cognitive_complexity_share;
 mod comment_ratio;
 mod erosion;
 mod long_function_share;
 mod sloc;
 
+use std::cmp::Reverse;
+
 use serde::Serialize;
 use strum::EnumIter;
+use vec1::vec1;
 
 use crate::{
-    measures::FileMeasures,
-    report::{Evidence, Measured, NoValueReason, Outcome},
+    measures::{FileMeasures, Function},
+    report::{Evidence, EvidenceKey, Figure, Measured, NoValueReason, Outcome, Place},
 };
 
 /// A number reported for a repo or one language in it.
@@ -21,6 +25,7 @@ pub enum Metric {
     CommentRatio,
     Erosion,
     LongFunctionShare,
+    CognitiveComplexityShare,
 }
 
 impl Metric {
@@ -31,6 +36,7 @@ impl Metric {
             Self::CommentRatio => comment_ratio::DEFINITION_VERSION,
             Self::Erosion => erosion::DEFINITION_VERSION,
             Self::LongFunctionShare => long_function_share::DEFINITION_VERSION,
+            Self::CognitiveComplexityShare => cognitive_complexity_share::DEFINITION_VERSION,
         }
     }
 
@@ -41,6 +47,7 @@ impl Metric {
             Self::CommentRatio => comment_ratio::compute(files),
             Self::Erosion => erosion::compute(files),
             Self::LongFunctionShare => long_function_share::compute(files),
+            Self::CognitiveComplexityShare => cognitive_complexity_share::compute(files),
         }
     }
 }
@@ -72,4 +79,41 @@ fn real_ratio(
         functions: Some(files.iter().map(|file| file.functions.len()).sum()),
         evidence,
     })
+}
+
+/// The share of function SLOC that is in functions whose measure is above the
+/// limit, explained by those functions, highest first.
+fn share_above(
+    files: &[&FileMeasures],
+    limit: usize,
+    measure: fn(&Function) -> usize,
+    figures: fn(&Function) -> Vec<Figure>,
+) -> Outcome {
+    let functions = files
+        .iter()
+        .flat_map(|file| file.functions.iter().map(move |function| (*file, function)));
+    let all = functions.clone().map(|(_, function)| function.sloc).sum();
+    let mut above: Vec<_> = functions
+        .filter(|(_, function)| measure(function) > limit)
+        .collect();
+    above.sort_by_key(|(file, function)| {
+        (Reverse(measure(function)), &file.path, function.lines.start)
+    });
+    let in_above = above.iter().map(|(_, function)| function.sloc).sum();
+    let evidence = above
+        .into_iter()
+        .map(|(file, function)| Evidence {
+            key: EvidenceKey::Function {
+                path: file.path.clone(),
+                name: function.name.clone(),
+            },
+            places: vec1![Place {
+                path: file.path.clone(),
+                lines: function.lines,
+                function: Some(function.name.clone()),
+            }],
+            figures: figures(function),
+        })
+        .collect();
+    ratio(files, in_above, all, evidence)
 }

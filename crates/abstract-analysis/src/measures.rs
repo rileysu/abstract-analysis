@@ -1,5 +1,6 @@
 //! Numbers computed for one file or function, from which metrics are built.
 
+pub(crate) mod cognitive;
 pub(crate) mod comment_lines;
 pub(crate) mod cyclomatic;
 pub(crate) mod functions;
@@ -36,6 +37,7 @@ pub(crate) struct Function {
     pub(crate) cc: usize,
     /// Whether its only decision is one multi-way branch.
     pub(crate) is_lookup: bool,
+    pub(crate) cognitive_complexity: usize,
 }
 
 impl FileMeasures {
@@ -53,14 +55,21 @@ impl FileMeasures {
 
     pub(crate) fn of(file: &ParsedFile) -> Self {
         let source_lines = sloc::source_lines(file);
-        let functions = functions::functions(file, &source_lines)
+        let functions = functions::functions(file, &source_lines);
+        let mut cognitive_complexity = vec![0; functions.len()];
+        for increment in cognitive::increments(file, &functions) {
+            cognitive_complexity[increment.function] += increment.amount;
+        }
+        let functions = functions
             .into_iter()
-            .map(|function| Function {
+            .zip(cognitive_complexity)
+            .map(|(function, cognitive_complexity)| Function {
                 name: function.name,
                 lines: function.lines,
                 sloc: function.source_lines.len(),
                 cc: cyclomatic::cc(&function.decisions),
                 is_lookup: cyclomatic::is_lookup(&function.decisions),
+                cognitive_complexity,
             })
             .collect();
         Self {

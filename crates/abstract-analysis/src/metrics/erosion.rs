@@ -82,6 +82,7 @@ mod tests {
             sloc,
             cc,
             is_lookup: false,
+            cognitive_complexity: 0,
         }
     }
 

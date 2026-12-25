@@ -166,4 +166,5 @@ pub enum FigureKind {
     Sloc,
     CommentLines,
     Cc,
+    CognitiveComplexity,
 }

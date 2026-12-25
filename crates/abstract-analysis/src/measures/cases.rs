@@ -5,12 +5,13 @@
 //!
 //! `fn NAME` stands on the line where a function starts, and `in NAME` on each
 //! source line that counts toward its length. `cc +N` is what a line adds to the
-//! CC of a function, and `lookup NAME` stands on the line where a function starts
-//! whose only decision is one multi-way branch.
+//! CC of a function, `cog +N` is what the line adds to Cognitive Complexity, and
+//! `lookup NAME` stands on the line where a function starts whose only decision
+//! is one multi-way branch.
 
 use std::{fs, path::Path};
 
-use super::{comment_lines, cyclomatic, functions, sloc};
+use super::{cognitive, comment_lines, cyclomatic, functions, sloc};
 use crate::{files::SourceFile, language::Language, parse::ParsedFile};
 
 const MARKER: &str = "//~";
@@ -43,6 +44,7 @@ fn measure(language: Language, source: &str, lines: usize) -> Vec<Vec<String>> {
     let source_lines = sloc::source_lines(&file);
     let comment_lines = comment_lines::comment_lines(&file);
     let functions = functions::functions(&file, &source_lines);
+    let increments = cognitive::increments(&file, &functions);
     (1..=lines)
         .map(|line| {
             let mut adds = Vec::new();
@@ -75,6 +77,14 @@ fn measure(language: Language, source: &str, lines: usize) -> Vec<Vec<String>> {
                 .sum();
             if cc > 0 {
                 adds.push(format!("cc +{cc}"));
+            }
+            let cognitive: usize = increments
+                .iter()
+                .filter(|increment| increment.line == line)
+                .map(|increment| increment.amount)
+                .sum();
+            if cognitive > 0 {
+                adds.push(format!("cog +{cognitive}"));
             }
             adds
         })

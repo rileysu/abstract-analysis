@@ -7,12 +7,17 @@ use crate::language::Construct;
 pub(super) fn adds(construct: Construct) -> usize {
     match construct {
         Construct::Condition
+        | Construct::ElseIf
+        | Construct::LetElse
         | Construct::Loop
         | Construct::Arm
         | Construct::Guard
-        | Construct::ShortCircuit => 1,
-        // Its arms are what add.
+        | Construct::BooleanOperator => 1,
+        // Its arms are what add. An `else` adds nothing, its `if` already did.
         Construct::MultiwayBranch
+        | Construct::Else
+        | Construct::BooleanGroup
+        | Construct::LabelledJump
         | Construct::Comment
         | Construct::Function
         | Construct::Closure
