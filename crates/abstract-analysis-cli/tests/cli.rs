@@ -465,6 +465,27 @@ fn two_runs_on_the_same_code_print_identical_json() {
 }
 
 #[test]
+fn erosion_adds_up_the_files_in_the_order_of_their_paths() {
+    // Its last digits depend on the order, which differs between file systems.
+    let project = Project::new(&[]);
+    let eroded = format!("fn eroded() {{\n{}\n}}\n", "if a {} ".repeat(10));
+    project.write("a.rs", &eroded);
+    let lengths = 2..40;
+    for sloc in lengths.clone() {
+        project.write(&format!("b{sloc:02}.rs"), &function("fn b()", sloc));
+    }
+
+    let report = project.json();
+
+    let eroded = 11.0 * 3f64.sqrt();
+    let all = lengths.fold(eroded, |all, sloc| all + (sloc as f64).sqrt());
+    assert_eq!(
+        report["combined"]["erosion"]["value"]["number"],
+        json!(eroded / all)
+    );
+}
+
+#[test]
 fn text_prints_the_first_10_pieces_of_evidence() {
     let project = Project::new(&[]);
     for number in 10..22 {

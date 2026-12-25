@@ -22,7 +22,8 @@ pub(crate) struct SourceFile {
 }
 
 /// Every file in a supported language under `root` that no `.gitignore`
-/// or `exclude` pattern excludes, without following symlinks.
+/// or `exclude` pattern excludes, without following symlinks. They are in the
+/// order of their paths.
 pub(crate) fn select(
     root: &Path,
     repo: Option<&Path>,
@@ -48,6 +49,8 @@ pub(crate) fn select(
         // git. Outside one, nothing above `root` applies.
         .parents(repo.is_some())
         .require_git(repo.is_some())
+        // A sum of fractions depends on the order in its last digits.
+        .sort_by_file_path(Path::cmp)
         .filter_entry(move |entry| {
             let is_dir = entry.file_type().is_some_and(|kind| kind.is_dir());
             entry.file_name() != ".git" && !exclude.matched(entry.path(), is_dir).is_ignore()
