@@ -1,6 +1,7 @@
 //! Numbers computed for one file or function, from which metrics are built.
 
 pub(crate) mod comment_lines;
+pub(crate) mod cyclomatic;
 pub(crate) mod functions;
 pub(crate) mod sloc;
 
@@ -31,6 +32,10 @@ pub(crate) struct Function {
     pub(crate) name: String,
     pub(crate) lines: LineRange,
     pub(crate) sloc: usize,
+    /// Cyclomatic complexity.
+    pub(crate) cc: usize,
+    /// Whether its only decision is one multi-way branch.
+    pub(crate) is_lookup: bool,
 }
 
 impl FileMeasures {
@@ -54,6 +59,8 @@ impl FileMeasures {
                 name: function.name,
                 lines: function.lines,
                 sloc: function.source_lines.len(),
+                cc: cyclomatic::cc(&function.decisions),
+                is_lookup: cyclomatic::is_lookup(&function.decisions),
             })
             .collect();
         Self {

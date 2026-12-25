@@ -1,6 +1,7 @@
 //! Numbers reported to the user, each one built from measures.
 
 mod comment_ratio;
+mod erosion;
 mod long_function_share;
 mod sloc;
 
@@ -18,6 +19,7 @@ use crate::{
 pub enum Metric {
     Sloc,
     CommentRatio,
+    Erosion,
     LongFunctionShare,
 }
 
@@ -27,6 +29,7 @@ impl Metric {
         match self {
             Self::Sloc => sloc::DEFINITION_VERSION,
             Self::CommentRatio => comment_ratio::DEFINITION_VERSION,
+            Self::Erosion => erosion::DEFINITION_VERSION,
             Self::LongFunctionShare => long_function_share::DEFINITION_VERSION,
         }
     }
@@ -36,6 +39,7 @@ impl Metric {
         match self {
             Self::Sloc => sloc::compute(files),
             Self::CommentRatio => comment_ratio::compute(files),
+            Self::Erosion => erosion::compute(files),
             Self::LongFunctionShare => long_function_share::compute(files),
         }
     }
@@ -49,11 +53,21 @@ fn ratio(
     denominator: usize,
     evidence: Vec<Evidence>,
 ) -> Outcome {
-    if denominator == 0 {
+    real_ratio(files, numerator as f64, denominator as f64, evidence)
+}
+
+/// As [`ratio`], for sums that are not whole numbers.
+fn real_ratio(
+    files: &[&FileMeasures],
+    numerator: f64,
+    denominator: f64,
+    evidence: Vec<Evidence>,
+) -> Outcome {
+    if denominator == 0.0 {
         return Outcome::NoValue(NoValueReason::ZeroDenominator);
     }
     Outcome::Value(Measured {
-        number: numerator as f64 / denominator as f64,
+        number: numerator / denominator,
         sloc: files.iter().map(|file| file.sloc).sum(),
         functions: Some(files.iter().map(|file| file.functions.len()).sum()),
         evidence,

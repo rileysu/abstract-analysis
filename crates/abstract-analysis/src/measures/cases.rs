@@ -4,11 +4,13 @@
 //! without the marker adds nothing. The marker is removed before parsing.
 //!
 //! `fn NAME` stands on the line where a function starts, and `in NAME` on each
-//! source line that counts toward its length.
+//! source line that counts toward its length. `cc +N` is what a line adds to the
+//! CC of a function, and `lookup NAME` stands on the line where a function starts
+//! whose only decision is one multi-way branch.
 
 use std::{fs, path::Path};
 
-use super::{comment_lines, functions, sloc};
+use super::{comment_lines, cyclomatic, functions, sloc};
 use crate::{files::SourceFile, language::Language, parse::ParsedFile};
 
 const MARKER: &str = "//~";
@@ -59,6 +61,20 @@ fn measure(language: Language, source: &str, lines: usize) -> Vec<Vec<String>> {
                 if function.source_lines.contains(&line) {
                     adds.push(format!("in {}", function.name));
                 }
+            }
+            for function in &functions {
+                if function.lines.start == line && cyclomatic::is_lookup(&function.decisions) {
+                    adds.push(format!("lookup {}", function.name));
+                }
+            }
+            let cc: usize = functions
+                .iter()
+                .flat_map(|function| &function.decisions)
+                .filter(|decision| decision.line == line)
+                .map(|decision| cyclomatic::adds(decision.construct))
+                .sum();
+            if cc > 0 {
+                adds.push(format!("cc +{cc}"));
             }
             adds
         })

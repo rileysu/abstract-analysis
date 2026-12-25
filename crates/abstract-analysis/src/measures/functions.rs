@@ -15,6 +15,17 @@ pub(crate) struct FunctionLines {
     pub(crate) lines: LineRange,
     /// Its source lines. Each source line belongs to one function at most.
     pub(crate) source_lines: BTreeSet<usize>,
+    /// The decisions that count toward it, in file order.
+    pub(crate) decisions: Vec<Decision>,
+}
+
+/// Syntax that metrics of complexity count.
+#[derive(Clone, Copy)]
+pub(crate) struct Decision {
+    /// Read by the hand-worked cases.
+    #[cfg_attr(not(test), expect(dead_code))]
+    pub(crate) line: usize,
+    pub(crate) construct: Construct,
 }
 
 /// The functions of a file, in file order. A closure inside a named function is
@@ -53,6 +64,7 @@ pub(crate) fn functions(file: &ParsedFile, source_lines: &BTreeSet<usize>) -> Ve
                 name,
                 lines: function.lines,
                 source_lines,
+                decisions: function.decisions,
             }
         })
         .collect()
@@ -66,6 +78,7 @@ struct Found {
     /// How many functions scored alone are around it.
     depth: usize,
     is_closure: bool,
+    decisions: Vec<Decision>,
 }
 
 /// Syntax around the node being read that says something about it.
@@ -74,12 +87,14 @@ struct Scope {
     construct: Construct,
     /// What it adds to the names inside it.
     name: Option<String>,
+    /// Its place in the functions found, when it is scored alone.
+    scored: Option<usize>,
 }
 
 fn find(file: &ParsedFile) -> Vec<Found> {
     let language = file.language();
     let mut scopes: Vec<Scope> = Vec::new();
-    let mut found = Vec::new();
+    let mut found: Vec<Found> = Vec::new();
     for node in nodes(file) {
         while scopes
             .pop_if(|scope| scope.end_byte <= node.start_byte())
@@ -90,6 +105,21 @@ fn find(file: &ParsedFile) -> Vec<Found> {
         };
         let (name, scored) = match construct {
             Construct::Comment => continue,
+            Construct::Condition
+            | Construct::Loop
+            | Construct::MultiwayBranch
+            | Construct::Arm
+            | Construct::Guard
+            | Construct::ShortCircuit => {
+                // Code outside every function counts toward none.
+                if let Some(owner) = scopes.iter().rev().find_map(|scope| scope.scored) {
+                    found[owner].decisions.push(Decision {
+                        line: node.start_position().row + 1,
+                        construct,
+                    });
+                }
+                continue;
+            }
             Construct::Namespace => (Some(language.name(node, file.source())), false),
             Construct::Function => (Some(language.name(node, file.source())), true),
             Construct::Closure => {
@@ -102,7 +132,8 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 (None, true)
             }
         };
-        if scored {
+        let scored = scored.then_some(found.len());
+        if scored.is_some() {
             let names: Vec<_> = scopes
                 .iter()
                 .filter_map(|scope| scope.name.as_deref())
@@ -119,12 +150,14 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                     .filter(|scope| scope.construct != Construct::Namespace)
                     .count(),
                 is_closure: construct == Construct::Closure,
+                decisions: Vec::new(),
             });
         }
         scopes.push(Scope {
             end_byte: node.end_byte(),
             construct,
             name,
+            scored,
         });
     }
     found

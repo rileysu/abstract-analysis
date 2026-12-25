@@ -8,6 +8,35 @@ pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
         Construct::Function => &["function_item"],
         Construct::Closure => &["closure_expression"],
         Construct::Namespace => &["impl_item", "mod_item", "trait_item"],
+        Construct::Condition => &["if_expression", "let_declaration"],
+        Construct::Loop => &["for_expression", "while_expression", "loop_expression"],
+        Construct::MultiwayBranch => &["match_expression"],
+        Construct::Arm => &["match_arm"],
+        Construct::Guard => &["match_pattern"],
+        Construct::ShortCircuit => &["&&", "||"],
+    }
+}
+
+pub(super) fn is(construct: Construct, node: Node) -> bool {
+    match construct {
+        // Only `let else` branches.
+        Construct::Condition if node.kind() == "let_declaration" => {
+            node.child_by_field_name("alternative").is_some()
+        }
+        // A `match` covers every value, so one of its arms is what remains when
+        // the others are not taken.
+        Construct::Arm => node.parent().is_some_and(|arms| {
+            let mut cursor = arms.walk();
+            arms.named_children(&mut cursor)
+                .find(|child| child.kind() == node.kind())
+                != Some(node)
+        }),
+        Construct::Guard => node.child_by_field_name("condition").is_some(),
+        // The same tokens also stand in references and macro arguments.
+        Construct::ShortCircuit => node
+            .parent()
+            .is_some_and(|parent| matches!(parent.kind(), "binary_expression" | "let_chain")),
+        _ => true,
     }
 }
 
@@ -43,7 +72,6 @@ pub(super) const IGNORED: &[&str] = &[
     "%",
     "%=",
     "&",
-    "&&",
     "&=",
     "'",
     "(",
@@ -149,7 +177,6 @@ pub(super) const IGNORED: &[&str] = &[
     "float_literal",
     "fn",
     "for",
-    "for_expression",
     "for_lifetimes",
     "foreign_mod_item",
     "fragment_specifier",
@@ -166,7 +193,6 @@ pub(super) const IGNORED: &[&str] = &[
     "ident",
     "identifier",
     "if",
-    "if_expression",
     "impl",
     "in",
     "index_expression",
@@ -178,21 +204,16 @@ pub(super) const IGNORED: &[&str] = &[
     "let",
     "let_chain",
     "let_condition",
-    "let_declaration",
     "lifetime",
     "lifetime_parameter",
     "literal",
     "loop",
-    "loop_expression",
     "macro_definition",
     "macro_invocation",
     "macro_rule",
     "macro_rules!",
     "match",
-    "match_arm",
     "match_block",
-    "match_expression",
-    "match_pattern",
     "meta",
     "metavariable",
     "mod",
@@ -292,12 +313,10 @@ pub(super) const IGNORED: &[&str] = &[
     "where_clause",
     "where_predicate",
     "while",
-    "while_expression",
     "yield",
     "yield_expression",
     "{",
     "|",
     "|=",
-    "||",
     "}",
 ];
