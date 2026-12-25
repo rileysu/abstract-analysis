@@ -17,137 +17,206 @@ use crate::{
 pub(super) fn read_file(file: &ParsedFile) -> (OurFile, Vec<String>) {
     let measures = FileMeasures::of(file);
     let found = functions::functions(file, &sloc::source_lines(file));
-    let mut ours: Vec<Ours> = measures
+    let names = own_names(file, &found);
+    let differences = differences(file, &found, &names);
+    let lines_in_strings = lines_in_strings(file);
+    let ranges: Vec<_> = found.iter().map(|function| function.lines).collect();
+    let (functions, texts) = measures
         .functions
         .into_iter()
-        .map(|function| Ours {
-            name: function.name,
-            own_name: String::new(),
-            line: function.lines.start,
-            cc: function.cc,
-            cognitive: function.cognitive_complexity,
-            length: function.sloc,
-            differences: BTreeSet::new(),
-            cannot_be_saved_alone: false,
+        .zip(names)
+        .enumerate()
+        .map(|(index, (function, name))| {
+            let (text, cannot_be_saved_alone) =
+                alone(file.source(), &ranges, index, &lines_in_strings);
+            let ours = Ours {
+                name: function.name,
+                own_name: name.ours,
+                line: function.lines.start,
+                cc: function.cc,
+                cognitive: function.cognitive_complexity,
+                length: function.sloc,
+                differences: differences
+                    .iter()
+                    .filter(|placed| placed.function == Some(index))
+                    .map(|placed| placed.difference)
+                    .collect(),
+                cannot_be_saved_alone,
+            };
+            (ours, text)
         })
-        .collect();
-    let walked = walk(file, &found, &mut ours);
-    let ranges: Vec<_> = found.iter().map(|function| function.lines).collect();
-    let mut texts = Vec::new();
-    for (index, function) in ours.iter_mut().enumerate() {
-        let (text, cannot_be_saved_alone) = alone(file.source(), &ranges, index, &walked);
-        function.cannot_be_saved_alone = cannot_be_saved_alone;
-        texts.push(text);
-    }
+        .unzip();
     let ours = OurFile {
         sloc: measures.sloc,
-        differences: walked.differences,
-        other_lines: walked.other_lines,
-        functions: ours,
+        differences: differences.iter().map(|placed| placed.difference).collect(),
+        other_lines: other_lines(file),
+        functions,
     };
     (ours, texts)
 }
 
-/// What one walk over the tree of a file finds.
-#[derive(Default)]
-struct Walked {
-    /// Those of the whole file.
-    differences: BTreeSet<Difference>,
-    other_lines: BTreeSet<usize>,
-    /// The lines that start inside a string.
-    lines_in_strings: BTreeSet<usize>,
+/// The name of a function without the names around it.
+struct OwnName {
+    /// Empty when it has none.
+    ours: String,
+    /// The one that `cccc` looks for in a call, which is the name that the
+    /// function writes for itself when it writes one.
+    cccc: Vec<u8>,
 }
 
-/// Also gives each of our functions its own name and differences.
-fn walk(file: &ParsedFile, found: &[FunctionLines], ours: &mut [Ours]) -> Walked {
+/// The own name of each function, in their order.
+fn own_names(file: &ParsedFile, found: &[FunctionLines]) -> Vec<OwnName> {
+    let (syntax, source) = (file.syntax(), file.source());
+    // Both are in file order.
+    let mut functions = found.iter().map(|function| function.node).peekable();
+    nodes(file)
+        .filter(|node| functions.next_if_eq(&node.id()).is_some())
+        .map(|node| {
+            let ours = syntax
+                .name(node, source)
+                .map_or_else(String::new, |name| name.text);
+            let cccc = node.child_by_field_name("name").map_or_else(
+                || ours.clone().into_bytes(),
+                |name| source[name.byte_range()].to_vec(),
+            );
+            OwnName { ours, cccc }
+        })
+        .collect()
+}
+
+/// The lines that start inside a string.
+fn lines_in_strings(file: &ParsedFile) -> BTreeSet<usize> {
+    nodes(file)
+        .filter(|node| {
+            file.syntax().construct(*node, file.source()) == Some(Construct::StringLiteral)
+        })
+        .flat_map(|node| node.start_position().row + 2..=node.end_position().row + 1)
+        .collect()
+}
+
+/// The lines where an unnamed function or a signature with no body starts.
+fn other_lines(file: &ParsedFile) -> BTreeSet<usize> {
     let syntax = file.syntax();
-    let source = file.source();
-    let mut walked = Walked::default();
+    nodes(file)
+        .filter(|node| {
+            syntax.is_bodiless_signature(*node)
+                || syntax.construct(*node, file.source()) == Some(Construct::Closure)
+        })
+        .map(|node| node.start_position().row + 1)
+        .collect()
+}
+
+/// A difference and the function it counts for, by index. It counts for none
+/// when it is outside every function.
+struct Placed {
+    difference: Difference,
+    function: Option<usize>,
+}
+
+/// Every difference in the file.
+fn differences(file: &ParsedFile, found: &[FunctionLines], names: &[OwnName]) -> Vec<Placed> {
+    let (syntax, source) = (file.syntax(), file.source());
+    let mut placed = Vec::new();
     if source.starts_with(b"#!") && !source.starts_with(b"#![") {
-        walked.differences.insert(Difference::ShebangLine);
+        placed.push(Placed {
+            difference: Difference::ShebangLine,
+            function: None,
+        });
     }
-    // The name that each function writes for itself, which `cccc` prefers.
-    let mut written_names = vec![None; found.len()];
-    // The functions around the node being read, each with where it ends.
-    let mut around: Vec<(usize, usize)> = Vec::new();
-    // The loops around it, each with its parts that are inside it.
-    let mut loops: Vec<(Node, Vec<Node>)> = Vec::new();
+    let mut loops = Loops::default();
     let mut runs = Runs::default();
-    for node in nodes(file) {
-        while around
+    for (node, function) in nodes_in_functions(file, found) {
+        let construct = syntax.construct(node, source);
+        let mut here = syntax.differences(node, source);
+        if construct == Some(Construct::Closure) {
+            here.push(Difference::UnnamedFunction);
+        }
+        if construct == Some(Construct::BooleanOperator) {
+            runs.read(syntax, node, source, function);
+        }
+        if loops.read(syntax, node, source) {
+            here.push(Difference::LoopHeader);
+        }
+        let called = syntax
+            .called(node)
+            .map(|called| &source[called.byte_range()]);
+        if function.is_some_and(|index| called == Some(names[index].cccc.as_slice())) {
+            here.push(Difference::Recursion);
+        }
+        placed.extend(here.into_iter().map(|difference| Placed {
+            difference,
+            function,
+        }));
+    }
+    placed.extend(runs.unlike_the_tree().map(|function| Placed {
+        difference: Difference::RunsUnlikeTheTree,
+        function: Some(function),
+    }));
+    placed
+}
+
+/// Every node in file order, with the index of the innermost function around
+/// it. A function is around its own node, but not around its decorators.
+fn nodes_in_functions<'a>(
+    file: &'a ParsedFile,
+    found: &'a [FunctionLines],
+) -> impl Iterator<Item = (Node<'a>, Option<usize>)> {
+    let mut functions = Around::default();
+    nodes(file).map(move |node| {
+        functions.leave_before(node);
+        if let Some(index) = found.iter().position(|function| function.node == node.id()) {
+            functions.enter(node, index);
+        }
+        let innermost = functions
+            .outward()
+            .copied()
+            .find(|index| found[*index].start_byte <= node.start_byte());
+        (node, innermost)
+    })
+}
+
+/// What is known of the syntax around the node being read in a walk.
+struct Around<T> {
+    /// Each with the byte where its syntax ends, the innermost last.
+    entered: Vec<(usize, T)>,
+}
+
+impl<T> Default for Around<T> {
+    fn default() -> Self {
+        Self {
+            entered: Vec::new(),
+        }
+    }
+}
+
+impl<T> Around<T> {
+    /// Forgets the syntax that ends before a node.
+    fn leave_before(&mut self, node: Node) {
+        while self
+            .entered
             .pop_if(|(end_byte, _)| *end_byte <= node.start_byte())
             .is_some()
         {}
-        while loops
-            .pop_if(|(around, _)| around.end_byte() <= node.start_byte())
-            .is_some()
-        {}
-        if let Some(index) = found.iter().position(|function| function.node == node.id()) {
-            around.push((node.end_byte(), index));
-            ours[index].own_name = syntax
-                .name(node, source)
-                .map_or_else(String::new, |name| name.text);
-            written_names[index] = node
-                .child_by_field_name("name")
-                .map(|name| &source[name.byte_range()]);
-        }
-        let construct = syntax.construct(node, source);
-        if construct == Some(Construct::StringLiteral) {
-            walked
-                .lines_in_strings
-                .extend(node.start_position().row + 2..=node.end_position().row + 1);
-        }
-        if syntax.is_bodiless_signature(node) || construct == Some(Construct::Closure) {
-            walked.other_lines.insert(node.start_position().row + 1);
-        }
-        let owner = around
-            .iter()
-            .rev()
-            .map(|(_, index)| *index)
-            .find(|index| found[*index].start_byte <= node.start_byte());
-        let mut here = syntax.differences(node, source);
-        match construct {
-            Some(Construct::Closure) => here.push(Difference::UnnamedFunction),
-            Some(Construct::Loop) => loops.push((node, syntax.bodies(node))),
-            Some(Construct::BooleanOperator) => runs.read(syntax, node, source, owner),
-            _ => {}
-        }
-        let is_else = |node: Node| syntax.construct(node, source) == Some(Construct::Else);
-        let adds_its_nesting = matches!(
-            construct,
-            Some(
-                Construct::Condition
-                    | Construct::Loop
-                    | Construct::MultiwayBranch
-                    | Construct::ErrorHandler
-            )
-        );
-        if adds_its_nesting && is_in_header(node, &loops, is_else) {
-            here.push(Difference::LoopHeader);
-        }
-        walked.differences.extend(here.iter().copied());
-        if let Some(owner) = owner {
-            let name = written_names[owner].unwrap_or(ours[owner].own_name.as_bytes());
-            let calls = syntax
-                .called(node)
-                .map(|called| &source[called.byte_range()]);
-            if calls == Some(name) {
-                here.push(Difference::Recursion);
-            }
-            ours[owner].differences.extend(here);
-        }
     }
-    for owner in runs.unlike_the_tree() {
-        ours[owner]
-            .differences
-            .insert(Difference::RunsUnlikeTheTree);
+
+    fn enter(&mut self, node: Node, known: T) {
+        self.entered.push((node.end_byte(), known));
     }
-    walked
+
+    /// From the innermost to the outermost.
+    fn outward(&self) -> impl Iterator<Item = &T> {
+        self.entered.iter().rev().map(|(_, known)| known)
+    }
 }
 
 /// The text of one function without the functions inside it, and whether that
 /// text cannot be read on its own.
-fn alone(source: &[u8], ranges: &[LineRange], index: usize, walked: &Walked) -> (String, bool) {
+fn alone(
+    source: &[u8],
+    ranges: &[LineRange],
+    index: usize,
+    lines_in_strings: &BTreeSet<usize>,
+) -> (String, bool) {
     let range = ranges[index];
     let lines: Vec<&[u8]> = source.split_inclusive(|byte| *byte == b'\n').collect();
     let others = || {
@@ -165,7 +234,7 @@ fn alone(source: &[u8], ranges: &[LineRange], index: usize, walked: &Walked) -> 
     });
     let cuts_a_string = std::iter::once(&range)
         .chain(others().filter(is_inside))
-        .any(|cut| walked.lines_in_strings.contains(&cut.start));
+        .any(|cut| lines_in_strings.contains(&cut.start));
     let text: Vec<u8> = (range.start..=range.end)
         .filter(|line| {
             !others()
@@ -180,17 +249,40 @@ fn alone(source: &[u8], ranges: &[LineRange], index: usize, walked: &Walked) -> 
     )
 }
 
-/// Whether a node is in a loop, but in none of the parts inside it.
-fn is_in_header(node: Node, loops: &[(Node, Vec<Node>)], is_else: impl Fn(Node) -> bool) -> bool {
-    loops.iter().any(|(around, bodies)| {
-        let mut cursor = around.walk();
-        *around != node
-            && !bodies.iter().any(|body| holds(*body, node))
-            // The `else` of a loop is no part of its header.
-            && !around
-                .children(&mut cursor)
-                .any(|child| is_else(child) && holds(child, node))
-    })
+/// The loops around the node being read, each with its parts that are not its
+/// header.
+#[derive(Default)]
+struct Loops<'tree>(Around<Vec<Node<'tree>>>);
+
+impl<'tree> Loops<'tree> {
+    /// Reads the next node of the walk. Whether it adds its nesting level to
+    /// Cognitive Complexity and is in the header of a loop.
+    fn read(&mut self, syntax: &dyn Syntax, node: Node<'tree>, source: &[u8]) -> bool {
+        self.0.leave_before(node);
+        let construct = syntax.construct(node, source);
+        let adds_its_nesting = matches!(
+            construct,
+            Some(
+                Construct::Condition
+                    | Construct::Loop
+                    | Construct::MultiwayBranch
+                    | Construct::ErrorHandler
+            )
+        );
+        let is_in_header = adds_its_nesting
+            && self
+                .0
+                .outward()
+                .any(|others| !others.iter().any(|part| holds(*part, node)));
+        if construct == Some(Construct::Loop) {
+            let mut cursor = node.walk();
+            let is_else = |child: &Node| syntax.construct(*child, source) == Some(Construct::Else);
+            let mut others = syntax.bodies(node);
+            others.extend(node.children(&mut cursor).filter(is_else));
+            self.0.enter(node, others);
+        }
+        is_in_header
+    }
 }
 
 fn holds(outer: Node, inner: Node) -> bool {
