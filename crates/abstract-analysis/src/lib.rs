@@ -40,7 +40,7 @@ pub fn measure(dir: &Path, config: &Config) -> Result<Report, Error> {
     }
     let repo = git::repo_root(&root);
     let revision = match repo {
-        Some(_) => git::revision(&root)?,
+        Some(repo) => git::revision(repo)?,
         None => Revision::default(),
     };
     let mut languages: BTreeMap<Language, LanguageMeasures> = BTreeMap::new();

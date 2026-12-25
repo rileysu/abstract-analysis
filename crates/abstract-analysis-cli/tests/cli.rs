@@ -429,6 +429,31 @@ fn a_file_that_only_global_git_settings_ignore_is_an_uncommitted_change() {
 }
 
 #[test]
+fn a_file_that_only_info_exclude_hides_is_an_uncommitted_change() {
+    let project = Project::new(&[
+        (".gitignore", "ignored.rs\n"),
+        ("a.rs", CODE),
+        ("sub/a.rs", CODE),
+    ]);
+    git(project.path(), &["init", "--quiet"]);
+    commit_all(&project);
+    project.write(".git/info/exclude", "b.rs\n");
+    project.write("ignored.rs", CODE);
+    let of = |path: &str| {
+        let mut command = project.command();
+        let output = command.args([path, "--format", "json"]).output().unwrap();
+        parse(&output)["uncommitted_changes"].clone()
+    };
+    assert_eq!(of("."), json!(false));
+
+    project.write("b.rs", CODE);
+
+    assert_eq!(of("."), json!(true));
+    // It is about the whole working tree, whatever part of it is measured.
+    assert_eq!(of("sub"), json!(true));
+}
+
+#[test]
 fn the_commit_is_of_the_repo_that_holds_the_path() {
     let other = Project::new(&[("a.rs", CODE)]);
     git(other.path(), &["init", "--quiet"]);
