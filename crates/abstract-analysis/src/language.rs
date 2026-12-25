@@ -2,6 +2,7 @@
 
 mod python;
 mod rust;
+mod shell;
 
 use std::ffi::OsStr;
 
@@ -64,6 +65,8 @@ pub(crate) struct Name {
 pub enum Language {
     Rust,
     Python,
+    /// Bash and POSIX sh.
+    Shell,
 }
 
 impl Language {
@@ -95,6 +98,7 @@ impl Language {
             Self::Python => {
                 program.trim_end_matches(|end: char| end.is_ascii_digit() || end == '.') == "python"
             }
+            Self::Shell => matches!(program, "sh" | "bash" | "dash"),
         }
     }
 
@@ -102,6 +106,7 @@ impl Language {
         match self {
             Self::Rust => &["rs"],
             Self::Python => &["py", "pyi", "pyw"],
+            Self::Shell => &["sh", "bash"],
         }
     }
 
@@ -109,6 +114,7 @@ impl Language {
         match self {
             Self::Rust => tree_sitter_rust::LANGUAGE.into(),
             Self::Python => tree_sitter_python::LANGUAGE.into(),
+            Self::Shell => tree_sitter_bash::LANGUAGE.into(),
         }
     }
 
@@ -118,6 +124,7 @@ impl Language {
         match self {
             Self::Rust => rust::is_known_exception(error, tokens, source),
             Self::Python => python::is_known_exception(error, tokens, source),
+            Self::Shell => false,
         }
     }
 
@@ -127,6 +134,7 @@ impl Language {
         match self {
             Self::Rust => rust::IGNORED,
             Self::Python => python::IGNORED,
+            Self::Shell => shell::IGNORED,
         }
     }
 
@@ -136,6 +144,7 @@ impl Language {
         match self {
             Self::Rust => rust::node_names(construct),
             Self::Python => python::node_names(construct),
+            Self::Shell => shell::node_names(construct),
         }
     }
 
@@ -146,6 +155,7 @@ impl Language {
         match self {
             Self::Rust => rust::name(node, source),
             Self::Python => python::name(node, source),
+            Self::Shell => shell::name(node, source),
         }
     }
 
@@ -162,15 +172,16 @@ impl Language {
         match self {
             Self::Rust => rust::fits(node, construct),
             Self::Python => python::fits(node, construct, source),
+            Self::Shell => shell::fits(node, construct, source),
         }
     }
 
-    /// The parts of a construct that are nested inside it, being two for a
-    /// ternary and at most one for anything else.
-    pub(crate) fn bodies(self, node: Node) -> [Option<Node>; 2] {
+    /// The parts of a construct that are nested inside it.
+    pub(crate) fn bodies(self, node: Node) -> Vec<Option<Node>> {
         match self {
-            Self::Rust => [rust::body(node), None],
-            Self::Python => python::bodies(node),
+            Self::Rust => vec![rust::body(node)],
+            Self::Python => python::bodies(node).to_vec(),
+            Self::Shell => shell::bodies(node).into_iter().map(Some).collect(),
         }
     }
 }

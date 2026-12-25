@@ -131,3 +131,8 @@ fn rust() {
 fn python() {
     run(Language::Python, "python");
 }
+
+#[test]
+fn shell() {
+    run(Language::Shell, "shell");
+}
