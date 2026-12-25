@@ -1,13 +1,20 @@
 //! Numbers computed for one file or function, from which metrics are built.
 
+pub(crate) mod comment_lines;
+pub(crate) mod functions;
 pub(crate) mod sloc;
 
 #[cfg(test)]
 mod cases;
 
-use std::path::PathBuf;
+use std::{iter, path::PathBuf};
 
-use crate::parse::ParsedFile;
+use tree_sitter::Node;
+
+use crate::{
+    parse::ParsedFile,
+    report::{LineRange, Place},
+};
 
 /// The measures of one file.
 pub(crate) struct FileMeasures {
@@ -15,14 +22,68 @@ pub(crate) struct FileMeasures {
     /// All lines of the file, whatever they hold.
     pub(crate) lines: usize,
     pub(crate) sloc: usize,
+    pub(crate) comment_lines: usize,
+    pub(crate) functions: Vec<Function>,
+}
+
+/// The measures of one function.
+pub(crate) struct Function {
+    pub(crate) name: String,
+    pub(crate) lines: LineRange,
+    pub(crate) sloc: usize,
 }
 
 impl FileMeasures {
+    /// The whole file, as evidence shows it.
+    pub(crate) fn place(&self) -> Place {
+        Place {
+            path: self.path.clone(),
+            lines: LineRange {
+                start: 1,
+                end: self.lines,
+            },
+            function: None,
+        }
+    }
+
     pub(crate) fn of(file: &ParsedFile) -> Self {
+        let source_lines = sloc::source_lines(file);
+        let functions = functions::functions(file, &source_lines)
+            .into_iter()
+            .map(|function| Function {
+                name: function.name,
+                lines: function.lines,
+                sloc: function.source_lines.len(),
+            })
+            .collect();
         Self {
             path: file.path().to_owned(),
             lines: file.source().split_inclusive(|byte| *byte == b'\n').count(),
-            sloc: sloc::source_lines(file).len(),
+            sloc: source_lines.len(),
+            comment_lines: comment_lines::comment_lines(file).len(),
+            functions,
         }
     }
+}
+
+/// Every node of the file's tree, each before its children, in file order.
+fn nodes(file: &ParsedFile) -> impl Iterator<Item = Node<'_>> {
+    // A cursor, since recursion could overflow the stack on deeply nested code.
+    let mut cursor = file.tree().walk();
+    let mut next = Some(cursor.node());
+    iter::from_fn(move || {
+        let node = next?;
+        next = 'next: {
+            if cursor.goto_first_child() {
+                break 'next Some(cursor.node());
+            }
+            while !cursor.goto_next_sibling() {
+                if !cursor.goto_parent() {
+                    break 'next None;
+                }
+            }
+            Some(cursor.node())
+        };
+        Some(node)
+    })
 }

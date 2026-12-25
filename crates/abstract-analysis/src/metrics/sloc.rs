@@ -6,7 +6,7 @@ use vec1::vec1;
 
 use crate::{
     measures::FileMeasures,
-    report::{Evidence, EvidenceKey, Figure, FigureKind, LineRange, Measured, Outcome, Place},
+    report::{Evidence, EvidenceKey, Figure, FigureKind, Measured, Outcome},
 };
 
 pub(super) const DEFINITION_VERSION: u32 = 1;
@@ -27,14 +27,7 @@ pub(super) fn compute(files: &[&FileMeasures]) -> Outcome {
 fn evidence(file: &FileMeasures) -> Evidence {
     Evidence {
         key: EvidenceKey::File(file.path.clone()),
-        places: vec1![Place {
-            path: file.path.clone(),
-            lines: LineRange {
-                start: 1,
-                end: file.lines,
-            },
-            function: None,
-        }],
+        places: vec1![file.place()],
         figures: vec![Figure {
             kind: FigureKind::Sloc,
             value: file.sloc as f64,

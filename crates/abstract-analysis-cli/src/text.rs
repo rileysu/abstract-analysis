@@ -31,7 +31,17 @@ fn section(text: &mut String, title: &str, metrics: &Metrics) {
         let metric = name(&metric);
         match outcome {
             Outcome::Value(measured) => {
-                let _ = writeln!(text, "  {metric} {}", measured.number);
+                let number = measured.number;
+                let _ = match measured.functions {
+                    Some(functions) => {
+                        let sloc = measured.sloc;
+                        writeln!(
+                            text,
+                            "  {metric} {number} (sloc {sloc}, functions {functions})"
+                        )
+                    }
+                    None => writeln!(text, "  {metric} {number}"),
+                };
                 for evidence in measured.evidence.iter().take(EVIDENCE_SHOWN) {
                     line(text, evidence);
                 }

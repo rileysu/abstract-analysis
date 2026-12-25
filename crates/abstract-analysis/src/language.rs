@@ -12,6 +12,12 @@ use tree_sitter::Node;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, EnumIter)]
 pub(crate) enum Construct {
     Comment,
+    /// A function with a name and a body.
+    Function,
+    /// A function with no name of its own.
+    Closure,
+    /// Syntax whose name is part of the name of every function inside it.
+    Namespace,
 }
 
 /// A language that can be measured.
@@ -53,6 +59,13 @@ impl Language {
     fn node_names(self, construct: Construct) -> &'static [&'static str] {
         match self {
             Self::Rust => rust::node_names(construct),
+        }
+    }
+
+    /// The name of a function or namespace.
+    pub(crate) fn name(self, node: Node, source: &[u8]) -> String {
+        match self {
+            Self::Rust => rust::name(node, source),
         }
     }
 
