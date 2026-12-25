@@ -9,3 +9,6 @@ rust-version = "1.97"
 license = "MIT"
 repository = "https://github.com/rileysu/abstract-analysis"
 publish = false
+
+[workspace.lints.clippy]
+self_named_module_files = "warn"
