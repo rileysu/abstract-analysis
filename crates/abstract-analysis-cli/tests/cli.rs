@@ -70,24 +70,99 @@ fn json_holds_the_sloc_of_rust_and_of_all_code_explained_by_files() {
         ("notes.txt", "not code\n"),
     ]);
 
-    let sloc = json!({ "sloc": { "value": {
+    let sloc = json!({ "value": {
         "number": 4.0,
         "sloc": 4,
         "functions": null,
         "evidence": [sloc_evidence("src/large.rs", 3, 3), sloc_evidence("small.rs", 2, 1)],
-    }}});
+    }});
+    let report = project.json();
+    assert_eq!(report["languages"], json!({ "rust": report["combined"] }));
+    assert_eq!(report["combined"]["sloc"], sloc);
+    let mut header = report;
+    header.as_object_mut().unwrap().remove("languages");
+    header.as_object_mut().unwrap().remove("combined");
     assert_eq!(
-        project.json(),
+        header,
         json!({
             "schema_version": 1,
             "tool_version": env!("CARGO_PKG_VERSION"),
-            "definition_versions": { "sloc": 1 },
+            "definition_versions": { "sloc": 1, "comment_ratio": 1, "long_function_share": 1 },
             "commit": null,
             "uncommitted_changes": null,
-            "languages": { "rust": sloc },
-            "combined": sloc,
         })
     );
+}
+
+#[test]
+fn json_holds_the_comment_ratio_explained_by_each_file() {
+    let report = Project::new(&[
+        ("a.rs", "// one\n// two\n// three\nfn a() {} // four\n"),
+        ("b.rs", "fn b() {}\n"),
+    ])
+    .json();
+
+    let evidence = |path: &str, lines: u64, comment_lines: f64| {
+        json!({
+            "key": { "file": path },
+            "places": [{ "path": path, "lines": { "start": 1, "end": lines }, "function": null }],
+            "figures": [
+                { "kind": "comment_lines", "value": comment_lines },
+                { "kind": "sloc", "value": 1.0 },
+            ],
+        })
+    };
+    assert_eq!(
+        report["combined"]["comment_ratio"],
+        json!({ "value": {
+            "number": 2.0,
+            "sloc": 2,
+            "functions": 2,
+            "evidence": [evidence("a.rs", 4, 4.0), evidence("b.rs", 1, 0.0)],
+        }})
+    );
+}
+
+/// A function of this many source lines.
+fn function(signature: &str, sloc: usize) -> String {
+    format!("{signature} {{\n{}}}\n", "    a();\n".repeat(sloc - 2))
+}
+
+#[test]
+fn json_holds_the_long_function_share_explained_by_the_long_functions() {
+    let source = [
+        function("fn long()", 61),
+        function("fn limit()", 60),
+        format!("impl Cart {{\n{}}}\n", function("fn new()", 79)),
+    ]
+    .concat();
+    let report = Project::new(&[("a.rs", &source)]).json();
+
+    let evidence = |name: &str, start: u64, end: u64, sloc: f64| {
+        json!({
+            "key": { "function": { "path": "a.rs", "name": name } },
+            "places": [{ "path": "a.rs", "lines": { "start": start, "end": end }, "function": name }],
+            "figures": [{ "kind": "sloc", "value": sloc }],
+        })
+    };
+    assert_eq!(
+        report["combined"]["long_function_share"],
+        json!({ "value": {
+            "number": 0.7,
+            "sloc": 202,
+            "functions": 3,
+            "evidence": [evidence("Cart::new", 123, 201, 79.0), evidence("long", 1, 61, 61.0)],
+        }})
+    );
+}
+
+#[test]
+fn a_ratio_with_a_denominator_of_0_has_no_value_and_gives_a_reason() {
+    let report = Project::new(&[("a.rs", "// only a comment\n")]).json();
+
+    let none = json!({ "no_value": "zero_denominator" });
+    assert_eq!(report["combined"]["comment_ratio"], none);
+    assert_eq!(report["combined"]["long_function_share"], none);
 }
 
 #[test]
@@ -319,10 +394,17 @@ fn text_prints_the_first_10_pieces_of_evidence() {
         let text = String::from_utf8(output.stdout).unwrap();
 
         // Once for Rust and once for all code.
-        for shown in ["rust", "combined", "sloc 12"] {
+        for shown in [
+            "rust",
+            "combined",
+            "sloc 12",
+            "comment_ratio 0 (sloc 12, functions 12)",
+            "long_function_share 0 (sloc 12, functions 12)",
+        ] {
             assert!(text.contains(shown), "{shown} is not in:\n{text}");
         }
-        assert_eq!(text.matches("f19.rs").count(), 2, "{text}");
+        // Once for each of SLOC and comment ratio.
+        assert_eq!(text.matches("f19.rs").count(), 4, "{text}");
         assert_eq!(text.matches("f20.rs").count(), 0, "{text}");
     }
 }

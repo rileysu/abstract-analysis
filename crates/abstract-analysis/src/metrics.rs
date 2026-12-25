@@ -1,17 +1,24 @@
 //! Numbers reported to the user, each one built from measures.
 
+mod comment_ratio;
+mod long_function_share;
 mod sloc;
 
 use serde::Serialize;
 use strum::EnumIter;
 
-use crate::{measures::FileMeasures, report::Outcome};
+use crate::{
+    measures::FileMeasures,
+    report::{Evidence, Measured, NoValueReason, Outcome},
+};
 
 /// A number reported for a repo or one language in it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, EnumIter, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Metric {
     Sloc,
+    CommentRatio,
+    LongFunctionShare,
 }
 
 impl Metric {
@@ -19,6 +26,8 @@ impl Metric {
     pub(crate) fn definition_version(self) -> u32 {
         match self {
             Self::Sloc => sloc::DEFINITION_VERSION,
+            Self::CommentRatio => comment_ratio::DEFINITION_VERSION,
+            Self::LongFunctionShare => long_function_share::DEFINITION_VERSION,
         }
     }
 
@@ -26,6 +35,27 @@ impl Metric {
     pub(crate) fn compute(self, files: &[&FileMeasures]) -> Outcome {
         match self {
             Self::Sloc => sloc::compute(files),
+            Self::CommentRatio => comment_ratio::compute(files),
+            Self::LongFunctionShare => long_function_share::compute(files),
         }
     }
+}
+
+/// The outcome of a metric that is a ratio over some files, with their SLOC and
+/// number of functions beside it.
+fn ratio(
+    files: &[&FileMeasures],
+    numerator: usize,
+    denominator: usize,
+    evidence: Vec<Evidence>,
+) -> Outcome {
+    if denominator == 0 {
+        return Outcome::NoValue(NoValueReason::ZeroDenominator);
+    }
+    Outcome::Value(Measured {
+        number: numerator as f64 / denominator as f64,
+        sloc: files.iter().map(|file| file.sloc).sum(),
+        functions: Some(files.iter().map(|file| file.functions.len()).sum()),
+        evidence,
+    })
 }

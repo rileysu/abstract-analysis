@@ -1,9 +1,36 @@
+use tree_sitter::Node;
+
 use super::Construct;
 
 pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
     match construct {
         Construct::Comment => &["line_comment", "block_comment"],
+        Construct::Function => &["function_item"],
+        Construct::Closure => &["closure_expression"],
+        Construct::Namespace => &["impl_item", "mod_item", "trait_item"],
     }
+}
+
+/// An `impl` is named by its type, without generic arguments.
+pub(super) fn name(node: Node, source: &[u8]) -> String {
+    let named = if node.kind() == "impl_item" {
+        node.child_by_field_name("type")
+            .map(|implemented| match implemented.kind() {
+                "generic_type" => implemented
+                    .child_by_field_name("type")
+                    .unwrap_or(implemented),
+                _ => implemented,
+            })
+    } else {
+        node.child_by_field_name("name")
+    };
+    // Only a parse error leaves a node without its name.
+    let text = named.map_or(&[][..], |named| &source[named.byte_range()]);
+    let words: Vec<_> = String::from_utf8_lossy(text)
+        .split_whitespace()
+        .map(str::to_owned)
+        .collect();
+    words.join(" ")
 }
 
 #[cfg(test)]
@@ -83,7 +110,6 @@ pub(super) const IGNORED: &[&str] = &[
     "call_expression",
     "captured_pattern",
     "char_literal",
-    "closure_expression",
     "closure_parameters",
     "compound_assignment_expr",
     "const",
@@ -127,7 +153,6 @@ pub(super) const IGNORED: &[&str] = &[
     "for_lifetimes",
     "foreign_mod_item",
     "fragment_specifier",
-    "function_item",
     "function_modifiers",
     "function_signature_item",
     "function_type",
@@ -143,7 +168,6 @@ pub(super) const IGNORED: &[&str] = &[
     "if",
     "if_expression",
     "impl",
-    "impl_item",
     "in",
     "index_expression",
     "inner_attribute_item",
@@ -172,7 +196,6 @@ pub(super) const IGNORED: &[&str] = &[
     "meta",
     "metavariable",
     "mod",
-    "mod_item",
     "move",
     "mut_pattern",
     "mutable_specifier",
@@ -231,7 +254,6 @@ pub(super) const IGNORED: &[&str] = &[
     "token_tree_pattern",
     "trait",
     "trait_bounds",
-    "trait_item",
     "true",
     "try",
     "try_block",

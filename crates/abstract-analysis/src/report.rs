@@ -129,6 +129,11 @@ pub struct Evidence {
 #[serde(rename_all = "snake_case")]
 pub enum EvidenceKey {
     File(PathBuf),
+    /// The name is unique within its file.
+    Function {
+        path: PathBuf,
+        name: String,
+    },
 }
 
 /// Never empty.
@@ -143,7 +148,7 @@ pub struct Place {
 }
 
 /// Lines numbered from 1, including both ends.
-#[derive(Debug, Serialize)]
+#[derive(Clone, Copy, Debug, Serialize)]
 pub struct LineRange {
     pub start: usize,
     pub end: usize,
@@ -155,8 +160,9 @@ pub struct Figure {
     pub value: f64,
 }
 
-#[derive(Clone, Copy, Debug, Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum FigureKind {
     Sloc,
+    CommentLines,
 }

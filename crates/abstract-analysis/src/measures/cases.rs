@@ -1,11 +1,14 @@
 //! Runs the hand-worked cases in `cases/<language>/`.
 //!
-//! A line states what it adds after `//~`, such as `//~ sloc`. A line without
-//! the marker adds nothing. The marker is removed before parsing.
+//! A line states what it adds after `//~`, such as `//~ sloc, comment`. A line
+//! without the marker adds nothing. The marker is removed before parsing.
+//!
+//! `fn NAME` stands on the line where a function starts, and `in NAME` on each
+//! source line that counts toward its length.
 
 use std::{fs, path::Path};
 
-use super::sloc;
+use super::{comment_lines, functions, sloc};
 use crate::{files::SourceFile, language::Language, parse::ParsedFile};
 
 const MARKER: &str = "//~";
@@ -36,13 +39,28 @@ fn measure(language: Language, source: &str, lines: usize) -> Vec<Vec<String>> {
         content: source.as_bytes().to_vec(),
     });
     let source_lines = sloc::source_lines(&file);
+    let comment_lines = comment_lines::comment_lines(&file);
+    let functions = functions::functions(&file, &source_lines);
     (1..=lines)
         .map(|line| {
-            source_lines
-                .contains(&line)
-                .then(|| "sloc".to_owned())
-                .into_iter()
-                .collect()
+            let mut adds = Vec::new();
+            if source_lines.contains(&line) {
+                adds.push("sloc".to_owned());
+            }
+            if comment_lines.contains(&line) {
+                adds.push("comment".to_owned());
+            }
+            for function in &functions {
+                if function.lines.start == line {
+                    adds.push(format!("fn {}", function.name));
+                }
+            }
+            for function in &functions {
+                if function.source_lines.contains(&line) {
+                    adds.push(format!("in {}", function.name));
+                }
+            }
+            adds
         })
         .collect()
 }
