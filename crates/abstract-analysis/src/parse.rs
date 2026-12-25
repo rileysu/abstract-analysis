@@ -50,7 +50,7 @@ impl ParsedFile {
             .expect("a parser with a language and no time limit returns a tree");
         let mut errors = errors(tree.root_node());
         if known_exceptions && !errors.is_empty() {
-            let tokens = tokens(language, tree.root_node());
+            let tokens = tokens(language, tree.root_node(), &source);
             errors.retain(|error| {
                 !(error.is_error() && language.is_known_exception(*error, &tokens, &source))
             });
@@ -116,12 +116,12 @@ fn errors(root: Node) -> Vec<Node> {
 }
 
 /// The tokens in file order, without comments. A string literal is one token.
-fn tokens(language: Language, root: Node) -> Vec<Node> {
+fn tokens<'tree>(language: Language, root: Node<'tree>, source: &[u8]) -> Vec<Node<'tree>> {
     let mut tokens = Vec::new();
     let mut cursor = root.walk();
     loop {
         let node = cursor.node();
-        let construct = language.construct(node);
+        let construct = language.construct(node, source);
         // Only a string literal or a comment stops the walk, since a construct
         // such as a function holds tokens of its own.
         let leaf = matches!(

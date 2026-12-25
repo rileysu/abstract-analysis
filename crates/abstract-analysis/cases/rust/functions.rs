@@ -67,7 +67,7 @@ static HOLDER: fn() = || { //~ sloc, fn {closure}#3, in {closure}#3
 }; //~ sloc, in {closure}#3
 
 #[cfg(unix)] //~ sloc
-fn twice() {} //~ sloc, fn twice#1, in twice#1
+fn twice() {} //~ sloc, fn twice, in twice
 #[cfg(not(unix))] //~ sloc
 fn twice() {} //~ sloc, fn twice#2, in twice#2
 

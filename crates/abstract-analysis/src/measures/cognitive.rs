@@ -52,7 +52,7 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
             around.push((node.end_byte(), Around::Function(*index)));
             continue;
         }
-        let Some(construct) = language.construct(node) else {
+        let Some(construct) = language.construct(node, file.source()) else {
             continue;
         };
         let nesting = around
@@ -61,25 +61,32 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
             .take_while(|(_, around)| matches!(around, Around::Body))
             .count();
         let amount = match construct {
-            Construct::Condition | Construct::Loop | Construct::MultiwayBranch => 1 + nesting,
-            Construct::Else | Construct::LetElse | Construct::LabelledJump => 1,
+            Construct::Condition
+            | Construct::Loop
+            | Construct::MultiwayBranch
+            | Construct::ErrorHandler => 1 + nesting,
+            Construct::Elif | Construct::Else | Construct::LetElse | Construct::LabelledJump => 1,
             Construct::BooleanGroup => {
                 runs.group(node);
                 0
             }
             Construct::BooleanOperator => usize::from(runs.starts(node)),
-            // Arms and guards add nothing. An `else if` adds through its `else`, so
+            // Arms, guards and quiet decisions add nothing. An `else if` adds through its `else`, so
             // its `if` adds nothing.
             Construct::ElseIf
             | Construct::Arm
             | Construct::Guard
+            | Construct::QuietDecision
             | Construct::Comment
             | Construct::StringLiteral
             | Construct::Function
             | Construct::Closure
             | Construct::Namespace => 0,
         };
-        bodies.extend(language.body(node).map(|body| body.id()));
+        // A namespace, such as a class, only names what it holds.
+        if construct != Construct::Namespace {
+            bodies.extend(language.bodies(node).iter().flatten().map(Node::id));
+        }
         let function = around.iter().rev().find_map(|(_, around)| match around {
             Around::Function(index) => Some(*index),
             Around::Body => None,

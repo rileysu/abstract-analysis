@@ -2,6 +2,7 @@
 
 use std::{
     fs::{self, File},
+    io::{BufRead, BufReader, Read},
     path::{Path, PathBuf},
 };
 
@@ -61,7 +62,10 @@ pub(crate) fn select(
         if kind.is_dir() {
             check_gitignore(entry.path())?;
         }
-        let Some(language) = Language::of(entry.path()).filter(|_| kind.is_file()) else {
+        if !kind.is_file() {
+            continue;
+        }
+        let Some(language) = language(entry.path())? else {
             continue;
         };
         let content =
@@ -77,6 +81,21 @@ pub(crate) fn select(
         });
     }
     Ok(files)
+}
+
+/// The language of a file, from its extension, or from its `#!` line when it
+/// has none.
+fn language(path: &Path) -> Result<Option<Language>, Error> {
+    if let Some(extension) = path.extension() {
+        return Ok(Language::of_extension(extension));
+    }
+    // Longer than any `#!` line that a system runs.
+    const LONGEST: u64 = 4096;
+    let mut line = Vec::new();
+    File::open(path)
+        .and_then(|file| BufReader::new(file.take(LONGEST)).read_until(b'\n', &mut line))
+        .map_err(|source| Error::unreadable(path, source))?;
+    Ok(Language::of_shebang(&line))
 }
 
 /// The patterns as one `.gitignore` at `root` would hold them.

@@ -98,6 +98,7 @@ fn json_holds_the_sloc_of_rust_and_of_all_code_explained_by_files() {
             "uncommitted_changes": null,
             "exclude": [],
             "known_exceptions": true,
+            "warning": null,
         })
     );
 }
@@ -808,4 +809,207 @@ fn known_exceptions_can_be_turned_off() {
     ]);
 
     assert_eq!(withheld(&project.json()), [("a.rs", 2), ("a.rs", 3)]);
+}
+
+#[test]
+fn files_with_the_python_extensions_and_shebang_lines_are_analysed() {
+    let mut files_and_content = vec![
+        ("a.py", CODE_PY),
+        ("b.pyi", CODE_PY),
+        ("c.pyw", CODE_PY),
+        // A file with an extension is not read for its `#!` line.
+        ("not.txt", "#!/usr/bin/env python3\nx = 1\n"),
+        ("no_shebang", CODE_PY),
+        ("shell", "#!/bin/sh\nx=1\n"),
+        ("rust", "#!/usr/bin/env run-cargo-script\nfn main() {}\n"),
+        ("other", "#!/usr/bin/env pythonic\nx = 1\n"),
+        ("comment", "# python\nx = 1\n"),
+    ];
+    let programs = [
+        ("bin/d", "#!/usr/bin/python\n"),
+        ("bin/e", "#!/usr/bin/env python3\n"),
+        ("bin/f", "#! /usr/local/bin/python3.12 -u\n"),
+        ("bin/g", "#!/usr/bin/env -S python2.7 -u\n"),
+        ("bin/h", "#!/usr/bin/env -S LANG=C python\r\n"),
+        (".hidden", "#!/usr/bin/env python"),
+    ];
+    files_and_content.extend(programs);
+
+    let report = Project::new(&files_and_content).json();
+
+    let mut analysed = files(&report);
+    analysed.sort_unstable();
+    assert_eq!(
+        analysed,
+        [
+            ".hidden", "a.py", "b.pyi", "bin/d", "bin/e", "bin/f", "bin/g", "bin/h", "c.pyw"
+        ]
+    );
+    assert_eq!(report["languages"]["python"], report["combined"]);
+}
+
+#[test]
+fn a_file_with_no_extension_that_cannot_be_read_is_a_tool_error() {
+    // Its `#!` line could name a language that is measured.
+    let project = Project::new(&[("script", "")]);
+    lock(&project, "script");
+
+    let output = project.command().output().unwrap();
+    unlock(&project, "script");
+
+    assert_tool_error(&output, "script");
+}
+
+const CODE_PY: &str = "x = 1\n";
+
+#[test]
+fn a_python_function_is_named_by_the_names_around_it_and_starts_below_its_decorators() {
+    let body = "        a()\n".repeat(60);
+    let source = format!("class Cart:\n    @cached\n    def add(self):\n{body}        # end\n");
+    let report = Project::new(&[("shop.py", &source)]).json();
+
+    assert_eq!(
+        report["combined"]["long_function_share"]["value"]["evidence"],
+        json!([{
+            "key": { "function": { "path": "shop.py", "name": "Cart.add" } },
+            "places": [{
+                "path": "shop.py",
+                "lines": { "start": 3, "end": 63 },
+                "function": "Cart.add",
+            }],
+            "figures": [{ "kind": "sloc", "value": 61.0 }],
+        }])
+    );
+}
+
+/// Rust with a comment line and one function of 61 SLOC and CC 1, then Python
+/// with a docstring, 8 SLOC outside functions and one function of 12 SLOC, CC 11
+/// and Cognitive Complexity 55.
+fn two_languages() -> [(&'static str, String); 2] {
+    let ifs: String = (1..=10)
+        .map(|depth| format!("{}if a:\n", "    ".repeat(depth)))
+        .collect();
+    let python = format!(
+        "def tangled(a):\n    \"\"\"Docstring.\"\"\"\n{ifs}{}pass\n{}",
+        "    ".repeat(11),
+        "x = 1\n".repeat(8)
+    );
+    [
+        ("a.rs", format!("// one\n{}", function("fn long()", 61))),
+        ("b.py", python),
+    ]
+}
+
+fn project(files: &[(&str, String)]) -> Project {
+    let files: Vec<_> = files
+        .iter()
+        .map(|(path, content)| (*path, content.as_str()))
+        .collect();
+    Project::new(&files)
+}
+
+#[test]
+fn a_combined_value_applies_the_formula_to_all_code_together() {
+    let report = project(&two_languages()).json();
+
+    let number = |part: &str, metric: &str| {
+        let part = match part {
+            "combined" => &report["combined"],
+            language => &report["languages"][language],
+        };
+        part[metric]["value"]["number"]
+            .as_f64()
+            .unwrap_or_else(|| panic!("{metric}: {part}"))
+    };
+    let (rust, python) = (61f64.sqrt(), 11.0 * 12f64.sqrt());
+    for (metric, of_rust, of_python, of_both) in [
+        ("sloc", 61.0, 20.0, 81.0),
+        ("comment_ratio", 1.0 / 61.0, 1.0 / 20.0, 2.0 / 81.0),
+        ("erosion", 0.0, 1.0, python / (python + rust)),
+        ("long_function_share", 1.0, 0.0, 61.0 / 73.0),
+        ("cognitive_complexity_share", 0.0, 1.0, 12.0 / 73.0),
+    ] {
+        assert_eq!(number("rust", metric), of_rust, "{metric}");
+        assert_eq!(number("python", metric), of_python, "{metric}");
+        assert!(
+            (number("combined", metric) - of_both).abs() < 1e-12,
+            "{metric}"
+        );
+    }
+}
+
+#[test]
+fn a_parse_error_withholds_its_language_and_the_combined_values_only() {
+    let report = Project::new(&[("a.rs", CODE), ("b.py", "x = 1\ndef (:\n")]).json();
+
+    assert_eq!(withheld(&report)[0].0, "b.py");
+    for metric in report["combined"].as_object().unwrap().keys() {
+        let outcome = |part: &Value| part[metric].as_object().unwrap().clone();
+        assert!(outcome(&report["combined"]).contains_key("withheld"));
+        assert!(outcome(&report["languages"]["python"]).contains_key("withheld"));
+        assert!(!outcome(&report["languages"]["rust"]).contains_key("withheld"));
+    }
+}
+
+const WARNING: &str = "Values of different languages can be compared only roughly";
+
+#[test]
+fn output_with_2_or_more_languages_carries_a_warning_on_comparing_them() {
+    for (files, warned) in [
+        (&[("a.rs", CODE), ("b.py", CODE_PY)][..], true),
+        // A withheld language is present too.
+        (&[("a.rs", CODE), ("b.py", "def (:\n")], true),
+        (&[("a.rs", CODE), ("b.rs", CODE)], false),
+        (&[("b.py", CODE_PY)], false),
+        (&[], false),
+    ] {
+        let project = Project::new(files);
+
+        let report = project.json();
+        let output = project.command().output().unwrap();
+        let text = String::from_utf8(output.stdout).unwrap();
+
+        let expected = if warned { json!(WARNING) } else { json!(null) };
+        assert_eq!(report["warning"], expected, "{files:?}");
+        assert_eq!(text.contains(WARNING), warned, "{text}");
+    }
+}
+
+/// Uses of `lazy` as Python 3.15 writes them.
+const LAZY: &str = "\"\"\"Doc.\"\"\"
+lazy import os
+lazy from a.b import (
+    c,  # why
+)
+
+if os:
+    lazy import d
+    lazy from e import f
+else:
+    pass
+
+
+def g():
+    return c
+";
+
+#[test]
+fn lazy_before_an_import_changes_no_value() {
+    let without = LAZY.replace("lazy ", "");
+
+    let report = Project::new(&[("a.py", LAZY)]).json();
+
+    assert_eq!(report, Project::new(&[("a.py", &without)]).json());
+    assert!(report["combined"]["sloc"]["value"].is_object(), "{report}");
+}
+
+#[test]
+fn another_python_error_or_turning_exceptions_off_withholds() {
+    let other = "lazy import a\nlazy x = 1\nlazily import b\n";
+    let report = Project::new(&[("a.py", other)]).json();
+    let lines: Vec<_> = withheld(&report).iter().map(|(_, line)| *line).collect();
+    assert_eq!(lines, [2, 3]);
+
+    let off = Project::new(&[(CONFIG, "known_exceptions = false"), ("a.py", LAZY)]);
+    assert_eq!(withheld(&off.json()).len(), 4);
 }
