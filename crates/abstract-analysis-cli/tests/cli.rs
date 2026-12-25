@@ -84,6 +84,8 @@ fn json_holds_the_sloc_of_rust_and_of_all_code_explained_by_files() {
             "definition_versions": { "sloc": 1 },
             "commit": null,
             "uncommitted_changes": null,
+            "exclude": [],
+            "known_exceptions": true,
             "languages": { "rust": sloc },
             "combined": sloc,
         })
@@ -397,4 +399,112 @@ fn a_file_that_cannot_be_read_and_is_not_measured_is_not_an_error() {
     lock(&project, "secret.txt");
 
     assert_eq!(files(&project.json()), ["a.rs"]);
+}
+
+const CONFIG: &str = "abstract-analysis.toml";
+
+#[test]
+fn exclude_in_the_config_at_the_path_uses_gitignore_syntax() {
+    let project = Project::new(&[
+        (
+            CONFIG,
+            r#"exclude = ["*.min.rs", "vendor/", "gen/*.rs", "!gen/keep.rs", "/top.rs"]"#,
+        ),
+        ("a.min.rs", CODE),
+        ("deep/er/b.min.rs", CODE),
+        ("vendor/c.rs", CODE),
+        ("src/vendor/d.rs", CODE),
+        ("src/vendor.rs", CODE),
+        ("gen/e.rs", CODE),
+        ("gen/keep.rs", CODE),
+        ("top.rs", CODE),
+        ("src/top.rs", CODE),
+    ]);
+
+    let report = project.json();
+
+    assert_eq!(
+        files(&report),
+        ["gen/keep.rs", "src/top.rs", "src/vendor.rs"]
+    );
+    assert_eq!(report["combined"]["sloc"]["value"]["number"], json!(3.0));
+    assert_eq!(
+        report["exclude"],
+        json!(["*.min.rs", "vendor/", "gen/*.rs", "!gen/keep.rs", "/top.rs"])
+    );
+}
+
+#[test]
+fn a_config_above_the_path_is_not_picked_up() {
+    let outside = Project::new(&[(CONFIG, r#"exclude = ["a.rs"]"#), ("sub/a.rs", CODE)]);
+    git(outside.path(), &["init", "--quiet"]);
+
+    let report = parse(
+        &outside
+            .command()
+            .args(["sub", "--format", "json"])
+            .output()
+            .unwrap(),
+    );
+
+    assert_eq!(files(&report), ["a.rs"]);
+    assert_eq!(report["exclude"], json!([]));
+}
+
+#[test]
+fn the_config_option_replaces_the_config_at_the_path() {
+    let project = Project::new(&[
+        ("sub/abstract-analysis.toml", r#"exclude = ["a.rs"]"#),
+        (
+            "other.toml",
+            "exclude = [\"b.rs\"]\nknown_exceptions = false\n",
+        ),
+        ("sub/a.rs", CODE),
+        ("sub/b.rs", CODE),
+    ]);
+
+    let report = parse(
+        &project
+            .command()
+            .args(["sub", "--config", "other.toml", "--format", "json"])
+            .output()
+            .unwrap(),
+    );
+
+    assert_eq!(files(&report), ["a.rs"]);
+    assert_eq!(report["known_exceptions"], json!(false));
+}
+
+#[test]
+fn an_unknown_key_or_an_invalid_config_is_a_tool_error_that_names_it() {
+    for (config, named) in [
+        ("excludes = []", "excludes"),
+        ("base = \"main\"", "base"),
+        ("exclude = \"vendor/\"", "exclude"),
+        ("known_exceptions = 1", "known_exceptions"),
+        ("exclude = [", CONFIG),
+        ("exclude = [\"a{b\"]", "a{b"),
+    ] {
+        let project = Project::new(&[(CONFIG, config), ("a.rs", CODE)]);
+
+        let output = project.command().output().unwrap();
+
+        assert_tool_error(&output, named);
+    }
+}
+
+#[test]
+fn a_config_that_cannot_be_read_is_a_tool_error_that_names_it() {
+    let project = Project::new(&[(CONFIG, "")]);
+    lock(&project, CONFIG);
+    let locked = project.command().output().unwrap();
+    unlock(&project, CONFIG);
+    let missing = project
+        .command()
+        .args(["--config", "missing.toml"])
+        .output()
+        .unwrap();
+
+    assert_tool_error(&locked, CONFIG);
+    assert_tool_error(&missing, "missing.toml");
 }

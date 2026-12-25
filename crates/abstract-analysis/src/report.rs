@@ -6,7 +6,7 @@ use serde::Serialize;
 use strum::IntoEnumIterator;
 use vec1::Vec1;
 
-use crate::{language::Language, measures::FileMeasures, metrics::Metric};
+use crate::{config::Config, language::Language, measures::FileMeasures, metrics::Metric};
 
 /// Rises when a field of the JSON is removed or changes meaning.
 const SCHEMA_VERSION: u32 = 1;
@@ -20,6 +20,8 @@ pub struct Report {
     pub definition_versions: BTreeMap<Metric, u32>,
     #[serde(flatten)]
     pub revision: Revision,
+    #[serde(flatten)]
+    pub config: Config,
     /// Only the languages that have files.
     pub languages: BTreeMap<Language, LanguageReport>,
     /// All code of every language together.
@@ -29,6 +31,7 @@ pub struct Report {
 impl Report {
     pub(crate) fn new(
         revision: Revision,
+        config: Config,
         languages: &BTreeMap<Language, Vec<FileMeasures>>,
     ) -> Self {
         let all: Vec<_> = languages.values().flatten().collect();
@@ -39,6 +42,7 @@ impl Report {
                 .map(|metric| (metric, metric.definition_version()))
                 .collect(),
             revision,
+            config,
             languages: languages
                 .iter()
                 .map(|(language, files)| {
