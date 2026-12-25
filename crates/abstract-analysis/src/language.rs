@@ -85,6 +85,9 @@ pub(crate) enum Difference {
     TripleQuotedData,
     /// `&&` or `||` after a `<<` on one line, which `cccc` does not count.
     OperatorAfterHeredoc,
+    /// A run of `&&` or `||` that goes on after a redirect, which `cccc` counts
+    /// as two.
+    RedirectInRun,
     /// Syntax that adds its nesting level to Cognitive Complexity, in the
     /// header of a loop. `cccc` takes a header for inside the loop.
     LoopHeader,

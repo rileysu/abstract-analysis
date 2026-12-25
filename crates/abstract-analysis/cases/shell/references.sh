@@ -15,3 +15,7 @@ quoted() { //~ sloc, fn quoted, in quoted
         # A comment inside a string. //~ comment
     )" //~ sloc, in quoted
 } //~ sloc, in quoted
+
+redirect() { //~ sloc, fn redirect, in redirect
+    a || b 2>/dev/null || c //~ sloc, in redirect, cc +2, cog +1
+} //~ sloc, in redirect

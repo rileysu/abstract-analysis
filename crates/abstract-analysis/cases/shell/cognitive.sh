@@ -127,3 +127,14 @@ deep() { //~ sloc, fn deep, in deep
 mixed() { //~ sloc, fn mixed, in mixed
     x=${x:-$(if a; then :; fi)} //~ sloc, in mixed, cc +1, cog +1
 } //~ sloc, in mixed
+
+# A redirect or heredoc belongs to one command, so it ends no run. //~ comment
+redirects() { //~ sloc, fn redirects, in redirects
+    a && b >x && c //~ sloc, in redirects, cc +2, cog +1
+    a || b >&2 || c //~ sloc, in redirects, cc +2, cog +1
+    a && b 2>&1 && c && d //~ sloc, in redirects, cc +3, cog +1
+    a && b >x || c && d >y && e //~ sloc, in redirects, cc +4, cog +3
+    a && cat <<E && b //~ sloc, in redirects, cc +2, cog +1
+text //~ sloc, in redirects
+E //~ sloc, in redirects
+} //~ sloc, in redirects

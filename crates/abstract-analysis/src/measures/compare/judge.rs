@@ -47,6 +47,7 @@ impl Measure {
             | D::LoopOrTryElse
             | D::NullishCoalescing
             | D::LoopHeader
+            | D::RedirectInRun
             | D::RunsUnlikeTheTree => self == Self::Cognitive,
             D::LetElse
             | D::LogicalAssignment

@@ -427,6 +427,12 @@ mod tests {
         }
         assert_eq!(of("a=\"$(b \"$1\" 'c')\""), []);
         assert_eq!(of("cat <<E || return\nE"), [D::OperatorAfterHeredoc]);
+        for split in ["a && b >c && d", "a || b && c 2>&1 && d"] {
+            assert_eq!(of(split), [D::RedirectInRun], "{split}");
+        }
+        for whole in ["a && b >c || d", "a >b && c && d", "a && { b && c; } >d"] {
+            assert_eq!(of(whole), [], "{whole}");
+        }
     }
 
     #[test]

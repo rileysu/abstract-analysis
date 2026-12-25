@@ -18,10 +18,12 @@ pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
         // `-a` and `-o` are test operators, as `-eq` is.
         Construct::BooleanOperator => &["&&", "||", "test_operator"],
         // What joins commands, and what boolean operators make in `[ ]`, `[[ ]]`
-        // and arithmetic. `heredoc_redirect` holds the `&&` after a `<<`.
+        // and arithmetic. `heredoc_redirect` holds the `&&` after a `<<`, and
+        // `redirected_statement` every command before the redirect of the last.
         Construct::BooleanGroup => &[
             "list",
             "heredoc_redirect",
+            "redirected_statement",
             "binary_expression",
             "unary_expression",
             "parenthesized_expression",
@@ -182,6 +184,8 @@ pub(super) fn bodies<'tree>(node: Node<'tree>) -> Vec<Node<'tree>> {
             .named_children(&mut cursor)
             .filter(|child| child.kind() == "case_item")
             .collect(),
+        // The grammar calls the command that is redirected a body.
+        "redirected_statement" => Vec::new(),
         _ => node.child_by_field_name("body").into_iter().collect(),
     }
 }
@@ -229,8 +233,25 @@ pub(super) fn differences(node: Node, source: &[u8]) -> Vec<Difference> {
             vec![Difference::BlankLineInString]
         }
         "heredoc_redirect" => heredoc_differences(node, source),
+        "redirected_statement" if is_in_run(node) => vec![Difference::RedirectInRun],
         _ => Vec::new(),
     }
+}
+
+/// Whether the operator before a redirect is also the one after it.
+#[cfg(test)]
+fn is_in_run(redirected: Node) -> bool {
+    let before = redirected.child_by_field_name("body").and_then(joiner);
+    before.is_some() && before == redirected.parent().and_then(joiner)
+}
+
+/// The operator that joins the last command of a list to those before it.
+#[cfg(test)]
+fn joiner<'tree>(list: Node<'tree>) -> Option<&'tree str> {
+    let mut cursor = list.walk();
+    list.children(&mut cursor)
+        .map(|child| child.kind())
+        .find(|kind| matches!(*kind, "&&" | "||"))
 }
 
 /// Whether a `case` arm has more than one pattern.
@@ -418,7 +439,6 @@ pub(super) const IGNORED: &[&str] = &[
     "process_substitution",
     "program",
     "readonly",
-    "redirected_statement",
     "regex",
     "select",
     "simple_expansion",
