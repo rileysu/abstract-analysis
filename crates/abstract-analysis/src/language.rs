@@ -318,9 +318,14 @@ fn holds_a_blank_line(node: Node, source: &[u8]) -> bool {
     lines.any(|line| line.trim_ascii().is_empty())
 }
 
-/// The source of a node, with each run of whitespace as one space.
+/// The source of a node, on one line.
 fn text_on_one_line(node: Node, source: &[u8]) -> String {
-    let words: Vec<_> = String::from_utf8_lossy(&source[node.byte_range()])
+    on_one_line(&source[node.byte_range()])
+}
+
+/// The source with each run of whitespace as one space.
+fn on_one_line(source: &[u8]) -> String {
+    let words: Vec<_> = String::from_utf8_lossy(source)
         .split_whitespace()
         .map(str::to_owned)
         .collect();

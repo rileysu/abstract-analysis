@@ -5,7 +5,7 @@ use std::{ffi::OsStr, iter};
 
 use tree_sitter::Node;
 
-use super::{Construct, Name, text_on_one_line};
+use super::{Construct, Name, on_one_line, text_on_one_line};
 #[cfg(test)]
 use super::{Difference, holds_a_blank_line};
 
@@ -288,9 +288,35 @@ pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
         .named_children(&mut cursor)
         .find(|argument| matches!(argument.kind(), "string" | "template_string"))?;
     Some(Name {
-        text: format!("{}({})", text(callee), text(title)),
+        text: format!("{}({})", callee_text(callee, source), text(title)),
         separator: " > ",
     })
+}
+
+/// The source of what is called, without the arguments of the calls in it. Those
+/// can hold whole functions, and a change to one must not rename another.
+fn callee_text(callee: Node, source: &[u8]) -> String {
+    let mut left_out = Vec::new();
+    let mut cursor = callee.walk();
+    let mut unread = vec![callee];
+    while let Some(node) = unread.pop() {
+        let arguments = node.child_by_field_name("arguments");
+        left_out.extend(arguments.map(|arguments| arguments.byte_range()));
+        unread.extend(
+            node.children(&mut cursor)
+                .filter(|child| Some(*child) != arguments),
+        );
+    }
+    left_out.sort_by_key(|arguments| arguments.start);
+    let mut text = Vec::new();
+    let mut copied = callee.start_byte();
+    for arguments in left_out {
+        text.extend(&source[copied..arguments.start]);
+        text.extend(b"()");
+        copied = arguments.end;
+    }
+    text.extend(&source[copied..callee.end_byte()]);
+    on_one_line(&text)
 }
 
 #[cfg(test)]

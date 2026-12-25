@@ -70,3 +70,13 @@ function spread( //~ sloc, fn spread, in spread
         function inside() { if (a) {} } //~ sloc, fn spread.inside, in spread.inside, cc +1, cog +1
     }) //~ sloc, in spread
 } //~ sloc, in spread
+
+// A name leaves out the arguments of every earlier call, which are other code. //~ comment
+select("g").on("over", () => { //~ sloc, fn select().on("over"), in select().on("over")
+    first(1) //~ sloc, in select().on("over")
+}).on("out", () => { //~ sloc, fn select().on().on("out"), in select().on("over")
+    second(2) //~ sloc, in select().on().on("out")
+}) //~ sloc, in select().on().on("out")
+test.each([[1, 2]])("adds", () => {}) //~ sloc, fn test.each()("adds"), in test.each()("adds")
+test.each`table ${1}`("removes", () => {}) //~ sloc, fn test.each()("removes"), in test.each()("removes")
+new Shop(1).on("sale", () => {}) //~ sloc, fn new Shop().on("sale"), in new Shop().on("sale")
