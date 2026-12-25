@@ -1,56 +1,143 @@
-use tree_sitter::Node;
+use std::ffi::OsStr;
 
-use super::{Construct, Name};
+use tree_sitter::{Language as Grammar, Node};
+
+use super::{Construct, Name, Syntax};
 #[cfg(test)]
 use super::{Difference, holds_a_blank_line};
 
-pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
-    match construct {
-        Construct::Comment => &["comment", "string", "concatenated_string"],
-        Construct::Function => &["function_definition"],
-        Construct::Closure => &["lambda"],
-        Construct::Namespace => &["class_definition"],
-        Construct::Condition => &["if_statement", "conditional_expression"],
-        Construct::Elif => &["elif_clause"],
-        Construct::Else => &["else_clause"],
-        Construct::Loop => &["for_statement", "while_statement"],
-        Construct::MultiwayBranch => &["match_statement"],
-        Construct::Arm => &["case_clause"],
-        Construct::Guard => &["if_clause"],
-        Construct::ErrorHandler => &["except_clause"],
-        Construct::QuietDecision => &["for_in_clause", "if_clause"],
-        Construct::BooleanOperator => &["and", "or"],
-        Construct::BooleanGroup => &["boolean_operator", "parenthesized_expression"],
-        Construct::StringLiteral => &["string", "concatenated_string"],
-        Construct::ElseIf | Construct::LetElse | Construct::LabelledJump => &[],
-    }
-}
+pub(super) struct Python;
 
-pub(super) fn fits(node: Node, construct: Construct, source: &[u8]) -> bool {
-    match construct {
-        // The grammar reads a `#!` line as a comment, and it is source.
-        Construct::Comment if node.kind() == "comment" => {
-            node.start_byte() > 0 || !source.starts_with(b"#!")
+impl Syntax for Python {
+    fn extensions(&self) -> &'static [&'static str] {
+        &["py", "pyi", "pyw"]
+    }
+
+    fn runs(&self, program: &str) -> bool {
+        // With any version, such as `python3.12`.
+        program.trim_end_matches(|end: char| end.is_ascii_digit() || end == '.') == "python"
+    }
+
+    fn grammar(&self, _extension: Option<&OsStr>) -> Grammar {
+        tree_sitter_python::LANGUAGE.into()
+    }
+
+    fn node_names(&self, construct: Construct) -> &'static [&'static str] {
+        match construct {
+            Construct::Comment => &["comment", "string", "concatenated_string"],
+            Construct::Function => &["function_definition"],
+            Construct::Closure => &["lambda"],
+            Construct::Namespace => &["class_definition"],
+            Construct::Condition => &["if_statement", "conditional_expression"],
+            Construct::Elif => &["elif_clause"],
+            Construct::Else => &["else_clause"],
+            Construct::Loop => &["for_statement", "while_statement"],
+            Construct::MultiwayBranch => &["match_statement"],
+            Construct::Arm => &["case_clause"],
+            Construct::Guard => &["if_clause"],
+            Construct::ErrorHandler => &["except_clause"],
+            Construct::QuietDecision => &["for_in_clause", "if_clause"],
+            Construct::BooleanOperator => &["and", "or"],
+            Construct::BooleanGroup => &["boolean_operator", "parenthesized_expression"],
+            Construct::StringLiteral => &["string", "concatenated_string"],
+            Construct::ElseIf | Construct::LetElse | Construct::LabelledJump => &[],
         }
-        Construct::Comment => is_docstring(node, source),
-        // The keyword has the same name.
-        Construct::Closure => node.is_named(),
-        Construct::Arm => !is_catch_all(node),
-        // An `if` clause guards an arm or filters a comprehension.
-        Construct::Guard => is_in_case(node),
-        Construct::QuietDecision => !is_in_case(node),
-        _ => true,
     }
-}
 
-/// The one known exception is the word `lazy` of Python 3.15 before `import`
-/// or `from`.
-pub(super) fn is_known_exception(error: Node, tokens: &[Node], source: &[u8]) -> bool {
-    let at = tokens.partition_point(|token| token.start_byte() < error.start_byte());
-    &source[error.byte_range()] == b"lazy"
-        && tokens
-            .get(at + 1)
-            .is_some_and(|next| matches!(&source[next.byte_range()], b"import" | b"from"))
+    /// The one known exception is the word `lazy` of Python 3.15 before `import`
+    /// or `from`.
+    fn is_known_exception(&self, error: Node, tokens: &[Node], source: &[u8]) -> bool {
+        let at = tokens.partition_point(|token| token.start_byte() < error.start_byte());
+        &source[error.byte_range()] == b"lazy"
+            && tokens
+                .get(at + 1)
+                .is_some_and(|next| matches!(&source[next.byte_range()], b"import" | b"from"))
+    }
+
+    fn fits(&self, node: Node, construct: Construct, source: &[u8]) -> bool {
+        match construct {
+            // The grammar reads a `#!` line as a comment, and it is source.
+            Construct::Comment if node.kind() == "comment" => {
+                node.start_byte() > 0 || !source.starts_with(b"#!")
+            }
+            Construct::Comment => is_docstring(node, source),
+            // The keyword has the same name.
+            Construct::Closure => node.is_named(),
+            Construct::Arm => !is_catch_all(node),
+            // An `if` clause guards an arm or filters a comprehension.
+            Construct::Guard => is_in_case(node),
+            Construct::QuietDecision => !is_in_case(node),
+            _ => true,
+        }
+    }
+
+    fn bodies<'tree>(&self, node: Node<'tree>) -> Vec<Node<'tree>> {
+        let child = |index| {
+            let mut cursor = node.walk();
+            node.named_children(&mut cursor)
+                .filter(|child| child.kind() != "comment")
+                .nth(index)
+        };
+        let body = match node.kind() {
+            // Its values, on each side of the condition.
+            "conditional_expression" => return child(0).into_iter().chain(child(2)).collect(),
+            "if_statement" | "elif_clause" => node.child_by_field_name("consequence"),
+            "except_clause" => {
+                let mut cursor = node.walk();
+                node.named_children(&mut cursor)
+                    .find(|child| child.kind() == "block")
+            }
+            _ => node.child_by_field_name("body"),
+        };
+        Vec::from_iter(body)
+    }
+
+    fn name(&self, node: Node, source: &[u8]) -> Option<Name> {
+        // A lambda has no name.
+        let name = node.child_by_field_name("name")?;
+        Some(Name {
+            text: String::from_utf8_lossy(&source[name.byte_range()]).into_owned(),
+            separator: ".",
+        })
+    }
+
+    #[cfg(test)]
+    fn differences(&self, node: Node, source: &[u8]) -> Vec<Difference> {
+        let parent_is = |kinds: &[&str]| {
+            node.parent()
+                .is_some_and(|parent| kinds.contains(&parent.kind()))
+        };
+        let difference = match node.kind() {
+            "if_clause" if is_in_case(node) => Some(Difference::Guard),
+            "for_in_clause" => Some(Difference::Comprehension),
+            "else_clause" if parent_is(&["for_statement", "while_statement", "try_statement"]) => {
+                Some(Difference::LoopOrTryElse)
+            }
+            _ => None,
+        };
+        let mut found = Vec::from_iter(difference);
+        if node.kind() == "string" {
+            found.extend(string_differences(node, source));
+        }
+        found
+    }
+
+    #[cfg(test)]
+    fn called<'tree>(&self, node: Node<'tree>) -> Option<Node<'tree>> {
+        if node.kind() != "call" {
+            return None;
+        }
+        let function = node.child_by_field_name("function")?;
+        match function.kind() {
+            "attribute" => function.child_by_field_name("attribute"),
+            _ => Some(function),
+        }
+    }
+
+    #[cfg(test)]
+    fn ignored_node_names(&self) -> &'static [&'static str] {
+        IGNORED
+    }
 }
 
 /// Whether a string is the first statement of a module, class or function. A
@@ -125,58 +212,6 @@ fn is_catch_all(case: Node) -> bool {
     patterns == 1
 }
 
-pub(super) fn bodies(node: Node) -> [Option<Node>; 2] {
-    let child = |index| {
-        let mut cursor = node.walk();
-        node.named_children(&mut cursor)
-            .filter(|child| child.kind() != "comment")
-            .nth(index)
-    };
-    match node.kind() {
-        // Its values, on each side of the condition.
-        "conditional_expression" => [child(0), child(2)],
-        "if_statement" | "elif_clause" => [node.child_by_field_name("consequence"), None],
-        "except_clause" => {
-            let mut cursor = node.walk();
-            let block = node
-                .named_children(&mut cursor)
-                .find(|child| child.kind() == "block");
-            [block, None]
-        }
-        _ => [node.child_by_field_name("body"), None],
-    }
-}
-
-pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
-    // A lambda has no name.
-    let name = node.child_by_field_name("name")?;
-    Some(Name {
-        text: String::from_utf8_lossy(&source[name.byte_range()]).into_owned(),
-        separator: ".",
-    })
-}
-
-#[cfg(test)]
-pub(super) fn differences(node: Node, source: &[u8]) -> Vec<Difference> {
-    let parent_is = |kinds: &[&str]| {
-        node.parent()
-            .is_some_and(|parent| kinds.contains(&parent.kind()))
-    };
-    let difference = match node.kind() {
-        "if_clause" if is_in_case(node) => Some(Difference::Guard),
-        "for_in_clause" => Some(Difference::Comprehension),
-        "else_clause" if parent_is(&["for_statement", "while_statement", "try_statement"]) => {
-            Some(Difference::LoopOrTryElse)
-        }
-        _ => None,
-    };
-    let mut found = Vec::from_iter(difference);
-    if node.kind() == "string" {
-        found.extend(string_differences(node, source));
-    }
-    found
-}
-
 #[cfg(test)]
 fn string_differences(string: Node, source: &[u8]) -> Vec<Difference> {
     let mut found = Vec::new();
@@ -212,19 +247,7 @@ fn string_differences(string: Node, source: &[u8]) -> Vec<Difference> {
 }
 
 #[cfg(test)]
-pub(super) fn called(node: Node) -> Option<Node> {
-    if node.kind() != "call" {
-        return None;
-    }
-    let function = node.child_by_field_name("function")?;
-    match function.kind() {
-        "attribute" => function.child_by_field_name("attribute"),
-        _ => Some(function),
-    }
-}
-
-#[cfg(test)]
-pub(super) const IGNORED: &[&str] = &[
+const IGNORED: &[&str] = &[
     "!=",
     "%",
     "%=",

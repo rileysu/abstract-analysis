@@ -140,7 +140,7 @@ struct Scope {
 }
 
 fn find(file: &ParsedFile) -> Vec<Found> {
-    let language = file.language();
+    let syntax = file.syntax();
     let mut scopes: Vec<Scope> = Vec::new();
     let mut found: Vec<Found> = Vec::new();
     for node in nodes(file) {
@@ -148,7 +148,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
             .pop_if(|scope| scope.end_byte <= node.start_byte())
             .is_some()
         {}
-        let Some(construct) = language.construct(node, file.source()) else {
+        let Some(construct) = syntax.construct(node, file.source()) else {
             continue;
         };
         // A function is not yet around what comes before its signature.
@@ -181,8 +181,8 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 }
                 continue;
             }
-            Construct::Namespace => (language.name(node, file.source()), false),
-            Construct::Function => (language.name(node, file.source()), true),
+            Construct::Namespace => (syntax.name(node, file.source()), false),
+            Construct::Function => (syntax.name(node, file.source()), true),
             Construct::Closure => {
                 let inside_named = around
                     .clone()
@@ -190,13 +190,13 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 if inside_named {
                     continue;
                 }
-                (language.name(node, file.source()), true)
+                (syntax.name(node, file.source()), true)
             }
         };
         let mut start_byte = node.start_byte();
         let scored = scored.then_some(found.len());
         if scored.is_some() {
-            let signature = language.signature_start(node);
+            let signature = syntax.signature_start(node);
             start_byte = signature.start_byte();
             let names = around.clone().filter_map(|scope| scope.name.as_ref());
             found.push(Found {

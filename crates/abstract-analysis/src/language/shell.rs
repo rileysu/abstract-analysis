@@ -1,65 +1,194 @@
-use tree_sitter::Node;
+use std::ffi::OsStr;
 
-use super::{Construct, Name};
+use tree_sitter::{Language as Grammar, Node};
+
+use super::{Construct, Name, Syntax};
 #[cfg(test)]
 use super::{Difference, holds_a_blank_line};
 
-pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
-    match construct {
-        Construct::Comment => &["comment"],
-        Construct::Function => &["function_definition"],
-        Construct::Condition => &["if_statement", "ternary_expression"],
-        Construct::Elif => &["elif_clause"],
-        Construct::Else => &["else_clause"],
-        // `select` is a `for_statement`, and `until` a `while_statement`.
-        Construct::Loop => &["for_statement", "c_style_for_statement", "while_statement"],
-        Construct::MultiwayBranch => &["case_statement"],
-        Construct::Arm => &["case_item"],
-        // `-a` and `-o` are test operators, as `-eq` is.
-        Construct::BooleanOperator => &["&&", "||", "test_operator"],
-        // What joins commands, and what boolean operators make in `[ ]`, `[[ ]]`
-        // and arithmetic. `heredoc_redirect` holds the `&&` after a `<<`, and
-        // `redirected_statement` every command before the redirect of the last.
-        Construct::BooleanGroup => &[
-            "list",
-            "heredoc_redirect",
-            "redirected_statement",
-            "binary_expression",
-            "unary_expression",
-            "parenthesized_expression",
-        ],
-        // `break` and `continue` are commands.
-        Construct::LabelledJump => &["command"],
-        Construct::StringLiteral => &["string", "raw_string", "ansi_c_string", "translated_string"],
-        Construct::Closure
-        | Construct::Namespace
-        | Construct::ElseIf
-        | Construct::LetElse
-        | Construct::Guard
-        | Construct::ErrorHandler
-        | Construct::QuietDecision => &[],
-    }
-}
+/// Bash and POSIX sh.
+pub(super) struct Shell;
 
-pub(super) fn fits(node: Node, construct: Construct, source: &[u8]) -> bool {
-    match construct {
-        // The grammar reads a `#!` line as a comment, and it is source.
-        Construct::Comment => node.start_byte() > 0 || !source.starts_with(b"#!"),
-        Construct::Arm => !is_catch_all(node, source) && !shares_next_body(node),
-        // The other test operators, and a unary `-a` or `-o`, join nothing.
-        Construct::BooleanOperator if node.kind() == "test_operator" => {
-            matches!(&source[node.byte_range()], b"-a" | b"-o")
-                && node
-                    .parent()
-                    .is_some_and(|parent| parent.kind() == "binary_expression")
+impl Syntax for Shell {
+    fn extensions(&self) -> &'static [&'static str] {
+        &["sh", "bash"]
+    }
+
+    fn runs(&self, program: &str) -> bool {
+        matches!(program, "sh" | "bash" | "dash")
+    }
+
+    fn grammar(&self, _extension: Option<&OsStr>) -> Grammar {
+        tree_sitter_bash::LANGUAGE.into()
+    }
+
+    fn node_names(&self, construct: Construct) -> &'static [&'static str] {
+        match construct {
+            Construct::Comment => &["comment"],
+            Construct::Function => &["function_definition"],
+            Construct::Condition => &["if_statement", "ternary_expression"],
+            Construct::Elif => &["elif_clause"],
+            Construct::Else => &["else_clause"],
+            // `select` is a `for_statement`, and `until` a `while_statement`.
+            Construct::Loop => &["for_statement", "c_style_for_statement", "while_statement"],
+            Construct::MultiwayBranch => &["case_statement"],
+            Construct::Arm => &["case_item"],
+            // `-a` and `-o` are test operators, as `-eq` is.
+            Construct::BooleanOperator => &["&&", "||", "test_operator"],
+            // What joins commands, and what boolean operators make in `[ ]`, `[[ ]]`
+            // and arithmetic. `heredoc_redirect` holds the `&&` after a `<<`, and
+            // `redirected_statement` every command before the redirect of the last.
+            Construct::BooleanGroup => &[
+                "list",
+                "heredoc_redirect",
+                "redirected_statement",
+                "binary_expression",
+                "unary_expression",
+                "parenthesized_expression",
+            ],
+            // `break` and `continue` are commands.
+            Construct::LabelledJump => &["command"],
+            Construct::StringLiteral => {
+                &["string", "raw_string", "ansi_c_string", "translated_string"]
+            }
+            Construct::Closure
+            | Construct::Namespace
+            | Construct::ElseIf
+            | Construct::LetElse
+            | Construct::Guard
+            | Construct::ErrorHandler
+            | Construct::QuietDecision => &[],
         }
-        Construct::BooleanGroup => match node.kind() {
-            "binary_expression" => is_boolean(node, source) || is_in_test(node),
-            "unary_expression" => is_in_test(node) && !is_negated_group(node, source),
+    }
+
+    fn fits(&self, node: Node, construct: Construct, source: &[u8]) -> bool {
+        match construct {
+            // The grammar reads a `#!` line as a comment, and it is source.
+            Construct::Comment => node.start_byte() > 0 || !source.starts_with(b"#!"),
+            Construct::Arm => !is_catch_all(node, source) && !shares_next_body(node),
+            // The other test operators, and a unary `-a` or `-o`, join nothing.
+            Construct::BooleanOperator if node.kind() == "test_operator" => {
+                matches!(&source[node.byte_range()], b"-a" | b"-o")
+                    && node
+                        .parent()
+                        .is_some_and(|parent| parent.kind() == "binary_expression")
+            }
+            Construct::BooleanGroup => match node.kind() {
+                "binary_expression" => is_boolean(node, source) || is_in_test(node),
+                "unary_expression" => is_in_test(node) && !is_negated_group(node, source),
+                _ => true,
+            },
+            Construct::LabelledJump => is_jump_outwards(node, source),
             _ => true,
-        },
-        Construct::LabelledJump => is_jump_outwards(node, source),
-        _ => true,
+        }
+    }
+
+    /// `-a` and `-o` are nodes of one kind, so only their text tells them apart.
+    fn operator<'tree>(&self, node: Node<'tree>, source: &[u8]) -> &'tree str {
+        match &source[node.byte_range()] {
+            b"-a" => "-a",
+            b"-o" => "-o",
+            _ => node.kind(),
+        }
+    }
+
+    fn bodies<'tree>(&self, node: Node<'tree>) -> Vec<Node<'tree>> {
+        let mut cursor = node.walk();
+        match node.kind() {
+            // Its values, on each side of the condition.
+            "ternary_expression" => {
+                // The grammar reads `a ? b : c ? d : e` from the left, and shell
+                // from the right. A ternary that is a condition here is in truth
+                // around this one, so counting it as nested gives the same total.
+                let condition = node
+                    .child_by_field_name("condition")
+                    .filter(|condition| condition.kind() == "ternary_expression");
+                condition
+                    .into_iter()
+                    .chain(node.child_by_field_name("consequence"))
+                    .chain(node.child_by_field_name("alternative"))
+                    .collect()
+            }
+            // The commands after `then`, which no node holds together.
+            "if_statement" | "elif_clause" => node
+                .children(&mut cursor)
+                .skip_while(|child| child.kind() != "then")
+                .filter(|child| {
+                    child.is_named() && !matches!(child.kind(), "elif_clause" | "else_clause")
+                })
+                .collect(),
+            // Its commands or arms.
+            "else_clause" => node.named_children(&mut cursor).collect(),
+            "case_statement" => node
+                .named_children(&mut cursor)
+                .filter(|child| child.kind() == "case_item")
+                .collect(),
+            // The grammar calls the command that is redirected a body.
+            "redirected_statement" => Vec::new(),
+            _ => node.child_by_field_name("body").into_iter().collect(),
+        }
+    }
+
+    fn name(&self, node: Node, source: &[u8]) -> Option<Name> {
+        let name = node.child_by_field_name("name")?;
+        Some(Name {
+            text: String::from_utf8_lossy(&source[name.byte_range()]).into_owned(),
+            separator: ".",
+        })
+    }
+
+    #[cfg(test)]
+    fn differences(&self, node: Node, source: &[u8]) -> Vec<Difference> {
+        let text = &source[node.byte_range()];
+        let is_quoted = || is_in_quoted_substitution(node);
+        // `scc` takes a backslash before a quote for an escape in every string, and
+        // pairs the quotes of a string without regard to a `$( )` inside it.
+        let is_misread = match node.kind() {
+            "raw_string" => {
+                text.ends_with(b"\\'")
+                    || (text.contains(&b'"') || text.contains(&b'#')) && is_quoted()
+            }
+            "string" => text.contains(&b'#') && is_quoted(),
+            "comment" => is_quoted(),
+            _ => false,
+        };
+        let is_after_heredoc = matches!(node.kind(), "&&" | "||")
+            && node
+                .parent()
+                .is_some_and(|parent| parent.kind() == "heredoc_redirect");
+        match node.kind() {
+            _ if is_misread => vec![Difference::MisreadByScc],
+            _ if is_after_heredoc => vec![Difference::OperatorAfterHeredoc],
+            "test_operator" if self.fits(node, Construct::BooleanOperator, source) => {
+                vec![Difference::TestConnective]
+            }
+            "case_item"
+                if shares_next_body(node) || is_catch_all(node, source) && holds_a_bar(node) =>
+            {
+                vec![Difference::SharedCaseBody]
+            }
+            "string" | "raw_string" | "ansi_c_string" | "translated_string"
+                if holds_a_blank_line(node, source) =>
+            {
+                vec![Difference::BlankLineInString]
+            }
+            "heredoc_redirect" => heredoc_differences(node, source),
+            "redirected_statement" if is_in_run(node) => vec![Difference::RedirectInRun],
+            _ => Vec::new(),
+        }
+    }
+
+    #[cfg(test)]
+    fn called<'tree>(&self, node: Node<'tree>) -> Option<Node<'tree>> {
+        if node.kind() != "command" {
+            return None;
+        }
+        node.child_by_field_name("name")
+    }
+
+    #[cfg(test)]
+    fn ignored_node_names(&self) -> &'static [&'static str] {
+        IGNORED
     }
 }
 
@@ -144,100 +273,6 @@ fn shares_next_body(arm: Node) -> bool {
             .all(|child| child.is_extra() || patterns.contains(&child))
 }
 
-/// `-a` and `-o` are nodes of one kind, so only their text tells them apart.
-pub(super) fn operator<'tree>(node: Node<'tree>, source: &[u8]) -> &'tree str {
-    match &source[node.byte_range()] {
-        b"-a" => "-a",
-        b"-o" => "-o",
-        _ => node.kind(),
-    }
-}
-
-pub(super) fn bodies<'tree>(node: Node<'tree>) -> Vec<Node<'tree>> {
-    let mut cursor = node.walk();
-    match node.kind() {
-        // Its values, on each side of the condition.
-        "ternary_expression" => {
-            // The grammar reads `a ? b : c ? d : e` from the left, and shell
-            // from the right. A ternary that is a condition here is in truth
-            // around this one, so counting it as nested gives the same total.
-            let condition = node
-                .child_by_field_name("condition")
-                .filter(|condition| condition.kind() == "ternary_expression");
-            condition
-                .into_iter()
-                .chain(node.child_by_field_name("consequence"))
-                .chain(node.child_by_field_name("alternative"))
-                .collect()
-        }
-        // The commands after `then`, which no node holds together.
-        "if_statement" | "elif_clause" => node
-            .children(&mut cursor)
-            .skip_while(|child| child.kind() != "then")
-            .filter(|child| {
-                child.is_named() && !matches!(child.kind(), "elif_clause" | "else_clause")
-            })
-            .collect(),
-        // Its commands or arms.
-        "else_clause" => node.named_children(&mut cursor).collect(),
-        "case_statement" => node
-            .named_children(&mut cursor)
-            .filter(|child| child.kind() == "case_item")
-            .collect(),
-        // The grammar calls the command that is redirected a body.
-        "redirected_statement" => Vec::new(),
-        _ => node.child_by_field_name("body").into_iter().collect(),
-    }
-}
-
-pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
-    let name = node.child_by_field_name("name")?;
-    Some(Name {
-        text: String::from_utf8_lossy(&source[name.byte_range()]).into_owned(),
-        separator: ".",
-    })
-}
-
-#[cfg(test)]
-pub(super) fn differences(node: Node, source: &[u8]) -> Vec<Difference> {
-    let text = &source[node.byte_range()];
-    let is_quoted = || is_in_quoted_substitution(node);
-    // `scc` takes a backslash before a quote for an escape in every string, and
-    // pairs the quotes of a string without regard to a `$( )` inside it.
-    let is_misread = match node.kind() {
-        "raw_string" => {
-            text.ends_with(b"\\'") || (text.contains(&b'"') || text.contains(&b'#')) && is_quoted()
-        }
-        "string" => text.contains(&b'#') && is_quoted(),
-        "comment" => is_quoted(),
-        _ => false,
-    };
-    let is_after_heredoc = matches!(node.kind(), "&&" | "||")
-        && node
-            .parent()
-            .is_some_and(|parent| parent.kind() == "heredoc_redirect");
-    match node.kind() {
-        _ if is_misread => vec![Difference::MisreadByScc],
-        _ if is_after_heredoc => vec![Difference::OperatorAfterHeredoc],
-        "test_operator" if fits(node, Construct::BooleanOperator, source) => {
-            vec![Difference::TestConnective]
-        }
-        "case_item"
-            if shares_next_body(node) || is_catch_all(node, source) && holds_a_bar(node) =>
-        {
-            vec![Difference::SharedCaseBody]
-        }
-        "string" | "raw_string" | "ansi_c_string" | "translated_string"
-            if holds_a_blank_line(node, source) =>
-        {
-            vec![Difference::BlankLineInString]
-        }
-        "heredoc_redirect" => heredoc_differences(node, source),
-        "redirected_statement" if is_in_run(node) => vec![Difference::RedirectInRun],
-        _ => Vec::new(),
-    }
-}
-
 /// Whether the operator before a redirect is also the one after it.
 #[cfg(test)]
 fn is_in_run(redirected: Node) -> bool {
@@ -300,15 +335,7 @@ fn heredoc_differences(redirect: Node, source: &[u8]) -> Vec<Difference> {
 }
 
 #[cfg(test)]
-pub(super) fn called(node: Node) -> Option<Node> {
-    if node.kind() != "command" {
-        return None;
-    }
-    node.child_by_field_name("name")
-}
-
-#[cfg(test)]
-pub(super) const IGNORED: &[&str] = &[
+const IGNORED: &[&str] = &[
     "!",
     "!=",
     "\"",

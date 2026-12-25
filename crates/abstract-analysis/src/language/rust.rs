@@ -1,27 +1,168 @@
-use tree_sitter::Node;
+use std::ffi::OsStr;
 
-use super::{Construct, Language, Name, text_on_one_line};
+use tree_sitter::{Language as Grammar, Node};
+
+use super::{Construct, Name, Syntax, text_on_one_line};
 #[cfg(test)]
 use super::{Difference, holds_a_blank_line};
 
-pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
-    match construct {
-        Construct::Comment => &["line_comment", "block_comment"],
-        Construct::Function => &["function_item"],
-        Construct::Closure => &["closure_expression"],
-        Construct::Namespace => &["impl_item", "mod_item", "trait_item"],
-        Construct::Condition | Construct::ElseIf => &["if_expression"],
-        Construct::Else => &["else_clause"],
-        Construct::Loop => &["for_expression", "while_expression", "loop_expression"],
-        Construct::MultiwayBranch => &["match_expression"],
-        Construct::Arm => &["match_arm"],
-        Construct::Guard => &["match_pattern"],
-        Construct::BooleanOperator => &["&&", "||"],
-        Construct::BooleanGroup => &["binary_expression", "let_chain", "parenthesized_expression"],
-        Construct::LetElse => &["let_declaration"],
-        Construct::Elif | Construct::ErrorHandler | Construct::QuietDecision => &[],
-        Construct::LabelledJump => &["break_expression", "continue_expression"],
-        Construct::StringLiteral => &["string_literal", "raw_string_literal"],
+pub(super) struct Rust;
+
+impl Syntax for Rust {
+    fn extensions(&self) -> &'static [&'static str] {
+        &["rs"]
+    }
+
+    fn runs(&self, _program: &str) -> bool {
+        false
+    }
+
+    fn grammar(&self, _extension: Option<&OsStr>) -> Grammar {
+        tree_sitter_rust::LANGUAGE.into()
+    }
+
+    fn node_names(&self, construct: Construct) -> &'static [&'static str] {
+        match construct {
+            Construct::Comment => &["line_comment", "block_comment"],
+            Construct::Function => &["function_item"],
+            Construct::Closure => &["closure_expression"],
+            Construct::Namespace => &["impl_item", "mod_item", "trait_item"],
+            Construct::Condition | Construct::ElseIf => &["if_expression"],
+            Construct::Else => &["else_clause"],
+            Construct::Loop => &["for_expression", "while_expression", "loop_expression"],
+            Construct::MultiwayBranch => &["match_expression"],
+            Construct::Arm => &["match_arm"],
+            Construct::Guard => &["match_pattern"],
+            Construct::BooleanOperator => &["&&", "||"],
+            Construct::BooleanGroup => {
+                &["binary_expression", "let_chain", "parenthesized_expression"]
+            }
+            Construct::LetElse => &["let_declaration"],
+            Construct::Elif | Construct::ErrorHandler | Construct::QuietDecision => &[],
+            Construct::LabelledJump => &["break_expression", "continue_expression"],
+            Construct::StringLiteral => &["string_literal", "raw_string_literal"],
+        }
+    }
+
+    /// The one known exception is a macro named after a primitive type, such as
+    /// `str![...]`, whose brackets hold only string literals or nothing. The grammar
+    /// puts either the name or the `!` in an `ERROR` node.
+    fn is_known_exception(&self, error: Node, tokens: &[Node], source: &[u8]) -> bool {
+        let text = |token: &Node| &source[token.byte_range()];
+        let is_name = |token: &Node| PRIMITIVE_TYPES.contains(&text(token));
+        let at = tokens.partition_point(|token| token.start_byte() < error.start_byte());
+        let bang = match text(&error) {
+            b"!" if at.checked_sub(1).is_some_and(|name| is_name(&tokens[name])) => at,
+            _ if is_name(&error) => at + 1,
+            _ => return false,
+        };
+        tokens.get(bang).is_some_and(|token| text(token) == b"!")
+            && holds_only_strings(&tokens[bang + 1..], source)
+    }
+
+    fn fits(&self, node: Node, construct: Construct, _source: &[u8]) -> bool {
+        let after_else = || {
+            node.parent()
+                .is_some_and(|parent| parent.kind() == "else_clause")
+        };
+        match construct {
+            Construct::Condition => !after_else(),
+            Construct::ElseIf => after_else(),
+            Construct::Arm => node.parent().is_some_and(|block| !is_free(node, block)),
+            Construct::Guard => node.child_by_field_name("condition").is_some(),
+            // The same tokens also write references and closures.
+            Construct::BooleanOperator => node
+                .parent()
+                .is_some_and(|parent| matches!(parent.kind(), "binary_expression" | "let_chain")),
+            Construct::BooleanGroup => {
+                node.kind() != "binary_expression"
+                    || node
+                        .child_by_field_name("operator")
+                        .is_some_and(|operator| matches!(operator.kind(), "&&" | "||"))
+            }
+            Construct::LetElse => node.child_by_field_name("alternative").is_some(),
+            Construct::LabelledJump => {
+                let mut cursor = node.walk();
+                node.named_children(&mut cursor)
+                    .any(|child| child.kind() == "label")
+            }
+            _ => true,
+        }
+    }
+
+    fn bodies<'tree>(&self, node: Node<'tree>) -> Vec<Node<'tree>> {
+        let body = match node.kind() {
+            "if_expression" => node.child_by_field_name("consequence"),
+            "let_declaration" => node.child_by_field_name("alternative"),
+            // The body of an `else if` belongs to its `if`.
+            "else_clause" => {
+                let mut cursor = node.walk();
+                node.named_children(&mut cursor)
+                    .find(|child| child.kind() == "block")
+            }
+            _ => node.child_by_field_name("body"),
+        };
+        Vec::from_iter(body)
+    }
+
+    /// An `impl` is named by its type, without generic arguments.
+    fn name(&self, node: Node, source: &[u8]) -> Option<Name> {
+        let named = if node.kind() == "impl_item" {
+            node.child_by_field_name("type")
+                .map(|implemented| match implemented.kind() {
+                    "generic_type" => implemented
+                        .child_by_field_name("type")
+                        .unwrap_or(implemented),
+                    _ => implemented,
+                })
+        } else {
+            node.child_by_field_name("name")
+        };
+        // A closure has no name.
+        Some(Name {
+            text: text_on_one_line(named?, source),
+            separator: "::",
+        })
+    }
+
+    #[cfg(test)]
+    fn differences(&self, node: Node, source: &[u8]) -> Vec<Difference> {
+        let difference = match node.kind() {
+            "let_declaration" if self.fits(node, Construct::LetElse, source) => {
+                Some(Difference::LetElse)
+            }
+            "match_pattern" if self.fits(node, Construct::Guard, source) => Some(Difference::Guard),
+            "string_literal" | "raw_string_literal" if holds_a_blank_line(node, source) => {
+                Some(Difference::BlankLineInString)
+            }
+            "match_expression" if catch_alls(node) != 1 => Some(Difference::UncountedCatchAll),
+            "char_literal" if source[node.byte_range()].ends_with(b"'\"'") => {
+                Some(Difference::MisreadByScc)
+            }
+            _ => None,
+        };
+        Vec::from_iter(difference)
+    }
+
+    #[cfg(test)]
+    fn called<'tree>(&self, node: Node<'tree>) -> Option<Node<'tree>> {
+        if node.kind() != "call_expression" {
+            return None;
+        }
+        let mut function = node.child_by_field_name("function")?;
+        loop {
+            function = match function.kind() {
+                "generic_function" => function.child_by_field_name("function")?,
+                "scoped_identifier" => function.child_by_field_name("name")?,
+                "field_expression" => function.child_by_field_name("field")?,
+                _ => return Some(function),
+            };
+        }
+    }
+
+    #[cfg(test)]
+    fn ignored_node_names(&self) -> &'static [&'static str] {
+        IGNORED
     }
 }
 
@@ -29,22 +170,6 @@ const PRIMITIVE_TYPES: &[&[u8]] = &[
     b"bool", b"char", b"str", b"u8", b"u16", b"u32", b"u64", b"u128", b"usize", b"i8", b"i16",
     b"i32", b"i64", b"i128", b"isize", b"f32", b"f64",
 ];
-
-/// The one known exception is a macro named after a primitive type, such as
-/// `str![...]`, whose brackets hold only string literals or nothing. The grammar
-/// puts either the name or the `!` in an `ERROR` node.
-pub(super) fn is_known_exception(error: Node, tokens: &[Node], source: &[u8]) -> bool {
-    let text = |token: &Node| &source[token.byte_range()];
-    let is_name = |token: &Node| PRIMITIVE_TYPES.contains(&text(token));
-    let at = tokens.partition_point(|token| token.start_byte() < error.start_byte());
-    let bang = match text(&error) {
-        b"!" if at.checked_sub(1).is_some_and(|name| is_name(&tokens[name])) => at,
-        _ if is_name(&error) => at + 1,
-        _ => return false,
-    };
-    tokens.get(bang).is_some_and(|token| text(token) == b"!")
-        && holds_only_strings(&tokens[bang + 1..], source)
-}
 
 /// Whether `tokens` start with brackets that hold only string literals, commas
 /// and more square brackets, as in `[["a", "b"]]`. Braces do not match, since
@@ -63,41 +188,11 @@ fn holds_only_strings(tokens: &[Node], source: &[u8]) -> bool {
                     return true;
                 }
             }
-            _ if Language::Rust.construct(*token, source) == Some(Construct::StringLiteral) => {}
+            _ if Rust.construct(*token, source) == Some(Construct::StringLiteral) => {}
             _ => return false,
         }
     }
     false
-}
-
-pub(super) fn fits(node: Node, construct: Construct) -> bool {
-    let after_else = || {
-        node.parent()
-            .is_some_and(|parent| parent.kind() == "else_clause")
-    };
-    match construct {
-        Construct::Condition => !after_else(),
-        Construct::ElseIf => after_else(),
-        Construct::Arm => node.parent().is_some_and(|block| !is_free(node, block)),
-        Construct::Guard => node.child_by_field_name("condition").is_some(),
-        // The same tokens also write references and closures.
-        Construct::BooleanOperator => node
-            .parent()
-            .is_some_and(|parent| matches!(parent.kind(), "binary_expression" | "let_chain")),
-        Construct::BooleanGroup => {
-            node.kind() != "binary_expression"
-                || node
-                    .child_by_field_name("operator")
-                    .is_some_and(|operator| matches!(operator.kind(), "&&" | "||"))
-        }
-        Construct::LetElse => node.child_by_field_name("alternative").is_some(),
-        Construct::LabelledJump => {
-            let mut cursor = node.walk();
-            node.named_children(&mut cursor)
-                .any(|child| child.kind() == "label")
-        }
-        _ => true,
-    }
 }
 
 /// Whether an arm is no decision. A `match` covers every value, so one of its
@@ -122,57 +217,6 @@ fn is_free(arm: Node, block: Node) -> bool {
     }
 }
 
-pub(super) fn body(node: Node) -> Option<Node> {
-    match node.kind() {
-        "if_expression" => node.child_by_field_name("consequence"),
-        "let_declaration" => node.child_by_field_name("alternative"),
-        // The body of an `else if` belongs to its `if`.
-        "else_clause" => {
-            let mut cursor = node.walk();
-            node.named_children(&mut cursor)
-                .find(|child| child.kind() == "block")
-        }
-        _ => node.child_by_field_name("body"),
-    }
-}
-
-/// An `impl` is named by its type, without generic arguments.
-pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
-    let named = if node.kind() == "impl_item" {
-        node.child_by_field_name("type")
-            .map(|implemented| match implemented.kind() {
-                "generic_type" => implemented
-                    .child_by_field_name("type")
-                    .unwrap_or(implemented),
-                _ => implemented,
-            })
-    } else {
-        node.child_by_field_name("name")
-    };
-    // A closure has no name.
-    Some(Name {
-        text: text_on_one_line(named?, source),
-        separator: "::",
-    })
-}
-
-#[cfg(test)]
-pub(super) fn differences(node: Node, source: &[u8]) -> Vec<Difference> {
-    let difference = match node.kind() {
-        "let_declaration" if fits(node, Construct::LetElse) => Some(Difference::LetElse),
-        "match_pattern" if fits(node, Construct::Guard) => Some(Difference::Guard),
-        "string_literal" | "raw_string_literal" if holds_a_blank_line(node, source) => {
-            Some(Difference::BlankLineInString)
-        }
-        "match_expression" if catch_alls(node) != 1 => Some(Difference::UncountedCatchAll),
-        "char_literal" if source[node.byte_range()].ends_with(b"'\"'") => {
-            Some(Difference::MisreadByScc)
-        }
-        _ => None,
-    };
-    Vec::from_iter(difference)
-}
-
 /// How many arms of a `match` are an unguarded `_` or bare name.
 #[cfg(test)]
 fn catch_alls(branch: Node) -> usize {
@@ -192,23 +236,7 @@ fn catch_alls(branch: Node) -> usize {
 }
 
 #[cfg(test)]
-pub(super) fn called(node: Node) -> Option<Node> {
-    if node.kind() != "call_expression" {
-        return None;
-    }
-    let mut function = node.child_by_field_name("function")?;
-    loop {
-        function = match function.kind() {
-            "generic_function" => function.child_by_field_name("function")?,
-            "scoped_identifier" => function.child_by_field_name("name")?,
-            "field_expression" => function.child_by_field_name("field")?,
-            _ => return Some(function),
-        };
-    }
-}
-
-#[cfg(test)]
-pub(super) const IGNORED: &[&str] = &[
+const IGNORED: &[&str] = &[
     "!",
     "!=",
     "\"",

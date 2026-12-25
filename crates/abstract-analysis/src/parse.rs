@@ -8,7 +8,7 @@ use vec1::{Vec1, vec1};
 
 use crate::{
     files::SourceFile,
-    language::{Construct, Language},
+    language::{Construct, Syntax},
     report::ParseErrorLocation,
 };
 
@@ -16,7 +16,7 @@ use crate::{
 /// are accepted. Measures read code only through this type.
 pub(crate) struct ParsedFile {
     path: PathBuf,
-    language: Language,
+    syntax: &'static dyn Syntax,
     source: Vec<u8>,
     tree: Tree,
 }
@@ -32,6 +32,7 @@ impl ParsedFile {
             language,
             content: mut source,
         } = file;
+        let syntax = language.syntax();
         // A byte order mark is not code, and would make its line look like code.
         if source.starts_with(b"\xEF\xBB\xBF") {
             source.drain(..3);
@@ -43,16 +44,16 @@ impl ParsedFile {
         }
         let mut parser = Parser::new();
         parser
-            .set_language(&language.grammar(path.extension()))
+            .set_language(&syntax.grammar(path.extension()))
             .expect("grammars are built for this tree-sitter version");
         let tree = parser
             .parse(&source, None)
             .expect("a parser with a language and no time limit returns a tree");
         let mut errors = errors(tree.root_node());
         if known_exceptions && !errors.is_empty() {
-            let tokens = tokens(language, tree.root_node(), &source);
+            let tokens = tokens(syntax, tree.root_node(), &source);
             errors.retain(|error| {
-                !(error.is_error() && language.is_known_exception(*error, &tokens, &source))
+                !(error.is_error() && syntax.is_known_exception(*error, &tokens, &source))
             });
         }
         let locations = errors
@@ -66,7 +67,7 @@ impl ParsedFile {
             Ok(locations) => Err(locations),
             Err(_) => Ok(Self {
                 path,
-                language,
+                syntax,
                 source,
                 tree,
             }),
@@ -77,8 +78,8 @@ impl ParsedFile {
         &self.path
     }
 
-    pub(crate) fn language(&self) -> Language {
-        self.language
+    pub(crate) fn syntax(&self) -> &'static dyn Syntax {
+        self.syntax
     }
 
     pub(crate) fn source(&self) -> &[u8] {
@@ -116,12 +117,12 @@ fn errors(root: Node) -> Vec<Node> {
 }
 
 /// The tokens in file order, without comments. A string literal is one token.
-fn tokens<'tree>(language: Language, root: Node<'tree>, source: &[u8]) -> Vec<Node<'tree>> {
+fn tokens<'tree>(syntax: &dyn Syntax, root: Node<'tree>, source: &[u8]) -> Vec<Node<'tree>> {
     let mut tokens = Vec::new();
     let mut cursor = root.walk();
     loop {
         let node = cursor.node();
-        let construct = language.construct(node, source);
+        let construct = syntax.construct(node, source);
         // Only a string literal or a comment stops the walk, since a construct
         // such as a function holds tokens of its own.
         let leaf = matches!(

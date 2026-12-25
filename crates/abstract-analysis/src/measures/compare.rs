@@ -116,13 +116,7 @@ fn compare_with_cccc_and_scc() {
 /// Its own extension, or that of its language for a file with a `#!` line.
 fn extension(language: Language, path: &Path) -> String {
     let own = path.extension().and_then(|extension| extension.to_str());
-    own.unwrap_or(match language {
-        Language::Rust => "rs",
-        Language::Python => "py",
-        Language::JsTs => "js",
-        Language::Shell => "sh",
-    })
-    .to_owned()
+    own.unwrap_or(language.syntax().extensions()[0]).to_owned()
 }
 
 /// Judges the files of one repo against what the tools say of them.

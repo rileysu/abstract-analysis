@@ -26,6 +26,6 @@ pub(crate) fn comment_lines(file: &ParsedFile) -> BTreeSet<usize> {
 /// The byte ranges of the comments, in file order and without overlap.
 pub(super) fn comments(file: &ParsedFile) -> impl Iterator<Item = Range<usize>> {
     nodes(file)
-        .filter(|node| file.language().construct(*node, file.source()) == Some(Construct::Comment))
+        .filter(|node| file.syntax().construct(*node, file.source()) == Some(Construct::Comment))
         .map(|node| node.byte_range())
 }

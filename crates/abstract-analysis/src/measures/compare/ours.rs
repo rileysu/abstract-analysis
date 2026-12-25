@@ -6,7 +6,7 @@ use tree_sitter::Node;
 
 use super::judge::{OurFile, Ours};
 use crate::{
-    language::{Construct, Difference, Language},
+    language::{Construct, Difference, Syntax},
     measures::{FileMeasures, functions, functions::FunctionLines, nodes, sloc},
     parse::ParsedFile,
     report::LineRange,
@@ -60,7 +60,7 @@ struct Walked {
 
 /// Also gives each of our functions its own name and differences.
 fn walk(file: &ParsedFile, found: &[FunctionLines], ours: &mut [Ours]) -> Walked {
-    let language = file.language();
+    let syntax = file.syntax();
     let source = file.source();
     let mut walked = Walked::default();
     if source.starts_with(b"#!") && !source.starts_with(b"#![") {
@@ -71,7 +71,7 @@ fn walk(file: &ParsedFile, found: &[FunctionLines], ours: &mut [Ours]) -> Walked
     // The functions around the node being read, each with where it ends.
     let mut around: Vec<(usize, usize)> = Vec::new();
     // The loops around it, each with its parts that are inside it.
-    let mut loops: Vec<(Node, Vec<Option<Node>>)> = Vec::new();
+    let mut loops: Vec<(Node, Vec<Node>)> = Vec::new();
     let mut runs = Runs::default();
     for node in nodes(file) {
         while around
@@ -84,20 +84,20 @@ fn walk(file: &ParsedFile, found: &[FunctionLines], ours: &mut [Ours]) -> Walked
         {}
         if let Some(index) = found.iter().position(|function| function.node == node.id()) {
             around.push((node.end_byte(), index));
-            ours[index].own_name = language
+            ours[index].own_name = syntax
                 .name(node, source)
                 .map_or_else(String::new, |name| name.text);
             written_names[index] = node
                 .child_by_field_name("name")
                 .map(|name| &source[name.byte_range()]);
         }
-        let construct = language.construct(node, source);
+        let construct = syntax.construct(node, source);
         if construct == Some(Construct::StringLiteral) {
             walked
                 .lines_in_strings
                 .extend(node.start_position().row + 2..=node.end_position().row + 1);
         }
-        if language.is_bodiless_signature(node) || construct == Some(Construct::Closure) {
+        if syntax.is_bodiless_signature(node) || construct == Some(Construct::Closure) {
             walked.other_lines.insert(node.start_position().row + 1);
         }
         let owner = around
@@ -105,13 +105,14 @@ fn walk(file: &ParsedFile, found: &[FunctionLines], ours: &mut [Ours]) -> Walked
             .rev()
             .map(|(_, index)| *index)
             .find(|index| found[*index].start_byte <= node.start_byte());
-        let mut here = language.differences(node, source);
+        let mut here = syntax.differences(node, source);
         match construct {
             Some(Construct::Closure) => here.push(Difference::UnnamedFunction),
-            Some(Construct::Loop) => loops.push((node, language.bodies(node))),
-            Some(Construct::BooleanOperator) => runs.read(language, node, source, owner),
+            Some(Construct::Loop) => loops.push((node, syntax.bodies(node))),
+            Some(Construct::BooleanOperator) => runs.read(syntax, node, source, owner),
             _ => {}
         }
+        let is_else = |node: Node| syntax.construct(node, source) == Some(Construct::Else);
         let adds_its_nesting = matches!(
             construct,
             Some(
@@ -121,13 +122,16 @@ fn walk(file: &ParsedFile, found: &[FunctionLines], ours: &mut [Ours]) -> Walked
                     | Construct::ErrorHandler
             )
         );
-        if adds_its_nesting && is_in_header(node, &loops) {
+        if adds_its_nesting && is_in_header(node, &loops, is_else) {
             here.push(Difference::LoopHeader);
         }
         walked.differences.extend(here.iter().copied());
         if let Some(owner) = owner {
             let name = written_names[owner].unwrap_or(ours[owner].own_name.as_bytes());
-            if language.called_name(node, source) == Some(name) {
+            let calls = syntax
+                .called(node)
+                .map(|called| &source[called.byte_range()]);
+            if calls == Some(name) {
                 here.push(Difference::Recursion);
             }
             ours[owner].differences.extend(here);
@@ -177,17 +181,15 @@ fn alone(source: &[u8], ranges: &[LineRange], index: usize, walked: &Walked) -> 
 }
 
 /// Whether a node is in a loop, but in none of the parts inside it.
-fn is_in_header(node: Node, loops: &[(Node, Vec<Option<Node>>)]) -> bool {
+fn is_in_header(node: Node, loops: &[(Node, Vec<Node>)], is_else: impl Fn(Node) -> bool) -> bool {
     loops.iter().any(|(around, bodies)| {
         let mut cursor = around.walk();
         *around != node
-            && !bodies.iter().flatten().any(|body| holds(*body, node))
+            && !bodies.iter().any(|body| holds(*body, node))
             // The `else` of a loop is no part of its header.
             && !around
                 .children(&mut cursor)
-                .skip_while(|child| Some(*child) != bodies.last().copied().flatten())
-                .skip(1)
-                .any(|after| holds(after, node))
+                .any(|child| is_else(child) && holds(child, node))
     })
 }
 
@@ -213,25 +215,29 @@ struct Group<'tree> {
 }
 
 impl<'tree> Runs<'tree> {
-    fn read(&mut self, language: Language, node: Node<'tree>, source: &[u8], owner: Option<usize>) {
+    fn read(
+        &mut self,
+        syntax: &dyn Syntax,
+        node: Node<'tree>,
+        source: &[u8],
+        owner: Option<usize>,
+    ) {
         let is_group =
-            |node: &Node| language.construct(*node, source) == Some(Construct::BooleanGroup);
+            |node: &Node| syntax.construct(*node, source) == Some(Construct::BooleanGroup);
         let operator_of = |expression: Node<'tree>| {
             let mut cursor = expression.walk();
             expression
                 .children(&mut cursor)
-                .find(|child| {
-                    language.construct(*child, source) == Some(Construct::BooleanOperator)
-                })
-                .map(|operator| language.operator(operator, source))
+                .find(|child| syntax.construct(*child, source) == Some(Construct::BooleanOperator))
+                .map(|operator| syntax.operator(operator, source))
         };
-        let operator = language.operator(node, source);
+        let operator = syntax.operator(node, source);
         let Some(mut tree) = node.parent() else {
             return;
         };
         let mut outermost = tree;
         let mut is_in_tree = true;
-        while let Some(around) = language.expression_around(outermost).filter(is_group) {
+        while let Some(around) = syntax.expression_around(outermost).filter(is_group) {
             match operator_of(around) {
                 Some(found) if found == operator && is_in_tree => tree = around,
                 Some(_) => is_in_tree = false,
@@ -260,7 +266,7 @@ impl<'tree> Runs<'tree> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::files::SourceFile;
+    use crate::{files::SourceFile, language::Language};
     use Difference as D;
 
     fn read(extension: &str, source: &str) -> (OurFile, Vec<String>) {
@@ -325,6 +331,8 @@ mod tests {
             let source = format!("{compound}: pass\n    else: pass");
             assert_eq!(of(&source), [D::LoopOrTryElse], "{compound}");
         }
+        let in_else = "for b in a: pass\n    else:\n        if b: pass";
+        assert_eq!(of(in_else), [D::LoopOrTryElse]);
         assert_eq!(of("return lambda: a"), [D::UnnamedFunction]);
         assert_eq!(of("return a.f()"), [D::Recursion]);
         assert_eq!(of("return \"\"\"\n\n\"\"\""), [D::BlankLineInString]);
@@ -384,6 +392,7 @@ mod tests {
                 assert_eq!(of(&format!("{marker}\n")), [D::MisreadByScc], "{marker}");
             }
             assert_eq!(of("for (const a of b ? c : d) {}"), [D::LoopHeader]);
+            assert_eq!(of("do {} while (a ? b : c)"), [D::LoopHeader]);
             assert_eq!(of("while (a) { b ? c : d }"), []);
         }
         let (file, _) = read(

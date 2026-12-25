@@ -28,7 +28,7 @@ enum Around {
 }
 
 pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<Increment> {
-    let language = file.language();
+    let syntax = file.syntax();
     let scored_alone: HashMap<usize, usize> = functions
         .iter()
         .enumerate()
@@ -58,7 +58,7 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
             ));
             continue;
         }
-        let Some(construct) = language.construct(node, file.source()) else {
+        let Some(construct) = syntax.construct(node, file.source()) else {
             continue;
         };
         // A function is not yet around what comes before its signature.
@@ -78,12 +78,12 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
             | Construct::ErrorHandler => 1 + nesting,
             Construct::Elif | Construct::Else | Construct::LetElse | Construct::LabelledJump => 1,
             Construct::BooleanGroup => {
-                runs.group(node, language.expression_around(node));
+                runs.group(node, syntax.expression_around(node));
                 0
             }
             Construct::BooleanOperator => usize::from(runs.starts(
-                language.expression_around(node),
-                language.operator(node, file.source()),
+                syntax.expression_around(node),
+                syntax.operator(node, file.source()),
             )),
             // Arms, guards and quiet decisions add nothing. An `else if` adds through its `else`, so
             // its `if` adds nothing.
@@ -99,7 +99,7 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
         };
         // A namespace, such as a class, only names what it holds.
         if construct != Construct::Namespace {
-            bodies.extend(language.bodies(node).iter().flatten().map(Node::id));
+            bodies.extend(syntax.bodies(node).iter().map(Node::id));
         }
         let function = outward().find_map(|(_, around)| match around {
             Around::Function { index, .. } => Some(*index),
