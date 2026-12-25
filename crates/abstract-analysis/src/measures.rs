@@ -12,11 +12,16 @@ mod cases;
 use std::{iter, path::PathBuf};
 
 use tree_sitter::Node;
+use vec1::Vec1;
 
 use crate::{
     parse::ParsedFile,
-    report::{LineRange, Place},
+    report::{LineRange, ParseErrorLocation, Place},
 };
+
+/// The measures of each file of one language, or the parse errors that stop
+/// them.
+pub(crate) type LanguageMeasures = Result<Vec<FileMeasures>, Vec1<ParseErrorLocation>>;
 
 /// The measures of one file.
 pub(crate) struct FileMeasures {

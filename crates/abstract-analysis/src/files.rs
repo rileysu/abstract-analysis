@@ -5,7 +5,10 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use ignore::WalkBuilder;
+use ignore::{
+    WalkBuilder,
+    gitignore::{Gitignore, GitignoreBuilder},
+};
 
 use crate::{Error, language::Language};
 
@@ -18,8 +21,13 @@ pub(crate) struct SourceFile {
 }
 
 /// Every file in a supported language under `root` that no `.gitignore`
-/// excludes, without following symlinks.
-pub(crate) fn select(root: &Path, repo: Option<&Path>) -> Result<Vec<SourceFile>, Error> {
+/// or `exclude` pattern excludes, without following symlinks.
+pub(crate) fn select(
+    root: &Path,
+    repo: Option<&Path>,
+    exclude: &[String],
+) -> Result<Vec<SourceFile>, Error> {
+    let exclude = matcher(root, exclude)?;
     if let Some(repo) = repo {
         for above in root
             .ancestors()
@@ -39,7 +47,10 @@ pub(crate) fn select(root: &Path, repo: Option<&Path>) -> Result<Vec<SourceFile>
         // git. Outside one, nothing above `root` applies.
         .parents(repo.is_some())
         .require_git(repo.is_some())
-        .filter_entry(|entry| entry.file_name() != ".git")
+        .filter_entry(move |entry| {
+            let is_dir = entry.file_type().is_some_and(|kind| kind.is_dir());
+            entry.file_name() != ".git" && !exclude.matched(entry.path(), is_dir).is_ignore()
+        })
         .build();
     let mut files = Vec::new();
     for entry in walk {
@@ -66,6 +77,15 @@ pub(crate) fn select(root: &Path, repo: Option<&Path>) -> Result<Vec<SourceFile>
         });
     }
     Ok(files)
+}
+
+/// The patterns as one `.gitignore` at `root` would hold them.
+fn matcher(root: &Path, patterns: &[String]) -> Result<Gitignore, Error> {
+    let mut builder = GitignoreBuilder::new(root);
+    for pattern in patterns {
+        builder.add_line(None, pattern).map_err(Error::Exclude)?;
+    }
+    builder.build().map_err(Error::Exclude)
 }
 
 /// The walk skips a `.gitignore` it cannot open without saying so, which would

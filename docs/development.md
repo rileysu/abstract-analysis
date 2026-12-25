@@ -21,7 +21,7 @@
 
 ## Architecture
 
-- `crates/abstract-analysis` is the library and does all the work, including git. `crates/abstract-analysis-cli` only parses arguments and prints the report.
+- `crates/abstract-analysis` is the library and does all the work, including git. `crates/abstract-analysis-cli` only parses arguments, reads the config file and prints the report.
 - A metric is one module under `metrics/`, a measure is one module under `measures/`, and a language is one module under `language/`. Only a language module names the nodes of a grammar.
 - Measures are internal to the library (ADR 0004).
 

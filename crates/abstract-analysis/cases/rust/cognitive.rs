@@ -70,7 +70,7 @@ fn runs(a: bool, b: bool, c: bool, d: bool) { //~ sloc, fn runs, in runs
         c; //~ sloc, in runs
     if a && b {} //~ sloc, in runs, cc +2, cog +2
     if a && let Some(x) = y && b {} //~ sloc, in runs, cc +3, cog +2
-    if a || b && let Some(x) = y {} //~ sloc, in runs, cc +3, cog +3
+    if (a || b) && let Some(x) = y {} //~ sloc, in runs, cc +3, cog +3
     match a { x if a && b => {} _ => {} } //~ sloc, in runs, cc +3, cog +2
     let none = || &&a; //~ sloc, in runs
     assert!(a && b); //~ sloc, in runs

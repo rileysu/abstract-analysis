@@ -19,6 +19,7 @@ pub(super) fn adds(construct: Construct) -> usize {
         | Construct::BooleanGroup
         | Construct::LabelledJump
         | Construct::Comment
+        | Construct::StringLiteral
         | Construct::Function
         | Construct::Closure
         | Construct::Namespace => 0,

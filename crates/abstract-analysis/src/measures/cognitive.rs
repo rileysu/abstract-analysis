@@ -74,6 +74,7 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
             | Construct::Arm
             | Construct::Guard
             | Construct::Comment
+            | Construct::StringLiteral
             | Construct::Function
             | Construct::Closure
             | Construct::Namespace => 0,

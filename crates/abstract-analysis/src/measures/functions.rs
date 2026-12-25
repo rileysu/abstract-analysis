@@ -109,6 +109,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
         };
         let (name, scored) = match construct {
             Construct::Comment
+            | Construct::StringLiteral
             | Construct::Else
             | Construct::BooleanGroup
             | Construct::LabelledJump => continue,

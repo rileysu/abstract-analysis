@@ -96,6 +96,8 @@ fn json_holds_the_sloc_of_rust_and_of_all_code_explained_by_files() {
             },
             "commit": null,
             "uncommitted_changes": null,
+            "exclude": [],
+            "known_exceptions": true,
         })
     );
 }
@@ -560,4 +562,247 @@ fn a_file_that_cannot_be_read_and_is_not_measured_is_not_an_error() {
     lock(&project, "secret.txt");
 
     assert_eq!(files(&project.json()), ["a.rs"]);
+}
+
+const CONFIG: &str = "abstract-analysis.toml";
+
+#[test]
+fn exclude_in_the_config_at_the_path_uses_gitignore_syntax() {
+    let project = Project::new(&[
+        (
+            CONFIG,
+            r#"exclude = ["*.min.rs", "vendor/", "gen/*.rs", "!gen/keep.rs", "/top.rs"]"#,
+        ),
+        ("a.min.rs", CODE),
+        ("deep/er/b.min.rs", CODE),
+        ("vendor/c.rs", CODE),
+        ("src/vendor/d.rs", CODE),
+        ("src/vendor.rs", CODE),
+        ("gen/e.rs", CODE),
+        ("gen/keep.rs", CODE),
+        ("top.rs", CODE),
+        ("src/top.rs", CODE),
+    ]);
+
+    let report = project.json();
+
+    assert_eq!(
+        files(&report),
+        ["gen/keep.rs", "src/top.rs", "src/vendor.rs"]
+    );
+    assert_eq!(report["combined"]["sloc"]["value"]["number"], json!(3.0));
+    assert_eq!(
+        report["exclude"],
+        json!(["*.min.rs", "vendor/", "gen/*.rs", "!gen/keep.rs", "/top.rs"])
+    );
+}
+
+#[test]
+fn a_config_above_the_path_is_not_picked_up() {
+    let outside = Project::new(&[(CONFIG, r#"exclude = ["a.rs"]"#), ("sub/a.rs", CODE)]);
+    git(outside.path(), &["init", "--quiet"]);
+
+    let report = parse(
+        &outside
+            .command()
+            .args(["sub", "--format", "json"])
+            .output()
+            .unwrap(),
+    );
+
+    assert_eq!(files(&report), ["a.rs"]);
+    assert_eq!(report["exclude"], json!([]));
+}
+
+#[test]
+fn the_config_option_replaces_the_config_at_the_path() {
+    let project = Project::new(&[
+        ("sub/abstract-analysis.toml", r#"exclude = ["a.rs"]"#),
+        (
+            "other.toml",
+            "exclude = [\"b.rs\"]\nknown_exceptions = false\n",
+        ),
+        ("sub/a.rs", CODE),
+        ("sub/b.rs", CODE),
+    ]);
+
+    let report = parse(
+        &project
+            .command()
+            .args(["sub", "--config", "other.toml", "--format", "json"])
+            .output()
+            .unwrap(),
+    );
+
+    assert_eq!(files(&report), ["a.rs"]);
+    assert_eq!(report["known_exceptions"], json!(false));
+}
+
+#[test]
+fn an_unknown_key_or_an_invalid_config_is_a_tool_error_that_names_it() {
+    for (config, named) in [
+        ("excludes = []", "excludes"),
+        ("base = \"main\"", "base"),
+        ("exclude = \"vendor/\"", "exclude"),
+        ("known_exceptions = 1", "known_exceptions"),
+        ("exclude = [", CONFIG),
+        ("exclude = [\"a{b\"]", "a{b"),
+    ] {
+        let project = Project::new(&[(CONFIG, config), ("a.rs", CODE)]);
+
+        let output = project.command().output().unwrap();
+
+        assert_tool_error(&output, named);
+    }
+}
+
+#[test]
+fn a_config_that_cannot_be_read_is_a_tool_error_that_names_it() {
+    let project = Project::new(&[(CONFIG, "")]);
+    lock(&project, CONFIG);
+    let locked = project.command().output().unwrap();
+    unlock(&project, CONFIG);
+    let missing = project
+        .command()
+        .args(["--config", "missing.toml"])
+        .output()
+        .unwrap();
+
+    assert_tool_error(&locked, CONFIG);
+    assert_tool_error(&missing, "missing.toml");
+}
+
+/// The locations that the combined SLOC is withheld for.
+fn withheld(report: &Value) -> Vec<(&str, u64)> {
+    report["combined"]["sloc"]["withheld"]
+        .as_array()
+        .unwrap_or_else(|| panic!("not withheld: {report}"))
+        .iter()
+        .map(|error| {
+            (
+                error["path"].as_str().unwrap(),
+                error["line"].as_u64().unwrap(),
+            )
+        })
+        .collect()
+}
+
+/// Has an `ERROR` node on line 2.
+const ERROR: &str = "fn f() {\n    let x = 1 1;\n}\n";
+/// Has a `MISSING` node on line 3.
+const MISSING: &str = "fn f() {\n    g(\n        1;\n}\n";
+
+#[test]
+fn an_error_or_missing_node_withholds_every_metric_with_each_file_and_line() {
+    let project = Project::new(&[("b.rs", MISSING), ("a.rs", ERROR), ("good.rs", CODE)]);
+
+    let report = project.json();
+
+    assert_eq!(withheld(&report), [("a.rs", 2), ("b.rs", 3)]);
+    for part in [&report["languages"]["rust"], &report["combined"]] {
+        for (metric, outcome) in part.as_object().unwrap() {
+            assert_eq!(outcome, &report["combined"]["sloc"], "{metric}");
+        }
+    }
+    let output = project.command().output().unwrap();
+    assert!(output.status.success(), "{output:?}");
+    let text = String::from_utf8(output.stdout).unwrap();
+    let metrics = [
+        "sloc",
+        "comment_ratio",
+        "erosion",
+        "long_function_share",
+        "cognitive_complexity_share",
+    ];
+    for metric in metrics {
+        // Once for the language and once for all code.
+        let shown = format!("{metric} is withheld");
+        assert_eq!(text.matches(&shown).count(), 2, "{shown}:\n{text}");
+    }
+    for place in ["a.rs:2", "b.rs:3"] {
+        // Each of the five metrics, for the language and for all code.
+        assert_eq!(
+            text.matches(place).count(),
+            2 * metrics.len(),
+            "{place}:\n{text}"
+        );
+    }
+}
+
+#[test]
+fn an_excluded_file_withholds_nothing() {
+    let project = Project::new(&[
+        (CONFIG, r#"exclude = ["a.rs"]"#),
+        ("a.rs", ERROR),
+        ("good.rs", CODE),
+    ]);
+
+    assert_eq!(files(&project.json()), ["good.rs"]);
+}
+
+#[test]
+fn a_file_that_is_not_utf_8_withholds_at_the_first_such_line() {
+    let project = Project::new(&[("good.rs", CODE)]);
+    fs::write(project.path().join("latin1.rs"), b"fn f() {}\n// caf\xe9\n").unwrap();
+
+    assert_eq!(withheld(&project.json()), [("latin1.rs", 2)]);
+}
+
+/// Uses of `str!` as tests of real repos write them.
+const STR_MACROS: &str = r##"fn f() {
+    a(str![]);
+    let x = str![[""]];
+    b.eq(str![[r#"
+[..] text
+"#]])
+    .eq(str!["one", "two",]);
+    c(str![
+        // why
+        "three" /* and */
+    ]);
+}
+"##;
+
+#[test]
+fn str_macros_that_hold_only_strings_or_nothing_change_no_value() {
+    let without = STR_MACROS.replace("str!", "s!");
+
+    let report = Project::new(&[("a.rs", STR_MACROS)]).json();
+
+    assert_eq!(report, Project::new(&[("a.rs", &without)]).json());
+    assert!(report["combined"]["sloc"]["value"].is_object(), "{report}");
+}
+
+#[test]
+fn other_content_in_the_macro_withholds() {
+    for code in [
+        "fn f() { str![a && b]; }",
+        "fn f() { str![[a]]; }",
+        "fn f() { a(str![1]); }",
+        "fn f() { a(str![\"a\" + \"b\"]); }",
+        "fn f() { let x = str![[\"a\"] }",
+    ] {
+        let report = Project::new(&[("a.rs", code)]).json();
+
+        assert_eq!(withheld(&report)[0], ("a.rs", 1), "{code}");
+    }
+}
+
+#[test]
+fn another_error_in_a_file_with_a_known_exception_still_withholds() {
+    let code = "fn f() {\n    a(str![]);\n    let x = 1 1;\n    b(str![[\"\"]]);\n}\n";
+
+    let report = Project::new(&[("a.rs", code)]).json();
+
+    assert_eq!(withheld(&report), [("a.rs", 3)]);
+}
+
+#[test]
+fn known_exceptions_can_be_turned_off() {
+    let project = Project::new(&[
+        (CONFIG, "known_exceptions = false"),
+        ("a.rs", "fn f() {\n    a(str![]);\n    b(str![\"\"]);\n}\n"),
+    ]);
+
+    assert_eq!(withheld(&project.json()), [("a.rs", 2), ("a.rs", 3)]);
 }
