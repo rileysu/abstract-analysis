@@ -21,12 +21,12 @@ fn loops(mut a: bool) { //~ sloc, fn loops, in loops
 
 fn arms(a: u8) { //~ sloc, fn arms, in arms
     match a { //~ sloc, in arms, cog +1
-        0 => {} //~ sloc, in arms
+        0 => {} //~ sloc, in arms, cc +1
         // A comment before an arm //~ comment
         1 | 2 => {} //~ sloc, in arms, cc +1
         #[cfg(unix)] //~ sloc, in arms, cc +1
         3 => {} //~ sloc, in arms
-        _ => {} //~ sloc, in arms, cc +1
+        _ => {} //~ sloc, in arms
     } //~ sloc, in arms
     match a { //~ sloc, in arms, cog +1
         x if x > 1 => {} //~ sloc, in arms, cc +1

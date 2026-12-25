@@ -14,7 +14,7 @@ fn decisions(a: bool, b: bool) { //~ sloc, fn decisions, in decisions
 
 fn table(a: u8) -> X { //~ sloc, fn table, in table, lookup table
     match a { //~ sloc, in table, cog +1
-        0 => f(str![[r#" //~ sloc, in table
+        0 => f(str![[r#" //~ sloc, in table, cc +1
 // inside a string //~ sloc, in table
 
 if a && b {} //~ sloc, in table
@@ -23,7 +23,7 @@ if a && b {} //~ sloc, in table
             // a comment //~ comment
             "x" //~ sloc, in table
         ], //~ sloc, in table
-        _ => f(str![]), //~ sloc, in table, cc +1
+        _ => f(str![]), //~ sloc, in table
     } //~ sloc, in table
 } //~ sloc, in table
 

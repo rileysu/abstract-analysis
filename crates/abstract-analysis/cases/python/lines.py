@@ -1,4 +1,5 @@
 #!/usr/bin/env python3 //~ sloc
+# Copyright (c) 2026 A license header //~ comment
 """A module docstring. //~ comment
 
 # still the docstring //~ comment

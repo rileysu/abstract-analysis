@@ -1,4 +1,5 @@
 #!/usr/bin/env node //~ sloc
+// Copyright (c) 2026 A license header //~ comment
 // An empty line comment follows //~ comment
 // //~ comment
 <!-- An HTML comment //~ comment
