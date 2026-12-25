@@ -97,3 +97,19 @@ outer() { //~ sloc, fn outer, in outer
         if c; then :; fi //~ sloc, in outer, cc +1, cog +2
     fi //~ sloc, in outer
 } //~ sloc, in outer
+
+runs() { //~ sloc, fn runs, in runs
+    [ a -a b -o c ] //~ sloc, in runs, cc +2, cog +2
+    [ a -o b -a c ] //~ sloc, in runs, cc +2, cog +2
+    [ a -a b -a c ] //~ sloc, in runs, cc +2, cog +1
+    [ a -o b -o c ] //~ sloc, in runs, cc +2, cog +1
+    [ a -a b ] && [ c -a d ] //~ sloc, in runs, cc +3, cog +3
+    a && { b && c; } //~ sloc, in runs, cc +2, cog +2
+    a && (b && c) //~ sloc, in runs, cc +2, cog +2
+} //~ sloc, in runs
+
+stars() { //~ sloc, fn stars, in stars, lookup stars
+    case $1 in //~ sloc, in stars, cog +1
+        **) x ;; //~ sloc, in stars, cc +1
+    esac //~ sloc, in stars
+} //~ sloc, in stars

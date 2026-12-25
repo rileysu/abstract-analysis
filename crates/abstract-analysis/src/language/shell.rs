@@ -131,6 +131,15 @@ fn shares_next_body(arm: Node) -> bool {
             .all(|child| child.is_extra() || patterns.contains(&child))
 }
 
+/// `-a` and `-o` are nodes of one kind, so only their text tells them apart.
+pub(super) fn operator<'tree>(node: Node<'tree>, source: &[u8]) -> &'tree str {
+    match &source[node.byte_range()] {
+        b"-a" => "-a",
+        b"-o" => "-o",
+        _ => node.kind(),
+    }
+}
+
 pub(super) fn bodies<'tree>(node: Node<'tree>) -> Vec<Node<'tree>> {
     let mut cursor = node.walk();
     match node.kind() {

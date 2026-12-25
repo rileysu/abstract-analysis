@@ -176,6 +176,15 @@ impl Language {
         }
     }
 
+    /// Which operator a boolean operator is, equal for two that continue one
+    /// run.
+    pub(crate) fn operator<'tree>(self, node: Node<'tree>, source: &[u8]) -> &'tree str {
+        match self {
+            Self::Rust | Self::Python => node.kind(),
+            Self::Shell => shell::operator(node, source),
+        }
+    }
+
     /// The parts of a construct that are nested inside it.
     pub(crate) fn bodies(self, node: Node) -> Vec<Option<Node>> {
         match self {
