@@ -1,11 +1,9 @@
 //! The share of the mass of functions that is in eroded ones, explained by those
 //! functions.
 
-use vec1::vec1;
-
 use crate::{
     measures::{FileMeasures, Function},
-    report::{Evidence, EvidenceKey, Figure, FigureKind, Outcome, Place},
+    report::{Figure, FigureKind, Outcome},
 };
 
 pub(super) const DEFINITION_VERSION: u32 = 1;
@@ -33,7 +31,7 @@ pub(super) fn compute(files: &[&FileMeasures]) -> Outcome {
         .fold(0.0, |total, (_, function)| total + mass(function));
     let evidence = eroded
         .into_iter()
-        .map(|(file, function)| evidence(file, function))
+        .map(|(file, function)| super::function_evidence(file, function, figures(function)))
         .collect();
     super::real_ratio(files, in_eroded, all, evidence)
 }
@@ -42,28 +40,17 @@ fn mass(function: &Function) -> f64 {
     function.cc as f64 * (function.sloc as f64).sqrt()
 }
 
-fn evidence(file: &FileMeasures, function: &Function) -> Evidence {
-    Evidence {
-        key: EvidenceKey::Function {
-            path: file.path.clone(),
-            name: function.name.clone(),
+fn figures(function: &Function) -> Vec<Figure> {
+    vec![
+        Figure {
+            kind: FigureKind::Cc,
+            value: function.cc as f64,
         },
-        places: vec1![Place {
-            path: file.path.clone(),
-            lines: function.lines,
-            function: Some(function.name.clone()),
-        }],
-        figures: vec![
-            Figure {
-                kind: FigureKind::Cc,
-                value: function.cc as f64,
-            },
-            Figure {
-                kind: FigureKind::Sloc,
-                value: function.sloc as f64,
-            },
-        ],
-    }
+        Figure {
+            kind: FigureKind::Sloc,
+            value: function.sloc as f64,
+        },
+    ]
 }
 
 #[cfg(test)]

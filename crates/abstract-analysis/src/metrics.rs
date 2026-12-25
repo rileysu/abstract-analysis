@@ -102,18 +102,23 @@ fn share_above(
     let in_above = above.iter().map(|(_, function)| function.sloc).sum();
     let evidence = above
         .into_iter()
-        .map(|(file, function)| Evidence {
-            key: EvidenceKey::Function {
-                path: file.path.clone(),
-                name: function.name.clone(),
-            },
-            places: vec1![Place {
-                path: file.path.clone(),
-                lines: function.lines,
-                function: Some(function.name.clone()),
-            }],
-            figures: figures(function),
-        })
+        .map(|(file, function)| function_evidence(file, function, figures(function)))
         .collect();
     ratio(files, in_above, all, evidence)
+}
+
+/// A function as evidence, with the figures that matter there.
+fn function_evidence(file: &FileMeasures, function: &Function, figures: Vec<Figure>) -> Evidence {
+    Evidence {
+        key: EvidenceKey::Function {
+            path: file.path.clone(),
+            name: function.name.clone(),
+        },
+        places: vec1![Place {
+            path: file.path.clone(),
+            lines: function.lines,
+            function: Some(function.name.clone()),
+        }],
+        figures,
+    }
 }
