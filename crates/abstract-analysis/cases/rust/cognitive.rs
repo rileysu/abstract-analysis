@@ -23,13 +23,13 @@ fn loops(a: Option<u8>) { //~ sloc, fn loops, in loops
 
 fn arms(a: u8, b: bool) { //~ sloc, fn arms, in arms
     match a { //~ sloc, in arms, cog +1
-        0 if b => {} //~ sloc, in arms, cc +1
+        0 if b => {} //~ sloc, in arms, cc +2
         1 | 2 => { //~ sloc, in arms, cc +1
             match a { //~ sloc, in arms, cog +2
                 _ => {} //~ sloc, in arms
             } //~ sloc, in arms
         } //~ sloc, in arms
-        _ => {} //~ sloc, in arms, cc +1
+        _ => {} //~ sloc, in arms
     } //~ sloc, in arms
 } //~ sloc, in arms
 
@@ -160,8 +160,8 @@ fn deep(a: Option<u8>) { //~ sloc, fn deep, in deep
 
 fn mixed(a: bool, b: u8) -> Option<u8> { //~ sloc, fn mixed, in mixed
     match b { //~ sloc, in mixed, cog +1
-        x if if a { x > 1 } else { false } => {} //~ sloc, in mixed, cc +2, cog +3
-        _ => {} //~ sloc, in mixed, cc +1
+        x if if a { x > 1 } else { false } => {} //~ sloc, in mixed, cc +3, cog +3
+        _ => {} //~ sloc, in mixed
     } //~ sloc, in mixed
     f(if a { 1 } else { 2 })?; //~ sloc, in mixed, cc +1, cog +2
     None //~ sloc, in mixed

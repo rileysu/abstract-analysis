@@ -1,24 +1,24 @@
 fn flat(a: u8) -> Option<u8> { //~ sloc, fn flat, in flat, lookup flat
     let x = f()?; //~ sloc, in flat
     match a { //~ sloc, in flat, cog +1
-        0 => g()?, //~ sloc, in flat
+        0 => g()?, //~ sloc, in flat, cc +1
         1 => x, //~ sloc, in flat, cc +1
-        _ => return None, //~ sloc, in flat, cc +1
+        _ => return None, //~ sloc, in flat
     }; //~ sloc, in flat
     Some(x) //~ sloc, in flat
 } //~ sloc, in flat
 
 fn guarded(a: u8) { //~ sloc, fn guarded, in guarded
     match a { //~ sloc, in guarded, cog +1
-        x if x > 1 => {} //~ sloc, in guarded, cc +1
-        _ => {} //~ sloc, in guarded, cc +1
+        x if x > 1 => {} //~ sloc, in guarded, cc +2
+        _ => {} //~ sloc, in guarded
     } //~ sloc, in guarded
 } //~ sloc, in guarded
 
 fn if_in_arm(a: u8) { //~ sloc, fn if_in_arm, in if_in_arm
     match a { //~ sloc, in if_in_arm, cog +1
-        0 => if b {} //~ sloc, in if_in_arm, cc +1, cog +2
-        _ => {} //~ sloc, in if_in_arm, cc +1
+        0 => if b {} //~ sloc, in if_in_arm, cc +2, cog +2
+        _ => {} //~ sloc, in if_in_arm
     } //~ sloc, in if_in_arm
 } //~ sloc, in if_in_arm
 
