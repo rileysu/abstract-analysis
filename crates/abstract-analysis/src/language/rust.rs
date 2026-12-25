@@ -1,6 +1,6 @@
 use tree_sitter::Node;
 
-use super::{Construct, Language};
+use super::{Construct, Language, Name};
 
 pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
     match construct {
@@ -120,7 +120,7 @@ pub(super) fn body(node: Node) -> Option<Node> {
 }
 
 /// An `impl` is named by its type, without generic arguments.
-pub(super) fn name(node: Node, source: &[u8]) -> String {
+pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
     let named = if node.kind() == "impl_item" {
         node.child_by_field_name("type")
             .map(|implemented| match implemented.kind() {
@@ -132,13 +132,16 @@ pub(super) fn name(node: Node, source: &[u8]) -> String {
     } else {
         node.child_by_field_name("name")
     };
-    // Only a parse error leaves a node without its name.
-    let text = named.map_or(&[][..], |named| &source[named.byte_range()]);
+    // A closure has no name.
+    let text = &source[named?.byte_range()];
     let words: Vec<_> = String::from_utf8_lossy(text)
         .split_whitespace()
         .map(str::to_owned)
         .collect();
-    words.join(" ")
+    Some(Name {
+        text: words.join(" "),
+        separator: "::",
+    })
 }
 
 #[cfg(test)]

@@ -1,6 +1,6 @@
 use tree_sitter::Node;
 
-use super::Construct;
+use super::{Construct, Name};
 
 pub(super) fn node_names(construct: Construct) -> &'static [&'static str] {
     match construct {
@@ -147,12 +147,13 @@ pub(super) fn bodies(node: Node) -> [Option<Node>; 2] {
     }
 }
 
-pub(super) fn name(node: Node, source: &[u8]) -> String {
-    // Only a parse error leaves a node without its name.
-    let text = node
-        .child_by_field_name("name")
-        .map_or(&[][..], |name| &source[name.byte_range()]);
-    String::from_utf8_lossy(text).into_owned()
+pub(super) fn name(node: Node, source: &[u8]) -> Option<Name> {
+    // A lambda has no name.
+    let name = node.child_by_field_name("name")?;
+    Some(Name {
+        text: String::from_utf8_lossy(&source[name.byte_range()]).into_owned(),
+        separator: ".",
+    })
 }
 
 #[cfg(test)]

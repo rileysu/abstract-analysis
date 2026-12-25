@@ -6,15 +6,19 @@ use std::{
 use tree_sitter::Node;
 
 use super::nodes;
-use crate::{language::Construct, parse::ParsedFile, report::LineRange};
+use crate::{
+    language::{Construct, Name},
+    parse::ParsedFile,
+    report::LineRange,
+};
 
 /// A function and the lines that count toward it.
 pub(crate) struct FunctionLines {
     /// The id of its node in the file's tree.
     pub(crate) node: usize,
     /// The names around it and its own. Equal names in one file are numbered in
-    /// file order from the second one. A closure is always numbered, since it has
-    /// no name of its own.
+    /// file order from the second one. A function with no name is always
+    /// numbered.
     pub(crate) name: String,
     /// From the signature to the end of the body.
     pub(crate) lines: LineRange,
@@ -49,27 +53,46 @@ pub(crate) fn functions(file: &ParsedFile, source_lines: &BTreeSet<usize>) -> Ve
         unclaimed.retain(|line| !claimed[index].contains(line));
     }
 
-    let mut seen: HashMap<String, usize> = HashMap::new();
+    let mut numbers = Numbers::default();
     found
         .into_iter()
         .zip(claimed)
-        .map(|(function, source_lines)| {
-            let number = seen.entry(function.name.clone()).or_default();
-            *number += 1;
-            let name = if function.is_closure || *number > 1 {
-                format!("{}#{number}", function.name)
-            } else {
-                function.name
-            };
-            FunctionLines {
-                node: function.node,
-                name,
-                lines: function.lines,
-                source_lines,
-                decisions: function.decisions,
-            }
+        .map(|(function, source_lines)| FunctionLines {
+            node: function.node,
+            name: numbers.number(function.name, function.is_named),
+            lines: function.lines,
+            source_lines,
+            decisions: function.decisions,
         })
         .collect()
+}
+
+/// The names around a function and its own, before any number.
+fn qualified<'a>(around: impl IntoIterator<Item = &'a Name>, own: Option<&Name>) -> String {
+    let mut qualified = String::new();
+    for name in around {
+        qualified += &name.text;
+        qualified += name.separator;
+    }
+    qualified += own.map_or("{closure}", |name| &name.text);
+    qualified
+}
+
+/// How often each name of a file has been given.
+#[derive(Default)]
+struct Numbers(HashMap<String, usize>);
+
+impl Numbers {
+    /// The name of the next function in file order.
+    fn number(&mut self, name: String, is_named: bool) -> String {
+        let number = self.0.entry(name.clone()).or_default();
+        *number += 1;
+        if is_named && *number == 1 {
+            name
+        } else {
+            format!("{name}#{number}")
+        }
+    }
 }
 
 /// A function that is scored alone, before its lines and number are known.
@@ -80,7 +103,8 @@ struct Found {
     lines: LineRange,
     /// How many functions scored alone are around it.
     depth: usize,
-    is_closure: bool,
+    /// Whether it has a name of its own.
+    is_named: bool,
     decisions: Vec<Decision>,
 }
 
@@ -103,7 +127,7 @@ struct Scope {
     end_byte: usize,
     construct: Construct,
     /// What it adds to the names inside it.
-    name: Option<String>,
+    name: Option<Name>,
     /// Its place in the functions found, when it is scored alone.
     scored: Option<usize>,
 }
@@ -146,8 +170,8 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 }
                 continue;
             }
-            Construct::Namespace => (Some(language.name(node, file.source())), false),
-            Construct::Function => (Some(language.name(node, file.source())), true),
+            Construct::Namespace => (language.name(node, file.source()), false),
+            Construct::Function => (language.name(node, file.source()), true),
             Construct::Closure => {
                 let inside_named = scopes
                     .iter()
@@ -155,19 +179,15 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                 if inside_named {
                     continue;
                 }
-                (None, true)
+                (language.name(node, file.source()), true)
             }
         };
         let scored = scored.then_some(found.len());
         if scored.is_some() {
-            let names: Vec<_> = scopes
-                .iter()
-                .filter_map(|scope| scope.name.as_deref())
-                .chain([name.as_deref().unwrap_or("{closure}")])
-                .collect();
+            let around = scopes.iter().filter_map(|scope| scope.name.as_ref());
             found.push(Found {
                 node: node.id(),
-                name: names.join(language.name_separator()),
+                name: qualified(around, name.as_ref()),
                 lines: LineRange {
                     start: node.start_position().row + 1,
                     end: last_line(node),
@@ -176,7 +196,7 @@ fn find(file: &ParsedFile) -> Vec<Found> {
                     .iter()
                     .filter(|scope| scope.construct != Construct::Namespace)
                     .count(),
-                is_closure: construct == Construct::Closure,
+                is_named: name.is_some(),
                 decisions: Vec::new(),
             });
         }
@@ -188,4 +208,47 @@ fn find(file: &ParsedFile) -> Vec<Found> {
         });
     }
     found
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A name as a language could give it.
+    fn name(text: &str, separator: &'static str) -> Name {
+        Name {
+            text: text.to_owned(),
+            separator,
+        }
+    }
+
+    #[test]
+    fn each_name_around_a_function_says_what_follows_it() {
+        let suite = name("describe(\"cart\")", " > ");
+        let class = name("Cart", ".");
+        let test = name("it(\"adds an item\")", " > ");
+        let method = name("add", ".");
+
+        assert_eq!(
+            qualified([&suite], Some(&test)),
+            "describe(\"cart\") > it(\"adds an item\")"
+        );
+        assert_eq!(
+            qualified([&suite, &class], Some(&method)),
+            "describe(\"cart\") > Cart.add"
+        );
+        assert_eq!(qualified([&suite], None), "describe(\"cart\") > {closure}");
+    }
+
+    #[test]
+    fn equal_names_are_numbered_from_the_second_and_a_missing_name_always() {
+        let mut numbers = Numbers::default();
+        let mut number = |text: &str, named| numbers.number(text.to_owned(), named);
+
+        assert_eq!(number("it(\"a\")", true), "it(\"a\")");
+        assert_eq!(number("{closure}", false), "{closure}#1");
+        assert_eq!(number("it(\"a\")", true), "it(\"a\")#2");
+        assert_eq!(number("it(\"b\")", true), "it(\"b\")");
+        assert_eq!(number("{closure}", false), "{closure}#2");
+    }
 }

@@ -51,6 +51,13 @@ pub(crate) enum Construct {
     StringLiteral,
 }
 
+/// What a function or namespace adds to the name of a function.
+pub(crate) struct Name {
+    pub(crate) text: String,
+    /// What stands between it and the name of a function inside it.
+    pub(crate) separator: &'static str,
+}
+
 /// A language that can be measured.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, EnumIter, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -132,19 +139,13 @@ impl Language {
         }
     }
 
-    /// The name of a function or namespace.
-    pub(crate) fn name(self, node: Node, source: &[u8]) -> String {
+    /// The name of a function, namespace or closure that is scored alone, when
+    /// it has one. Without one, a function is numbered and adds nothing to the
+    /// names inside it.
+    pub(crate) fn name(self, node: Node, source: &[u8]) -> Option<Name> {
         match self {
             Self::Rust => rust::name(node, source),
             Self::Python => python::name(node, source),
-        }
-    }
-
-    /// What joins the names of a function and those around it.
-    pub(crate) fn name_separator(self) -> &'static str {
-        match self {
-            Self::Rust => "::",
-            Self::Python => ".",
         }
     }
 
