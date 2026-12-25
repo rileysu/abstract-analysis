@@ -83,7 +83,10 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
             | Construct::Closure
             | Construct::Namespace => 0,
         };
-        bodies.extend(language.bodies(node).iter().flatten().map(Node::id));
+        // A namespace, such as a class, only names what it holds.
+        if construct != Construct::Namespace {
+            bodies.extend(language.bodies(node).iter().flatten().map(Node::id));
+        }
         let function = around.iter().rev().find_map(|(_, around)| match around {
             Around::Function(index) => Some(*index),
             Around::Body => None,

@@ -141,8 +141,6 @@ pub(super) fn bodies(node: Node) -> [Option<Node>; 2] {
                 .find(|child| child.kind() == "block");
             [block, None]
         }
-        // A class only names what it holds.
-        "class_definition" => [None, None],
         _ => [node.child_by_field_name("body"), None],
     }
 }

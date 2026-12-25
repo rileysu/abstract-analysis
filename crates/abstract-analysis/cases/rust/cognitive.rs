@@ -134,3 +134,16 @@ async fn nothing(a: Option<u8>) -> Option<u8> { //~ sloc, fn nothing, in nothing
 } //~ sloc, in nothing
 
 const OUTSIDE: u8 = if true { 1 } else { 0 }; //~ sloc
+
+fn holds() { //~ sloc, fn holds, in holds
+    struct S; //~ sloc, in holds
+    impl S { //~ sloc, in holds
+        const A: u8 = if true { 1 } else { 0 }; //~ sloc, in holds, cc +1, cog +2
+    } //~ sloc, in holds
+    mod inner { //~ sloc, in holds
+        const B: u8 = if true { 1 } else { 0 }; //~ sloc, in holds, cc +1, cog +2
+    } //~ sloc, in holds
+    trait T { //~ sloc, in holds
+        const C: u8 = if true { 1 } else { 0 }; //~ sloc, in holds, cc +1, cog +2
+    } //~ sloc, in holds
+} //~ sloc, in holds
