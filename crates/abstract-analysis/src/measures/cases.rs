@@ -137,3 +137,8 @@ fn python() {
 fn js_ts() {
     run(Language::JsTs, "js_ts");
 }
+
+#[test]
+fn shell() {
+    run(Language::Shell, "shell");
+}

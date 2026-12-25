@@ -70,7 +70,9 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
                 runs.group(node);
                 0
             }
-            Construct::BooleanOperator => usize::from(runs.starts(node)),
+            Construct::BooleanOperator => {
+                usize::from(runs.starts(node, language.operator(node, file.source())))
+            }
             // Arms, guards and quiet decisions add nothing. An `else if` adds through its `else`, so
             // its `if` adds nothing.
             Construct::ElseIf
@@ -106,23 +108,22 @@ pub(crate) fn increments(file: &ParsedFile, functions: &[FunctionLines]) -> Vec<
 /// The runs of boolean operators. The walk reads the operators of one expression
 /// in the order they are written, so a run ends where the operator changes.
 #[derive(Default)]
-struct Runs {
+struct Runs<'tree> {
     /// The outermost group around each group, both by node id.
     outermost: HashMap<usize, usize>,
     /// The last operator read in each outermost group.
-    last: HashMap<usize, u16>,
+    last: HashMap<usize, &'tree str>,
 }
 
-impl Runs {
+impl<'tree> Runs<'tree> {
     fn group(&mut self, node: Node) {
         let outermost = self.outermost_around(node).unwrap_or(node.id());
         self.outermost.insert(node.id(), outermost);
     }
 
-    fn starts(&mut self, operator: Node) -> bool {
-        self.outermost_around(operator).is_some_and(|outermost| {
-            self.last.insert(outermost, operator.kind_id()) != Some(operator.kind_id())
-        })
+    fn starts(&mut self, node: Node, operator: &'tree str) -> bool {
+        self.outermost_around(node)
+            .is_some_and(|outermost| self.last.insert(outermost, operator) != Some(operator))
     }
 
     fn outermost_around(&self, node: Node) -> Option<usize> {

@@ -3,6 +3,7 @@
 mod js_ts;
 mod python;
 mod rust;
+mod shell;
 
 use std::ffi::OsStr;
 
@@ -67,6 +68,8 @@ pub enum Language {
     Python,
     /// JavaScript and TypeScript, with or without JSX.
     JsTs,
+    /// Bash and POSIX sh.
+    Shell,
 }
 
 impl Language {
@@ -99,6 +102,7 @@ impl Language {
                 program.trim_end_matches(|end: char| end.is_ascii_digit() || end == '.') == "python"
             }
             Self::JsTs => matches!(program, "node" | "deno" | "bun"),
+            Self::Shell => matches!(program, "sh" | "bash" | "dash"),
         }
     }
 
@@ -107,6 +111,7 @@ impl Language {
             Self::Rust => &["rs"],
             Self::Python => &["py", "pyi", "pyw"],
             Self::JsTs => &["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts"],
+            Self::Shell => &["sh", "bash"],
         }
     }
 
@@ -116,6 +121,7 @@ impl Language {
             Self::Rust => tree_sitter_rust::LANGUAGE.into(),
             Self::Python => tree_sitter_python::LANGUAGE.into(),
             Self::JsTs => js_ts::grammar(extension),
+            Self::Shell => tree_sitter_bash::LANGUAGE.into(),
         }
     }
 
@@ -126,6 +132,7 @@ impl Language {
             Self::Rust => rust::is_known_exception(error, tokens, source),
             Self::Python => python::is_known_exception(error, tokens, source),
             Self::JsTs => false,
+            Self::Shell => false,
         }
     }
 
@@ -136,6 +143,7 @@ impl Language {
             Self::Rust => rust::IGNORED,
             Self::Python => python::IGNORED,
             Self::JsTs => js_ts::IGNORED,
+            Self::Shell => shell::IGNORED,
         }
     }
 
@@ -146,6 +154,7 @@ impl Language {
             Self::Rust => rust::node_names(construct),
             Self::Python => python::node_names(construct),
             Self::JsTs => js_ts::node_names(construct),
+            Self::Shell => shell::node_names(construct),
         }
     }
 
@@ -153,7 +162,7 @@ impl Language {
     /// that its node holds.
     pub(crate) fn signature_start(self, function: Node) -> Node {
         match self {
-            Self::Rust | Self::Python => function,
+            Self::Rust | Self::Python | Self::Shell => function,
             Self::JsTs => js_ts::signature_start(function),
         }
     }
@@ -166,6 +175,7 @@ impl Language {
             Self::Rust => rust::name(node, source),
             Self::Python => python::name(node, source),
             Self::JsTs => js_ts::name(node, source),
+            Self::Shell => shell::name(node, source),
         }
     }
 
@@ -183,16 +193,26 @@ impl Language {
             Self::Rust => rust::fits(node, construct),
             Self::Python => python::fits(node, construct, source),
             Self::JsTs => js_ts::fits(node, construct),
+            Self::Shell => shell::fits(node, construct, source),
         }
     }
 
-    /// The parts of a construct that are nested inside it, being two for a
-    /// ternary and at most one for anything else.
-    pub(crate) fn bodies(self, node: Node) -> [Option<Node>; 2] {
+    /// Which operator a boolean operator is, equal for two that continue one
+    /// run.
+    pub(crate) fn operator<'tree>(self, node: Node<'tree>, source: &[u8]) -> &'tree str {
         match self {
-            Self::Rust => [rust::body(node), None],
-            Self::Python => python::bodies(node),
-            Self::JsTs => js_ts::bodies(node),
+            Self::Rust | Self::Python | Self::JsTs => node.kind(),
+            Self::Shell => shell::operator(node, source),
+        }
+    }
+
+    /// The parts of a construct that are nested inside it.
+    pub(crate) fn bodies(self, node: Node) -> Vec<Option<Node>> {
+        match self {
+            Self::Rust => vec![rust::body(node)],
+            Self::Python => python::bodies(node).to_vec(),
+            Self::JsTs => js_ts::bodies(node).to_vec(),
+            Self::Shell => shell::bodies(node).into_iter().map(Some).collect(),
         }
     }
 }

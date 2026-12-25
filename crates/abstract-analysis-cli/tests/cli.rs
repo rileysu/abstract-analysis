@@ -820,7 +820,7 @@ fn files_with_the_python_extensions_and_shebang_lines_are_analysed() {
         // A file with an extension is not read for its `#!` line.
         ("not.txt", "#!/usr/bin/env python3\nx = 1\n"),
         ("no_shebang", CODE_PY),
-        ("shell", "#!/bin/sh\nx=1\n"),
+        ("perl", "#!/usr/bin/perl\nx = 1\n"),
         ("rust", "#!/usr/bin/env run-cargo-script\nfn main() {}\n"),
         ("other", "#!/usr/bin/env pythonic\nx = 1\n"),
         ("comment", "# python\nx = 1\n"),
@@ -861,6 +861,31 @@ fn a_file_with_no_extension_that_cannot_be_read_is_a_tool_error() {
 }
 
 const CODE_PY: &str = "x = 1\n";
+
+const CODE_SH: &str = "x=1\n";
+
+#[test]
+fn files_with_the_shell_extensions_and_shebang_lines_are_analysed() {
+    let report = Project::new(&[
+        ("a.sh", CODE_SH),
+        ("b.bash", CODE_SH),
+        ("c.zsh", CODE_SH),
+        ("d.ksh", CODE_SH),
+        ("e.bats", CODE_SH),
+        ("bin/f", "#!/bin/sh\n"),
+        ("bin/g", "#!/bin/bash -eu\n"),
+        ("bin/h", "#!/usr/bin/env dash\n"),
+        ("bin/i", "#!/usr/bin/env zsh\n"),
+        ("bin/j", "#!/bin/ksh\n"),
+        ("bin/k", "#!/usr/bin/env bats\n"),
+    ])
+    .json();
+
+    let mut analysed = files(&report);
+    analysed.sort_unstable();
+    assert_eq!(analysed, ["a.sh", "b.bash", "bin/f", "bin/g", "bin/h"]);
+    assert_eq!(report["languages"], json!({ "shell": report["combined"] }));
+}
 
 #[test]
 fn a_python_function_is_named_by_the_names_around_it_and_starts_below_its_decorators() {
@@ -955,6 +980,43 @@ fn a_js_or_ts_parse_error_withholds_the_one_language() {
     let report = Project::new(&[("a.js", "const a = 1\n"), ("b.ts", "const b = )\n")]).json();
 
     assert_eq!(withheld(&report), [("b.ts", 1)]);
+}
+
+#[test]
+fn shell_scripts_with_no_functions_have_no_value_for_the_function_metrics() {
+    let report = Project::new(&[("a.sh", "#!/bin/sh\nif a; then b; fi\n")]).json();
+
+    let shell = &report["languages"]["shell"];
+    assert_eq!(shell["sloc"]["value"]["number"], 2.0);
+    assert_eq!(shell["comment_ratio"]["value"]["number"], 0.0);
+    for metric in [
+        "erosion",
+        "long_function_share",
+        "cognitive_complexity_share",
+    ] {
+        assert_eq!(
+            shell[metric],
+            json!({ "no_value": "zero_denominator" }),
+            "{metric}"
+        );
+    }
+}
+
+#[test]
+fn a_script_that_the_grammar_cannot_parse_withholds_every_shell_metric() {
+    // The grammar cannot read the `<>` redirect of a descriptor.
+    let report = Project::new(&[
+        ("a.sh", "f() { :; }\n"),
+        ("b.sh", "g() {\n    :\n}\nexec 8<>file\n"),
+    ])
+    .json();
+
+    assert_eq!(withheld(&report), [("b.sh", 4)]);
+    let shell = report["languages"]["shell"].as_object().unwrap();
+    assert_eq!(shell.len(), 5);
+    for (metric, outcome) in shell {
+        assert!(outcome.get("withheld").is_some(), "{metric}: {outcome}");
+    }
 }
 
 /// Rust with a comment line and one function of 61 SLOC and CC 1, then Python
